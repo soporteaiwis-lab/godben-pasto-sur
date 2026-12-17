@@ -2,6 +2,7 @@
 function instalarTriggers() {
   ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('auditoriaDiaria_').timeBased().atHour(6).everyDays(1).inTimezone('America/Santiago').create();
+  audit_('sistema', 'triggers.instalados', 'auditoriaDiaria_ 06:00 America/Santiago');
   return 'Trigger diario instalado';
 }
 function auditoriaDiaria_() {

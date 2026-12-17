@@ -20,3 +20,10 @@ function setApiKey_(s, p) {
   return ok_({ guardada: true, proveedor: prov });
 }
 function apiKeyStatus_() { var o = {}; ['gemini', 'openai', 'anthropic'].forEach(function (p) { o[p] = !!props_().getProperty('KEY_' + p); }); return ok_(o); }
+
+/** Estado operativo (solo root): activadores reales, cuota de correo y versiones. No expone datos personales ni claves. */
+function estado_() {
+  var tr = ScriptApp.getProjectTriggers().map(function (t) { return { funcion: t.getHandlerFunction(), tipo: String(t.getEventType()), origen: String(t.getTriggerSource()) }; });
+  var last = readRows_('Logs').filter(function (l) { return String(l.mensaje).indexOf('Auditoría diaria') === 0; }).slice(-1)[0] || null;
+  return ok_({ version: VERSION, setup: props_().getProperty('SETUP_VER'), triggers: tr, correo_cuota_restante: MailApp.getRemainingDailyQuota(), ultima_auditoria: last ? { ts: last.ts, mensaje: last.mensaje } : null });
+}

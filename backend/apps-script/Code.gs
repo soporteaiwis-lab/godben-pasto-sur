@@ -23,5 +23,6 @@ function route_(req) {
   if (a === 'admin.tabla') return readTable_(s, str_(p.nombre, 60));
   if (a === 'admin.setApiKey') return setApiKey_(s, p);
   if (a === 'admin.apiKeys') return apiKeyStatus_();
+  if (a === 'admin.estado') return estado_();
   return err_('NOT_FOUND', 'Acción desconocida.');
 }
