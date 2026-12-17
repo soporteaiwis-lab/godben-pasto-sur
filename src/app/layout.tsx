@@ -1,3 +1,4 @@
+import { BASE } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   description: cfg.seo.descripcion,
   applicationName: "Godben",
   openGraph: { type: "website", locale: "es_CL", siteName: "Godben | Vida en el Sur", title: cfg.seo.titulo, description: cfg.seo.descripcion },
-  icons: { icon: "/brand/icon.svg" },
+  icons: { icon: `${BASE}/brand/icon.svg` },
   robots: { index: true, follow: true },
 };
 export const viewport: Viewport = {

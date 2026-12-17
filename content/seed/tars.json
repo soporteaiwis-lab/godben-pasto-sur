@@ -1,0 +1,265 @@
+[
+  {
+    "id": "T-01",
+    "palabras": [
+      "hola",
+      "buenas",
+      "buenos dias",
+      "buenas tardes",
+      "buenas noches",
+      "que tal"
+    ],
+    "respuesta": "¡Hola! Soy TARS-GB, el asistente de Godben. Puedo contarte de parcelas, precios, zonas, servicios y cómo agendar una visita. ¿Qué te gustaría saber?",
+    "enlaces": []
+  },
+  {
+    "id": "T-02",
+    "palabras": [
+      "precio",
+      "precios",
+      "valor",
+      "valores",
+      "cuanto cuesta",
+      "cuanto cuestan",
+      "cuestan",
+      "cuesta",
+      "cuanto vale",
+      "cuanto valen",
+      "valen",
+      "cuanto sale",
+      "uf",
+      "barato",
+      "caro",
+      "presupuesto"
+    ],
+    "respuesta": "Las parcelas publicadas parten desde {{precio_min}}. Cada ficha muestra el precio y, cuando hay conexión con el valor de la UF, su equivalente referencial en pesos. Los precios pueden cambiar: confirma la disponibilidad con un asesor.",
+    "enlaces": [
+      {
+        "label": "Ver propiedades",
+        "href": "/propiedades/"
+      }
+    ]
+  },
+  {
+    "id": "T-03",
+    "palabras": [
+      "parcela",
+      "parcelas",
+      "propiedad",
+      "propiedades",
+      "casa",
+      "terreno",
+      "comprar",
+      "venta",
+      "vender",
+      "disponible",
+      "disponibilidad"
+    ],
+    "respuesta": "Estas son algunas propiedades publicadas:\n{{props}}\nPuedes filtrarlas por zona, tipo y precio en el catálogo.",
+    "enlaces": [
+      {
+        "label": "Abrir el catálogo",
+        "href": "/propiedades/"
+      }
+    ]
+  },
+  {
+    "id": "T-04",
+    "palabras": [
+      "zona",
+      "zonas",
+      "donde",
+      "ubicacion",
+      "panguipulli",
+      "lanco",
+      "malalhue",
+      "purulon",
+      "melefquen",
+      "huellahue",
+      "los tallos",
+      "region"
+    ],
+    "respuesta": "Trabajamos en {{zonas}}. Cada sector tiene su propio carácter: lago, bosque, cercanía a servicios o a la ruta.",
+    "enlaces": [
+      {
+        "label": "Conocer las zonas",
+        "href": "/zonas/"
+      }
+    ]
+  },
+  {
+    "id": "T-05",
+    "palabras": [
+      "servicio",
+      "servicios",
+      "corretaje",
+      "asesoria",
+      "asesor",
+      "como trabajan",
+      "que hacen"
+    ],
+    "respuesta": "Ofrecemos asesoría de corretaje, compra y venta de propiedades y compra y venta de parcelas. Te acompañamos de principio a fin.",
+    "enlaces": [
+      {
+        "label": "Ver servicios",
+        "href": "/servicios/"
+      }
+    ]
+  },
+  {
+    "id": "T-06",
+    "palabras": [
+      "contacto",
+      "telefono",
+      "llamar",
+      "whatsapp",
+      "correo",
+      "email",
+      "mail",
+      "escribir",
+      "hablar"
+    ],
+    "respuesta": "Puedes escribirnos por WhatsApp al {{telefono}} o al correo {{email}}. También puedes dejar tu consulta en el formulario.",
+    "enlaces": [
+      {
+        "label": "WhatsApp",
+        "href": "{{whatsapp}}"
+      },
+      {
+        "label": "Formulario de contacto",
+        "href": "/contacto/"
+      }
+    ]
+  },
+  {
+    "id": "T-07",
+    "palabras": [
+      "horario",
+      "horarios",
+      "atienden",
+      "abierto",
+      "cuando atienden",
+      "hora"
+    ],
+    "respuesta": "Nuestro horario de atención: {{horarios}}.",
+    "enlaces": [
+      {
+        "label": "Contacto",
+        "href": "/contacto/"
+      }
+    ]
+  },
+  {
+    "id": "T-08",
+    "palabras": [
+      "visita",
+      "visitar",
+      "agendar",
+      "conocer el terreno",
+      "ver la parcela",
+      "coordinar"
+    ],
+    "respuesta": "Para coordinar una visita escríbenos por WhatsApp indicando la propiedad que te interesa; un asesor confirma día y hora.",
+    "enlaces": [
+      {
+        "label": "Agendar por WhatsApp",
+        "href": "{{whatsapp}}"
+      }
+    ]
+  },
+  {
+    "id": "T-09",
+    "palabras": [
+      "pasto sur",
+      "mantencion",
+      "mantener",
+      "corte de pasto",
+      "desmalezado",
+      "poda",
+      "jardin"
+    ],
+    "respuesta": "Pasto Sur es la empresa hermana que se ocupa de la mantención integral de parcelas: corte de pasto, desmalezado, poda y caminos interiores.",
+    "enlaces": [
+      {
+        "label": "Conocer Pasto Sur",
+        "href": "/pasto-sur/"
+      }
+    ]
+  },
+  {
+    "id": "T-10",
+    "palabras": [
+      "taller",
+      "disenar",
+      "diseno",
+      "construir",
+      "piscina",
+      "quincho",
+      "casa del arbol",
+      "soñar",
+      "sueño",
+      "maqueta"
+    ],
+    "respuesta": "En el Taller del Sueño puedes colocar una casa, piscina, quincho o casa del árbol en una parcela y verlos de día, de noche y con lluvia. Funciona en modo privado: nada se guarda ni se envía.",
+    "enlaces": [
+      {
+        "label": "Abrir el Taller",
+        "href": "/taller/"
+      }
+    ]
+  },
+  {
+    "id": "T-11",
+    "palabras": [
+      "sorpresas",
+      "checklist",
+      "antes de comprar",
+      "que debo revisar",
+      "legal",
+      "titulo",
+      "agua",
+      "camino",
+      "inundacion",
+      "riesgo",
+      "costos ocultos",
+      "servidumbre"
+    ],
+    "respuesta": "Preparamos una guía con las preguntas que casi nadie hace al comprar una parcela: títulos, agua, camino en invierno, riesgos, costos ocultos y plazos. No reemplaza asesoría legal ni técnica.",
+    "enlaces": [
+      {
+        "label": "Ver la guía",
+        "href": "/compra-sin-sorpresas/"
+      }
+    ]
+  },
+  {
+    "id": "T-12",
+    "palabras": [
+      "privacidad",
+      "datos",
+      "cookies",
+      "seguridad de mis datos",
+      "confidencial"
+    ],
+    "respuesta": "Tu privacidad importa. El Taller y esta conversación viven solo en tu navegador: no usamos cookies ni historial y no enviamos lo que escribes a ningún servidor. Solo el formulario de contacto envía datos, y únicamente si tú lo presionas.",
+    "enlaces": [
+      {
+        "label": "Política de privacidad",
+        "href": "/privacidad/"
+      }
+    ]
+  },
+  {
+    "id": "T-13",
+    "palabras": [
+      "gracias",
+      "chao",
+      "adios",
+      "hasta luego",
+      "perfecto",
+      "genial"
+    ],
+    "respuesta": "¡Con gusto! Cuando quieras retomar, aquí estaré. Que tengas un excelente día.",
+    "enlaces": []
+  }
+]

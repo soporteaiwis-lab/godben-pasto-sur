@@ -230,3 +230,11 @@
   --c-glint: color-mix(in srgb, #ffe6cb calc(var(--p) * 100%), #5d8aa0);
   background: linear-gradient(to bottom, var(--c-top) 0%, var(--c-mid) 52%, var(--c-hor) 78%);
 }
+
+/* TARS-GB · orbe */
+@keyframes orb-spin { to { transform: rotate(360deg); } }
+@keyframes orb-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.orb-ring { animation: orb-spin 14s linear infinite; }
+.orb-ring-r { animation: orb-spin 22s linear infinite reverse; }
+.orb-active { animation: orb-breathe 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .orb-ring, .orb-ring-r, .orb-active { animation: none; } }

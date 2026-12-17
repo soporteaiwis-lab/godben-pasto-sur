@@ -388,6 +388,25 @@ for cid, cat, qs in CK:
         n += 1; checklist.append({"id": f"CK-{n:02d}", "categoria_id": cid, "categoria": cat, "pregunta": q})
 save("checklist.json", checklist)
 
+
+# ───────────── TARS-GB: intenciones (editables en Sheets; {{tokens}} los resuelve el motor) ─────────────
+tars = [
+ {"id": "T-01", "palabras": ["hola", "buenas", "buenos dias", "buenas tardes", "buenas noches", "que tal"], "respuesta": "¡Hola! Soy TARS-GB, el asistente de Godben. Puedo contarte de parcelas, precios, zonas, servicios y cómo agendar una visita. ¿Qué te gustaría saber?", "enlaces": []},
+ {"id": "T-02", "palabras": ["precio", "precios", "valor", "valores", "cuanto cuesta", "cuanto cuestan", "cuestan", "cuesta", "cuanto vale", "cuanto valen", "valen", "cuanto sale", "uf", "barato", "caro", "presupuesto"], "respuesta": "Las parcelas publicadas parten desde {{precio_min}}. Cada ficha muestra el precio y, cuando hay conexión con el valor de la UF, su equivalente referencial en pesos. Los precios pueden cambiar: confirma la disponibilidad con un asesor.", "enlaces": [{"label": "Ver propiedades", "href": "/propiedades/"}]},
+ {"id": "T-03", "palabras": ["parcela", "parcelas", "propiedad", "propiedades", "casa", "terreno", "comprar", "venta", "vender", "disponible", "disponibilidad"], "respuesta": "Estas son algunas propiedades publicadas:\n{{props}}\nPuedes filtrarlas por zona, tipo y precio en el catálogo.", "enlaces": [{"label": "Abrir el catálogo", "href": "/propiedades/"}]},
+ {"id": "T-04", "palabras": ["zona", "zonas", "donde", "ubicacion", "panguipulli", "lanco", "malalhue", "purulon", "melefquen", "huellahue", "los tallos", "region"], "respuesta": "Trabajamos en {{zonas}}. Cada sector tiene su propio carácter: lago, bosque, cercanía a servicios o a la ruta.", "enlaces": [{"label": "Conocer las zonas", "href": "/zonas/"}]},
+ {"id": "T-05", "palabras": ["servicio", "servicios", "corretaje", "asesoria", "asesor", "como trabajan", "que hacen"], "respuesta": "Ofrecemos asesoría de corretaje, compra y venta de propiedades y compra y venta de parcelas. Te acompañamos de principio a fin.", "enlaces": [{"label": "Ver servicios", "href": "/servicios/"}]},
+ {"id": "T-06", "palabras": ["contacto", "telefono", "llamar", "whatsapp", "correo", "email", "mail", "escribir", "hablar"], "respuesta": "Puedes escribirnos por WhatsApp al {{telefono}} o al correo {{email}}. También puedes dejar tu consulta en el formulario.", "enlaces": [{"label": "WhatsApp", "href": "{{whatsapp}}"}, {"label": "Formulario de contacto", "href": "/contacto/"}]},
+ {"id": "T-07", "palabras": ["horario", "horarios", "atienden", "abierto", "cuando atienden", "hora"], "respuesta": "Nuestro horario de atención: {{horarios}}.", "enlaces": [{"label": "Contacto", "href": "/contacto/"}]},
+ {"id": "T-08", "palabras": ["visita", "visitar", "agendar", "conocer el terreno", "ver la parcela", "coordinar"], "respuesta": "Para coordinar una visita escríbenos por WhatsApp indicando la propiedad que te interesa; un asesor confirma día y hora.", "enlaces": [{"label": "Agendar por WhatsApp", "href": "{{whatsapp}}"}]},
+ {"id": "T-09", "palabras": ["pasto sur", "mantencion", "mantener", "corte de pasto", "desmalezado", "poda", "jardin"], "respuesta": "Pasto Sur es la empresa hermana que se ocupa de la mantención integral de parcelas: corte de pasto, desmalezado, poda y caminos interiores.", "enlaces": [{"label": "Conocer Pasto Sur", "href": "/pasto-sur/"}]},
+ {"id": "T-10", "palabras": ["taller", "disenar", "diseno", "construir", "piscina", "quincho", "casa del arbol", "soñar", "sueño", "maqueta"], "respuesta": "En el Taller del Sueño puedes colocar una casa, piscina, quincho o casa del árbol en una parcela y verlos de día, de noche y con lluvia. Funciona en modo privado: nada se guarda ni se envía.", "enlaces": [{"label": "Abrir el Taller", "href": "/taller/"}]},
+ {"id": "T-11", "palabras": ["sorpresas", "checklist", "antes de comprar", "que debo revisar", "legal", "titulo", "agua", "camino", "inundacion", "riesgo", "costos ocultos", "servidumbre"], "respuesta": "Preparamos una guía con las preguntas que casi nadie hace al comprar una parcela: títulos, agua, camino en invierno, riesgos, costos ocultos y plazos. No reemplaza asesoría legal ni técnica.", "enlaces": [{"label": "Ver la guía", "href": "/compra-sin-sorpresas/"}]},
+ {"id": "T-12", "palabras": ["privacidad", "datos", "cookies", "seguridad de mis datos", "confidencial"], "respuesta": "Tu privacidad importa. El Taller y esta conversación viven solo en tu navegador: no usamos cookies ni historial y no enviamos lo que escribes a ningún servidor. Solo el formulario de contacto envía datos, y únicamente si tú lo presionas.", "enlaces": [{"label": "Política de privacidad", "href": "/privacidad/"}]},
+ {"id": "T-13", "palabras": ["gracias", "chao", "adios", "hasta luego", "perfecto", "genial"], "respuesta": "¡Con gusto! Cuando quieras retomar, aquí estaré. Que tengas un excelente día.", "enlaces": []},
+]
+save("tars.json", tars)
+
 # ───────────── Contenido (labels) ─────────────
 contenido = {
     "home.hero.kicker": "Región de Los Ríos · Chile",
@@ -429,6 +448,20 @@ contenido = {
     "contacto.f.nombre": "Nombre y apellido", "contacto.f.email": "Correo electrónico", "contacto.f.telefono": "Teléfono", "contacto.f.mensaje": "Mensaje (opcional)", "contacto.f.boton": "Enviar mensaje",
     "contacto.f.consentimiento": "Acepto que Godben use estos datos para responder mi consulta.",
     "faq.titulo": "Preguntas frecuentes",
+    "portal.kicker": "Acceso privado", "portal.titulo": "Portal de clientes", "portal.sub": "Consulta el historial de tus operaciones, tus consultas privadas y tus documentos.",
+    "portal.prep.titulo": "Estamos activando el acceso", "portal.prep.texto": "El ingreso con usuario y contraseña asignados se habilita en la próxima etapa. Mientras tanto, tu asesor te comparte la información por los canales habituales.",
+    "portal.f.user": "Usuario", "portal.f.pass": "Clave", "portal.f.entrar": "Ingresar", "portal.salir": "Cerrar sesión", "portal.hola": "Sesión iniciada como",
+    "portal.demo.titulo": "Modo demo activo", "portal.demo.texto": "Estás usando la clave de fábrica. Por seguridad solo verás datos enmascarados y no podrás guardar claves de API. Cambia la clave para continuar.",
+    "portal.clave.titulo": "Cambiar clave", "portal.clave.actual": "Clave actual", "portal.clave.nueva": "Clave nueva", "portal.clave.guardar": "Guardar clave nueva", "portal.clave.reglas": "10 o más caracteres, con letras y números, sin la palabra «godben».", "portal.clave.ok": "Clave actualizada. Modo demo desactivado.",
+    "portal.tablas": "Tablas de la base de datos", "portal.filas": "filas", "portal.tabla.cerrar": "Cerrar tabla", "portal.privada": "privada",
+    "portal.api.titulo": "Claves de API de IA", "portal.api.texto": "Se guardan en el servidor y nunca se vuelven a mostrar. Solo tú, como root, ves este bloque.", "portal.api.proveedor": "Proveedor", "portal.api.clave": "Clave de API", "portal.api.guardar": "Guardar clave", "portal.api.ok": "Clave guardada en el servidor.", "portal.api.cfg": "configurada", "portal.api.nocfg": "sin configurar",
+    "portal.cliente.texto": "Tu historial de operaciones, consultas y documentos estará disponible aquí muy pronto.",
+    "tars.nombre": "TARS-GB", "tars.sub": "Asistente de Godben", "tars.abrir": "Abrir asistente TARS-GB", "tars.cerrar": "Cerrar asistente",
+    "tars.placeholder": "Escribe tu pregunta…", "tars.enviar": "Enviar", "tars.mic": "Hablar", "tars.mic.parar": "Detener", "tars.voz": "Leer respuestas en voz alta",
+    "tars.aviso": "Asistente básico: responde con la información del sitio, sin IA generativa. Esta conversación no se guarda ni se envía.",
+    "tars.mic.aviso": "Para dictar, tu navegador puede enviar el audio a su proveedor de voz (por ejemplo Google en Chrome). Úsalo solo si estás de acuerdo.",
+    "tars.mic.ok": "Entiendo, activar micrófono", "tars.fallback": "No encontré eso en la información del sitio. Puedo conectarte con un asesor para que te responda con precisión.",
+    "tars.chip1": "¿Cuánto cuestan las parcelas?", "tars.chip2": "¿En qué zonas trabajan?", "tars.chip3": "¿Qué debo revisar antes de comprar?", "tars.chip4": "Quiero agendar una visita",
     "taller.kicker": "Taller del Sueño",
     "taller.titulo": "Construye tu sueño en el terreno, antes de comprarlo",
     "taller.sub": "Coloca una casa, una piscina, un quincho o una casa del árbol; cámbiales el color; míralos de día, de tarde, de noche y con lluvia. Es una maqueta ilustrativa, no a escala.",

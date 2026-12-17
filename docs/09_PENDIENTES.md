@@ -51,5 +51,5 @@ Actualizar en cada sesión. `[S]` = supuesto que adopté para avanzar (cámbialo
 ## Bloqueos que requieren a la propietaria de la cuenta (2026-12-17)
 1. **Autorizar el backend** (una sola vez): abrir la hoja «Godben Hub · Base de datos» (Drive de `soporte.aiwis@gmail.com`) → Extensiones → Apps Script, ejecutar `setup` y aceptar permisos (hojas, enviar correo, activadores). Luego ejecutar `instalarTriggers`.
 2. URL del web app: `https://script.google.com/macros/s/AKfycbyGVyv_uQG6ncUMzZvgzKXqrYYeBQvQFMcUyXOCjXs3FGQNCu3sibfwyPVWenoOTd4/exec` (si Google exige reimplementar tras autorizar, volver a correr `clasp create-deployment`).
-3. **Token de GitHub con scope `workflow`**: `gh auth refresh -h github.com -s workflow`; luego mover `tools/ci/deploy.yml` a `.github/workflows/`, crear la variable de Actions `APPS_SCRIPT_URL` y activar Pages (fuente: GitHub Actions).
+3. (Ya no bloquea la publicación: se despliega con `python tools/deploy_pages.py`.) Opcional, para CI automático: **token de GitHub con scope `workflow`**: `gh auth refresh -h github.com -s workflow`; luego mover `tools/ci/deploy.yml` a `.github/workflows/`, crear la variable de Actions `APPS_SCRIPT_URL` y activar Pages (fuente: GitHub Actions).
 4. Cambiar la clave root `godben/godben` en cuanto exista el backend (hasta entonces todo es modo demo).
