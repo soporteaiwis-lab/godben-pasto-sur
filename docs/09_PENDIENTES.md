@@ -36,3 +36,14 @@ Actualizar en cada sesión. `[S]` = supuesto que adopté para avanzar (cámbialo
 - Plano/masterplan de Flor del Lago con lotes numerados, superficies y estado (libre/reservado/vendido).
 - Coordenadas (lat/lng) de cada propiedad; orientación y frente de los lotes.
 - Video dron / fotos 360° reales de los proyectos, si existen.
+
+## Para el Taller del Sueño (ver `14_TALLER_DEL_SUENO.md`)
+- Coordenadas reales (lat/lng) de cada propiedad/parcela — **bloquea** el Informe del Terreno.
+- Fotos 360 equirrectangulares (o dron) por proyecto/sector para los Recorridos 360.
+- Decidir proveedor y tope de gasto para imágenes IA (Gemini/otro) y cuota por visitante.
+- Catastro/uso de suelo/servidumbres por parcela (carga manual en Sheets).
+- Biblioteca de objetos 3D: ¿modelos propios (Blender/GLB) o procedurales? (MVP: procedurales).
+
+## Legal y privacidad (ver `15_PRIVACIDAD_Y_LEYES.md`)
+- Validar con abogado: vigencia de Ley 21.719, política de privacidad definitiva, transferencia internacional (Google/IA), evaluación de impacto.
+- Elegir proveedor de IA que no entrene con datos del usuario; definir plazos de retención por tabla.

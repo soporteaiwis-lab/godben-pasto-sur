@@ -99,3 +99,29 @@ GODBEN_PASTO_SUR/
 
 Respaldos fuera del repo: `C:\Users\USER\GODBEN_BACKUPS\` (zip + `.bundle`).
 Insumos originales fuera del repo: `C:\AIWIS\AIWIS CHILE\AIWIS_360\GODBEN_CL\` (extracción del sitio).
+
+---
+
+## Actualización 2026-12-17 · Árbol de proyecto con capa Claude
+
+```
+GODBEN_PASTO_SUR/
+├─ CLAUDE.md                      ← reglas + orden de lectura para agentes
+├─ .claude/
+│  ├─ settings.json               ← permisos + hook anti-secretos
+│  ├─ agents/                     ← front-3d, backend-apps-script, contenido-sheets, qa-navegador, seguridad, documentalista
+│  └─ commands/                   ← /verificar /respaldar /bitacora /nueva-fase
+├─ prompts/                       ← 00 maestro · 01 front-3d · 02 backend · 03 contenido · 04 TARS-GB · 05 QA
+├─ docs/
+│  ├─ 00_PROMPT_MAESTRO … 09_PENDIENTES
+│  ├─ 10_BENCHMARK.md · 11_PRD.md · 12_HISTORIAS_Y_HITOS.md · 13_ENTORNO_CLAUDE.md · MEMORIA.md
+│  ├─ adr/  bitacora/  fuentes/
+├─ design-system/godben-hub/MASTER.md
+├─ content/seed/*.json            ← semilla (espejo de las hojas)
+├─ backend/apps-script/           ← (H2) Code.gs, Auth.gs, Db.gs, …
+├─ src/{app,components,lib}       ← Next.js (export estático)
+├─ public/{img,brand}
+├─ tools/                         ← backup, secret_scan, build_seed, optimize_images, postbuild, hook_pre_push, new_log
+├─ legacy/gp-hub-mock/            ← módulos archivados
+└─ .github/workflows/deploy.yml   ← Pages (build + deploy + cron 6 h)
+```

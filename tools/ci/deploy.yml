@@ -1,0 +1,32 @@
+name: Deploy a GitHub Pages
+on:
+  push: { branches: [master, main] }
+  workflow_dispatch:
+  schedule: [{ cron: "0 */6 * * *" }]   # reconstruye cada 6 h para tomar cambios de contenido
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_BASE_PATH: /godben-pasto-sur
+      NEXT_PUBLIC_SITE_URL: https://soporteaiwis-lab.github.io
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm ci
+      - run: python tools/secret_scan.py
+      - run: npm run build
+      - run: touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: out }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
