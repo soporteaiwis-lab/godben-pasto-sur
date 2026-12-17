@@ -48,3 +48,6 @@ next-env.d.ts
 
 # clasp (vínculo local al script)
 backend/apps-script/.clasp.json
+
+# generado por next dev
+AGENTS.md
