@@ -1,0 +1,38 @@
+# Pendientes y decisiones abiertas
+
+Actualizar en cada sesión. `[S]` = supuesto que adopté para avanzar (cámbialo si no te sirve).
+
+## Datos que faltan (se cargan en Google Sheets, no en el código)
+| Dato | Tabla | Estado |
+|---|---|---|
+| Facebook / Instagram `godbenasesorias` | Redes | ✔ tomado del sitio actual (verificar que siguen activos) |
+| TikTok, LinkedIn, YouTube, Trello (tablero) | Redes / Integraciones | ✖ PENDIENTE |
+| Correo y teléfono de **Pasto Sur** | Empresas | ✖ PENDIENTE |
+| Dirección física, RUT y razón social de Godben | Config | ✖ PENDIENTE |
+| Correo remitente definitivo (`contacto@godben.cl`) y alias «enviar como» | Config / Integraciones | ✖ PENDIENTE [S: pruebas con soporte.aiwis@gmail.com] |
+| Fotos finales de propiedades (hoy hay miniaturas de WordPress) | Medios | ✖ PENDIENTE [S: se reutilizan las del sitio actual] |
+| Equipo real (nombres, cargos, fotos) | Equipo | ✖ PENDIENTE |
+| Coordenadas de cada propiedad | Propiedades.lat/lng | ✖ PENDIENTE [S: centro de la zona] |
+| Logos originales / manual de marca (si existen) | Medios | ✖ PENDIENTE [S: logo nuevo diseñado en F1] |
+| URL/dominio público de Pasto Sur (si existe) | Empresas | ✖ PENDIENTE |
+| Clientes, ventas e historial **reales** | Clientes/Operaciones | ✖ se cargan **después** de cambiar la clave root |
+
+## Decisiones tuyas
+1. **Repo público**: GitHub Pages gratis lo exige. ¿OK público (código visible, datos no)? [S: sí]
+2. **Nombre del repo**: `godben-pasto-sur` → URL `soporteaiwis-lab.github.io/godben-pasto-sur`. [S: sí]
+3. **Noticias de otras regiones**: ¿retirar, reemplazar por contenido propio o dejar como «lectura de mercado»? [S: mover a Mercado, marcadas como externas]
+4. **Testimonios**: ¿son reales? ¿cuál redacción? Los de «Pasto Sur» → módulo Pasto Sur. [S: se migran con marca `verificado=0`]
+5. **Credencial `godben/godben`**: aceptada como DEMO con bloqueo de datos reales. ¿OK? [S: sí]
+6. **Proveedor de IA**: Gemini por defecto (ya hay una clave local). ¿Otro? [S: Gemini, configurable]
+7. **Corte de godben.cl** a GitHub Pages: ¿cuándo? Hasta entonces el WordPress sigue vivo. [S: no se toca el dominio]
+8. **Quién es root real** cuando cambiemos la clave (correo para recuperación). [S: soporte.aiwis@gmail.com]
+
+## Acciones que requieren tu intervención
+- Habilitar la API de Apps Script en https://script.google.com/home/usersettings (si no está) — `clasp` ya está autenticado.
+- Pegar la API key de IA en el panel root cuando esté listo (o dejarme usar la de `.env.local` solo en local).
+- Aprobar conectores sociales (OAuth) en F5.
+
+## Material del cliente necesario para funciones inspiradas en Urbania 3D
+- Plano/masterplan de Flor del Lago con lotes numerados, superficies y estado (libre/reservado/vendido).
+- Coordenadas (lat/lng) de cada propiedad; orientación y frente de los lotes.
+- Video dron / fotos 360° reales de los proyectos, si existen.

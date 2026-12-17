@@ -1,0 +1,393 @@
+"""Genera content/seed/*.json a partir del contenido extraído de https://www.godben.cl/ (2026-12-17).
+Fuente humana: docs/fuentes/contenido_godben_completo.md.  Re-ejecutable (idempotente).
+Reglas: no inventar datos; lo dudoso se marca (estado_dato / nota_revision); erratas corregidas se listan en `correcciones`.
+Uso: python tools/build_seed.py
+"""
+import json, os, sys
+sys.stdout.reconfigure(encoding="utf-8")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+OUT = os.path.join(ROOT, "content", "seed")
+IMG = os.path.join(ROOT, "public", "img", "s", "manifest.json")
+os.makedirs(OUT, exist_ok=True)
+manifest = json.load(open(IMG, encoding="utf-8")) if os.path.exists(IMG) else {}
+
+def imgs(*keys):
+    out, miss = [], []
+    for k in keys:
+        if k in manifest: out.append({"id": k, **{x: manifest[k][x] for x in ("w", "h", "widths")}})
+        else: miss.append(k)
+    if miss: print("  ! imagen sin optimizar:", miss)
+    return out
+
+def save(name, data):
+    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    print("OK", name)
+
+# ───────────── Empresas / Config ─────────────
+empresas = [
+    {"id": "godben", "nombre": "Godben Soluciones Inmobiliarias", "marca": "Godben | Vida en el Sur", "slug": "godben",
+     "dominio": "www.godben.cl", "email_contacto": "contacto@godben.cl", "telefono": "+56 9 7525 9505",
+     "whatsapp": "56975259505", "activo": True, "estado_dato": "REAL"},
+    {"id": "pastosur", "nombre": "Pasto Sur", "marca": "Pasto Sur · Mantención integral de parcelas", "slug": "pasto-sur",
+     "dominio": None, "email_contacto": None, "telefono": None, "whatsapp": None, "activo": True, "estado_dato": "PENDIENTE",
+     "nota": "Faltan correo, teléfono y dominio públicos de Pasto Sur (ver docs/09_PENDIENTES.md)."},
+]
+config = {
+    "marca": {"nombre": "Godben Soluciones Inmobiliarias", "corto": "Godben", "lema": "Conectamos personas con la vida en el sur",
+              "subtitulo": "Vida en el Sur", "fundador": "Fernando Godoy Benavente", "anios_experiencia": "20+"},
+    "contacto": {"telefono": "+56 9 7525 9505", "telefono_corto": "+56 975259505", "whatsapp": "56975259505",
+                 "whatsapp_url": "https://wa.me/56975259505", "email": "contacto@godben.cl",
+                 "zona": "Región de Los Ríos – Panguipulli, Lanco, Malalhue y alrededores",
+                 "direccion": None, "direccion_estado": "PENDIENTE"},
+    "horarios": [
+        {"dias": "Lunes a Viernes", "horas": "9:00 – 18:00"},
+        {"dias": "Sábado", "horas": "9:00 – 13:00"},
+        {"dias": "Domingo", "horas": "Cerrado"},
+    ],
+    "redes": [
+        {"plataforma": "Facebook", "handle": "godbenasesorias", "url": "https://www.facebook.com/godbenasesorias/", "estado_dato": "REAL"},
+        {"plataforma": "Instagram", "handle": "@godbenasesorias", "url": "https://www.instagram.com/godbenasesorias/", "estado_dato": "REAL"},
+        {"plataforma": "TikTok", "handle": None, "url": None, "estado_dato": "PENDIENTE"},
+        {"plataforma": "LinkedIn", "handle": None, "url": None, "estado_dato": "PENDIENTE"},
+        {"plataforma": "Trello", "handle": None, "url": None, "estado_dato": "PENDIENTE"},
+    ],
+    "zonas_cobertura": ["Panguipulli", "Lanco", "Malalhue", "Melefquén", "Purulón", "Huellahue", "Los Tallos"],
+    "seo": {
+        "titulo": "Parcelas y propiedades en Panguipulli y Lanco | Godben",
+        "descripcion": "Compra, venta y asesoría de parcelas y propiedades en Panguipulli, Lanco, Malalhue, Melefquén, Purulón, Huellahue y Los Tallos.",
+        "idioma": "es-CL",
+    },
+    "creditos": "Sitio original © 2026 Godben · Ingeniería & Creatividad EpaWeb (https://www.epaweb.cl/)",
+    "nota_cobertura": "El sitio actual dice «Los Ríos y Araucanía» en Nuestra Empresa y solo «Los Ríos» en el resto: definir cobertura real.",
+}
+save("empresas.json", empresas)
+save("config.json", config)
+
+# ───────────── Menú ─────────────
+menu = [
+    {"orden": 1, "etiqueta": "Propiedades", "ruta": "/propiedades/", "grupo": "primario", "icono": "map-pinned"},
+    {"orden": 2, "etiqueta": "Servicios", "ruta": "/servicios/", "grupo": "primario", "icono": "handshake"},
+    {"orden": 3, "etiqueta": "Pasto Sur", "ruta": "/pasto-sur/", "grupo": "primario", "icono": "trees"},
+    {"orden": 4, "etiqueta": "Nosotros", "ruta": "/nuestra-empresa/", "grupo": "primario", "icono": "users"},
+    {"orden": 5, "etiqueta": "Contacto", "ruta": "/contacto/", "grupo": "primario", "icono": "message-circle"},
+    {"orden": 6, "etiqueta": "Noticias", "ruta": "/noticias/", "grupo": "secundario", "icono": "newspaper"},
+    {"orden": 7, "etiqueta": "Zonas", "ruta": "/zonas/", "grupo": "secundario", "icono": "mountain"},
+    {"orden": 8, "etiqueta": "Ingresar", "ruta": "/portal/", "grupo": "acceso", "icono": "log-in"},
+]
+save("menu.json", menu)
+
+# ───────────── Servicios ─────────────
+beneficios = ["Asesoría personalizada", "Conocimiento del mercado", "Gestión transparente", "Acompañamiento integral", "Confianza y compromiso"]
+consejos = [
+    {"titulo": "Consejos para la compra", "texto": "Comprar una parcela es una decisión importante. Define tus necesidades, revisa la ubicación, el acceso, la documentación y el potencial del terreno. En Godben te asesoramos para que realices una inversión segura y con total confianza."},
+    {"titulo": "Consejos para la venta", "texto": "Una buena presentación y una tasación adecuada son clave para vender con éxito. Contar con toda la documentación al día y una estrategia de comercialización profesional aumentará las posibilidades de concretar una venta rápida y al mejor precio."},
+    {"titulo": "Consejos para arrendar", "texto": "Antes de arrendar una propiedad, verifica las condiciones del contrato, define claramente los derechos y obligaciones de ambas partes y asegúrate de contar con respaldo profesional. Una buena gestión brinda seguridad tanto al propietario como al arrendatario."},
+]
+servicios = [
+    {"id": "S-001", "slug": "asesoria-de-corretaje", "url_original": "/servicio/asesoria-de-corretaje/", "orden": 1, "icono": "compass",
+     "titulo": "Asesoría de Corretaje",
+     "resumen": "Conocemos el valor de invertir en el sur de Chile y ponemos nuestra experiencia al servicio de cada cliente. Te guiamos durante todo el proceso para que inviertas con seguridad y confianza.",
+     "cuerpo": "En Godben brindamos un servicio de corretaje inmobiliario basado en la confianza, la transparencia y el conocimiento del mercado local. Asesoramos a nuestros clientes en la compra, venta y gestión de propiedades y parcelas en la Región de Los Ríos, incluyendo Panguipulli, Lanco, Malalhue y alrededores, acompañándolos en cada etapa para que tomen decisiones seguras e informadas.",
+     "intro_beneficios": "Nuestro compromiso es entregar una atención cercana y personalizada, comprendiendo las necesidades de cada cliente para ofrecer soluciones inmobiliarias a su medida. Trabajamos con profesionalismo y dedicación para que cada operación se desarrolle de manera segura, transparente y con total confianza.",
+     "beneficios": beneficios, "consejos": consejos, "imagen": imgs("2026-07-parcela-2"), "alt": "Asesoría de corretaje inmobiliario en la Región de Los Ríos"},
+    {"id": "S-002", "slug": "compra-y-venta-de-propiedades", "url_original": "/servicio/compra-y-venta-de-propiedades/", "orden": 2, "icono": "home",
+     "titulo": "Compra y Venta de Propiedades",
+     "resumen": "Ponemos a tu disposición nuestra experiencia y conocimiento del mercado inmobiliario para ayudarte a concretar la compra o venta de tu propiedad con total tranquilidad.",
+     "cuerpo": "En Godben somos especialistas en la compra y venta de propiedades. Te acompañamos con una asesoría personalizada y profesional para que encuentres el hogar ideal o vendas tu propiedad de forma segura y al mejor precio.",
+     "intro_beneficios": "Te ayudamos a comprar o vender tu casa con confianza. En Godben te asesoramos en cada etapa para lograr una operación segura, rápida y exitosa.",
+     "beneficios": beneficios, "consejos": consejos, "imagen": imgs("2026-07-casa-1"), "alt": "Compra y venta de propiedades en la Región de Los Ríos"},
+    {"id": "S-003", "slug": "compra-y-venta-de-parcelas", "url_original": "/servicio/compra-y-venta-de-parcelas/", "orden": 3, "icono": "trees",
+     "titulo": "Compra y Venta de Parcelas",
+     "resumen": "Ofrecemos asesoría especializada en compra y venta de propiedades, entregando un servicio confiable, transparente y personalizado de principio a fin.",
+     "cuerpo": "En Godben somos especialistas en la compra y venta de parcelas. Te acompañamos en cada etapa del proceso con una asesoría cercana, transparente y personalizada, ayudándote a encontrar la mejor alternativa para vivir, invertir o desarrollar tu proyecto en la Región de Los Ríos.",
+     "intro_beneficios": "En Godben trabajamos para que la compra o venta de tu parcela sea un proceso seguro, transparente y sin complicaciones. Te acompañamos en cada etapa con asesoría personalizada, conocimiento del mercado local y un compromiso permanente con tus objetivos.",
+     "beneficios": beneficios, "consejos": consejos, "imagen": imgs("2026-07-parcela-4"), "alt": "Compra y venta de parcelas en el sur de Chile"},
+]
+save("servicios.json", servicios)
+
+# ───────────── Propiedades ─────────────
+CTA_A = "Escríbenos para coordinar una visita o recibir más información. En Godben te asesoramos durante todo el proceso de compra para que inviertas con seguridad y confianza."
+CTA_B = "En Godben te asesoramos durante todo el proceso de compra para que inviertas con seguridad y confianza. Contáctanos y agenda una visita."
+def P(**k):
+    k.setdefault("operacion", "venta"); k.setdefault("estado", "disponible"); k.setdefault("publicada", True)
+    k.setdefault("destacada", False); k.setdefault("lat", None); k.setdefault("lng", None); k.setdefault("coordenadas_estado", "PENDIENTE")
+    k.setdefault("estado_dato", "REAL"); k.setdefault("cta", CTA_A); k.setdefault("permuta", False)
+    return k
+
+propiedades = [
+    P(id="P-001", slug="propiedad-urbana-amplio-terreno-panguipulli-ramon-freire", url_original="/proyecto/propiedad-urbana-amplio-terreno-panguipulli-ramon-freire/",
+      titulo="Propiedad urbana con amplio terreno en Panguipulli | Ramón Freire", tipo="urbana", comuna="Panguipulli", sector="Ramón Freire 476, Panguipulli",
+      sup_terreno_m2=4130, sup_construida_m2=160, precio=21679, moneda="UF", destacada=True, orden=1,
+      resumen="Propiedad urbana en calle Ramón Freire, Panguipulli: 4.130 m² de terreno y construcción de madera de 160 m² en dos niveles.",
+      descripcion=["Godben | Vida en el Sur presenta esta propiedad urbana ubicada en calle Ramón Freire, en la ciudad de Panguipulli, Región de Los Ríos.",
+                   "La propiedad cuenta con una superficie de terreno de 4.130 m² y una construcción de madera de 160 m², distribuida en dos niveles.",
+                   "Dispone de una vivienda, amplias áreas exteriores y abundante vegetación.",
+                   "Por su ubicación urbana, amplitud y conectividad, constituye una alternativa especialmente atractiva para inversionistas que buscan desarrollar cabañas, un proyecto inmobiliario u otra iniciativa comercial dentro de Panguipulli.",
+                   "Valor de venta: UF 21.679. Comercializa Godben | Vida en el Sur."],
+      caracteristicas=["Propiedad urbana en venta.", "Ubicación: Ramón Freire 476, Panguipulli.", "Superficie de terreno: 4.130 m².", "Superficie construida: 160 m².",
+                       "Construcción de madera distribuida en dos niveles.", "Sin gastos comunes.", "Amplias áreas exteriores y abundante vegetación.",
+                       "Potencial para inversión, cabañas o proyecto inmobiliario dentro de Panguipulli."],
+      ficha=[["Ubicación", "Panguipulli, Región de Los Ríos"], ["Terreno", "4.130 m²"], ["Construcción", "160 m²"], ["Tipo", "Propiedad urbana"], ["Estructura", "Madera | 2 niveles"]],
+      meta_desc="Propiedad urbana en venta en Ramón Freire, Panguipulli, con 4.130 m² de terreno, construcción de madera de 160 m² y atractivo potencial de inversión.",
+      cta="Escríbenos para solicitar más información. En Godben te asesoramos durante todo el proceso de compra con atención cercana y profesional.",
+      imagenes=["2026-10-1001048019", "2026-10-1001048021", "2026-10-1001048023", "2026-10-1001048024", "2026-10-1001048026", "2026-10-1001048028", "2026-10-1001048032", "2026-10-1001048034", "2026-10-1001048035", "2026-10-1001048037"]),
+    P(id="P-002", slug="parcela-borde-ruta-ch-203-malalhue", url_original="/proyecto/parcela-borde-ruta-ch-203-malalhue/",
+      titulo="Parcela borde Ruta CH-203 – Malalhue", tipo="parcela", comuna="Lanco", sector="Malalhue",
+      sup_terreno_m2=5400, precio=60000000, moneda="CLP", destacada=True, orden=2,
+      resumen="Parcela de 5.400 m² a la salida de Malalhue hacia Panguipulli, con acceso inmediato a la Ruta CH-203 y ~50 m de borde de río.",
+      descripcion=["EN VENTA hermosa parcela de 5.400 m² ubicada a la salida de Malalhue en dirección a Panguipulli, con excelente conectividad y acceso inmediato a la Ruta CH-203.",
+                   "La propiedad combina terreno principalmente plano, vegetación y bosque nativo en su parte posterior, donde además cuenta con aproximadamente 50 metros de borde de río.",
+                   "Por su ubicación estratégica, características naturales y acceso expedito, representa una atractiva alternativa para vivienda, inversión turística o desarrollo comercial."],
+      caracteristicas=["Superficie total de 5.400 m².", "Aproximadamente 50 metros de borde de río en el fondo.", "Terreno principalmente plano.", "Sector de bosque y vegetación nativa.",
+                       "Propiedad completamente cercada.", "Electricidad instalada con medidor.", "Pequeña caseta o leñera.", "Excelente acceso desde Ruta CH-203.",
+                       "A pocos minutos de Malalhue.", "Aproximadamente a 15 minutos de Panguipulli y sectores de playa.", "Atractiva para vivienda, inversión turística o desarrollo comercial."],
+      ficha=[["Ubicación", "Malalhue, comuna de Lanco, Región de Los Ríos"], ["Superficie", "5.400 m²"], ["Borde de río", "Aproximadamente 50 metros"], ["Entorno", "Terreno plano, bosque y vegetación nativa"], ["Acceso", "Borde Ruta CH-203"]],
+      ubicacion_texto="Salida de Malalhue en dirección a Panguipulli, con acceso inmediato a la Ruta CH-203 y excelente conectividad hacia Panguipulli y sectores de playa.",
+      meta_desc="Parcela en venta junto a Ruta CH-203 en Malalhue. Revisa ubicación, superficie, precio y antecedentes publicados, y consulta disponibilidad con Godben.",
+      imagenes=["2026-09-parcela-borde-ruta-ch203-malalhue", "2026-09-01-1000363364", "2026-09-02-1000363361", "2026-09-03-1000363359", "2026-09-04-1000363357", "2026-09-05-1000363354", "2026-09-06-1000363376", "2026-09-07-1000363375", "2026-09-08-1000363373", "2026-09-09-1000363370", "2026-09-10-1000363367"]),
+    P(id="P-003", slug="parcela-con-casa-rustica-en-malalhue-5000-m2", url_original="/proyecto/parcela-con-casa-rustica-en-malalhue-5-000-m%c2%b2/",
+      titulo="Parcela con casa rústica en Malalhue | 5.000 m²", tipo="parcela_casa", comuna="Lanco", sector="Malalhue",
+      sup_terreno_m2=5000, sup_construida_m2=82, dormitorios=4, banos=1, precio=4160, moneda="UF", destacada=True, orden=3,
+      resumen="Parcela de 5.000 m² con casa de ~82 m² en pino Oregón con vigas a la vista, en un sector tranquilo de Malalhue.",
+      descripcion=["Parcela de 5.000 m² con casa de aproximadamente 82 m², ubicada en un sector tranquilo de Malalhue, Región de Los Ríos.",
+                   "La vivienda fue construida en pino Oregón, tanto en su interior como en el exterior, y cuenta con vigas a la vista que le entregan un estilo rústico y acogedor. Dispone de espacios funcionales para la vida familiar y un terreno con infraestructura para desarrollar una quinta, invernadero o actividades de campo.",
+                   "Una excelente alternativa para quienes buscan vivir rodeados de tranquilidad, naturaleza y espacio en el sur de Chile."],
+      caracteristicas=["Terreno de 5.000 m².", "Casa de aproximadamente 82 m².", "Construcción en pino Oregón con vigas a la vista.", "Cuatro dormitorios y un baño.", "Estacionamiento para dos vehículos.",
+                       "Lavandería y cocina con muebles rústicos.", "Combustión lenta, calefont y termo eléctrico.", "Corredor techado a lo largo y frente de la casa.", "Bodega e invernadero.",
+                       "Pequeña quinta y corral para ovejas y cerdos.", "Luz eléctrica y agua potable.", "Sector tranquilo de Malalhue."],
+      ficha=[["Ubicación", "Malalhue, Región de Los Ríos"], ["Terreno", "5.000 m²"], ["Construcción", "82 m² aprox."], ["Dormitorios", "4 dormitorios · 1 baño"], ["Entorno", "Tranquilo y rural"]],
+      meta_desc="Parcela de 5.000 m² con casa rústica en Malalhue. Revisa la ficha, sus características y disponibilidad, y contacta a Godben para más información.",
+      imagenes=["2026-09-01-1000962532", "2026-09-02-1000962535", "2026-09-03-1000962537", "2026-09-04-1000962541", "2026-09-05-1000962542", "2026-09-06-1000962549", "2026-09-07-1000962557", "2026-09-08-1000962570", "2026-09-09-1000962574", "2026-09-10-1000962585"]),
+    P(id="P-004", slug="propiedad-de-inversion-con-3-arriendos-panguipulli", url_original="/proyecto/propiedad-de-inversion-con-3-arriendos-panguipulli/",
+      titulo="Propiedad de inversión con 3 arriendos – Panguipulli", tipo="inversion", comuna="Panguipulli", sector="Cerca del Terminal de Buses",
+      sup_terreno_m2=326, sup_construida_m2=239, precio=4895, moneda="UF", orden=4,
+      resumen="Casa principal de dos pisos más tres unidades independientes en arriendo, cerca del Terminal de Buses de Panguipulli.",
+      descripcion=["Propiedad urbana en venta, ubicada en un sector de excelente conectividad y muy cerca del Terminal de Buses de Panguipulli.",
+                   "Una alternativa ideal para quienes buscan una vivienda principal y, al mismo tiempo, una oportunidad de inversión con ingresos por arriendo. La propiedad cuenta con una construcción principal de dos pisos y tres unidades independientes actualmente destinadas a arriendo: una cabaña en la parte posterior y dos anexos laterales tipo casa o habitación.",
+                   "Por su distribución y ubicación, ofrece gran potencial para continuar desarrollando arriendos residenciales, cabañas o departamentos destinados al turismo."],
+      caracteristicas=["Superficie de terreno: 326 m².", "Superficie construida aproximada: 239 m².", "Casa principal de dos pisos.", "Tres unidades independientes para arriendo.", "Una cabaña posterior y dos anexos laterales.",
+                       "Cercana al Terminal de Buses de Panguipulli.", "Sector urbano con muy buena conectividad.", "Excelente alternativa habitacional y de inversión."],
+      ficha=[["Ubicación", "Panguipulli, Región de Los Ríos"], ["Terreno", "326 m²"], ["Construcción", "239 m² aprox."], ["Unidades", "Casa principal + 3 arriendos"], ["Conectividad", "Cercana al Terminal de Buses"]],
+      meta_desc="Propiedad de inversión con tres arriendos en Panguipulli. Revisa los antecedentes y características publicadas y consulta disponibilidad directamente con Godben.",
+      imagenes=["2026-09-01-1001012075", "2026-09-02-1001012076", "2026-09-03-1001012074", "2026-09-04-1001012073", "2026-09-05-1001012071", "2026-09-06-1001012069"]),
+    P(id="P-005", slug="parcela-de-5000-m2-en-purulon-lanco", url_original="/proyecto/parcela-de-5-000-m%c2%b2-en-purulon-lanco/",
+      titulo="Parcela de 5.000 m² en Purulón, Lanco", tipo="parcela", comuna="Lanco", sector="Purulón",
+      sup_terreno_m2=5000, precio=42000000, moneda="CLP", permuta=True, orden=5,
+      resumen="Parcela plana, limpia y cercada de 5.000 m² a pasos de la Ruta CH-203, con estero todo el año y APR en el sector.",
+      descripcion=["Hermosa parcela de 5.000 m², ubicada en Purulón, comuna de Lanco, a pocos metros de la Ruta CH-203 que conecta Lanco y Panguipulli. El terreno es plano, limpio y cercado, con muy buen acceso y un entorno tranquilo y rural. Una excelente alternativa para vivir, invertir o proyectar una propiedad en el sur de Chile."],
+      caracteristicas=["Terreno plano y limpio.", "Parcela cercada.", "Muy buen acceso, a pocos metros de la Ruta CH-203.", "APR disponible en el sector.", "Poste eléctrico cercano para conexión.",
+                       "Estero con agua todo el año al fondo de la parcela.", "Entorno tranquilo y rural.", "Se evalúa permuta por parcela similar en los alrededores de Panguipulli."],
+      ficha=[["Ubicación", "Purulón, Lanco, Región de Los Ríos"], ["Superficie", "5.000 m²"], ["Entorno", "Rural, plano y cercado"], ["Agua", "Estero todo el año; APR en el sector"], ["Acceso", "A pocos metros de Ruta CH-203"]],
+      meta_desc="Parcela de 5.000 m² en Purulón, comuna de Lanco. Revisa ubicación, características y precio publicado, y consulta su disponibilidad con Godben.",
+      imagenes=["2026-09-purulon-catalogo"]),
+    P(id="P-006", slug="terreno-comercial-600m2-centro-de-malalhue", url_original="/proyecto/terreno-comercial-600m%c2%b2-centro-de-malalhue/",
+      titulo="Terreno comercial 600 m² – Centro de Malalhue", tipo="comercial", comuna="Lanco", sector="Centro de Malalhue",
+      sup_terreno_m2=600, precio=110000000, moneda="CLP", orden=6, cta=CTA_B,
+      resumen="600 m² (12 × 50 m) en pleno centro comercial de Malalhue, con casa regularizada, segunda construcción y documentación al día.",
+      descripcion=["Ubicación privilegiada en pleno centro de Malalhue. Esta propiedad se encuentra en una zona 100% comercial con un alto flujo peatonal diario, ubicada justo frente a panadería de alto movimiento y a pasos de supermercados, fruterías y comercio local.",
+                   "Cuenta con una superficie total de 600 m² (12 metros de frente x 50 metros de fondo) e incluye construcciones existentes: una casa principal en el frente (regularizada) y una segunda construcción en la parte posterior.",
+                   "Es una gran oportunidad de inversión con alta plusvalía, ideal para desarrollo comercial (locales, minimarket, bodegas, arriendo o proyecto mixto). Su ubicación estratégica asegura visibilidad y flujo constante de clientes. Documentación al día y en orden, lista para transferir."],
+      caracteristicas=["Superficie total de 600 m² (12 m x 50 m).", "Ubicación 100% comercial en el centro de Malalhue.", "Casa principal regularizada en el frente.", "Segunda construcción en la parte posterior.",
+                       "Alto flujo peatonal diario y visibilidad constante.", "A pasos de supermercados, comercio local y frente a panadería.", "Ideal para locales, minimarket, bodegas o proyecto mixto.", "Documentación al día y en orden lista para transferir."],
+      ficha=[["Ubicación", "Centro de Malalhue, Región de Los Ríos"], ["Superficie", "600 m² (12 m x 50 m)"], ["Uso de suelo", "Comercial / Mixto"], ["Construcciones", "Casa frente (regularizada) + segunda construcción"], ["Estado legal", "Documentación al día"]],
+      meta_desc="Terreno comercial de 600 m² en el centro de Malalhue, con dos construcciones, alto flujo peatonal y documentación al día.",
+      imagenes=["2026-07-centro-de-malalhue-1", "2026-07-centro-de-malalhue-2"]),
+    P(id="P-007", slug="parcela-en-venta-flor-del-lago-panguipulli", url_original="/proyecto/parcela-en-venta-flor-del-lago-panguipulli/",
+      titulo="Parcela en venta – Flor del Lago, Panguipulli", tipo="parcela", comuna="Panguipulli", sector="Flor del Lago", proyecto_id="PR-001",
+      sup_terreno_m2=5000, precio=2800, moneda="UF", destacada=True, orden=7, cta=CTA_B,
+      resumen="La única parcela disponible de Flor del Lago con bosque nativo en un deslinde y vistas al Lago Panguipulli y al volcán Mocho-Choshuenco.",
+      descripcion=["Vivir en Panguipulli no es solo cambiar de dirección, es cambiar de vida.",
+                   "Esta exclusiva parcela de 5.000 m² forma parte del consolidado proyecto Flor del Lago, ubicado a pocos minutos del centro de Panguipulli con acceso directo desde la Ruta Internacional CH-203.",
+                   "Es la única parcela actualmente disponible que cuenta con un hermoso entorno de bosque nativo en uno de sus deslindes, entregando privacidad y una conexión única con la naturaleza.",
+                   "Desde el terreno se aprecian espectaculares vistas panorámicas al Lago Panguipulli, la isla y el Volcán Mocho-Choshuenco.",
+                   "Ideal para quienes buscan tranquilidad, naturaleza y una excelente inversión en el sur de Chile."],
+      caracteristicas=["Parcela de 5.000 m².", "Bosque nativo en uno de sus deslindes.", "Vista panorámica al Lago Panguipulli.", "Vista al Volcán Mocho-Choshuenco.", "Excelente conectividad.", "A pocos minutos del centro.", "Acceso desde Ruta Internacional CH-203.", "Ideal para vivienda o inversión."],
+      ficha=[["Ubicación", "Panguipulli, Región de Los Ríos"], ["Superficie", "5.000 m²"], ["Entorno", "Bosque nativo"], ["Acceso", "Ruta Internacional CH-203"], ["Vista", "Lago Panguipulli y Volcán Mocho-Choshuenco"]],
+      meta_desc="Parcela de 5.000 m² en Flor del Lago, Panguipulli, con bosque nativo, vista al lago y al volcán Mocho-Choshuenco, y acceso por Ruta CH-203.",
+      imagenes=["2026-07-flor-del-lago-1", "2026-07-flor-del-lago-2"]),
+    P(id="P-008", slug="parcela-con-casa-en-ruta-ch-203-1-ha", url_original="/proyecto/parcela-con-casa-en-ruta-ch-203-1-ha/",
+      titulo="Parcela con casa en Ruta CH-203 | 1 ha", tipo="parcela_casa", comuna="Lanco", sector="Ruta CH-203, entre Lanco y Panguipulli",
+      sup_terreno_m2=10000, dormitorios=5, banos=3, precio=160000000, moneda="CLP", orden=8,
+      resumen="Hectárea con casa de 5 dormitorios y 3 baños, quincho, invernadero y frutales, al borde de la Ruta CH-203: 10 min de Lanco y 20 min de Panguipulli.",
+      descripcion=["Hermosa parcela de 1 hectárea (10.000 m²) ubicada al borde de la ruta internacional CH-203, con excelente conectividad entre Lanco y Panguipulli.",
+                   "Un lugar ideal para quienes buscan vivir en el sur con tranquilidad, naturaleza y fácil acceso.",
+                   "Ubicada en un punto estratégico: a solo 10 minutos de Lanco, 20 minutos de Panguipulli y con acceso directo por ruta principal. Una propiedad muy completa, perfecta para vivir, descansar o desarrollar un proyecto familiar en el sur de Chile."],
+      caracteristicas=["Casa principal con 5 dormitorios y 3 baños.", "Amplio living comedor y cocina sureña espaciosa.", "Espacio cerrado contiguo ideal como quincho.", "Invernadero, bodega y leñera.", "Árboles frutales y áreas verdes consolidadas.",
+                       "Jardín formado que entrega armonía y privacidad.", "Acceso directo por Ruta Internacional CH-203.", "A 10 min de Lanco y 20 min de Panguipulli."],
+      ficha=[["Ubicación", "Ruta CH-203, Lanco – Panguipulli"], ["Superficie", "1 hectárea (10.000 m²)"], ["Distribución", "5 dorm. / 3 baños / quincho"], ["Entorno", "Jardín, frutales, invernadero"], ["Acceso", "Borde de Ruta CH-203"]],
+      meta_desc="Parcela con casa de 1 hectárea en Ruta CH-203. Revisa las características y antecedentes publicados y consulta disponibilidad directamente con Godben.",
+      imagenes=["2026-07-casa-1", "2026-07-casa--2"]),
+    P(id="P-009", slug="parcelas-con-vista-al-lago-flor-del-lago", url_original="/proyecto/parcelas-con-vista-al-lago/",
+      titulo="Parcelas con vista al lago – Flor del Lago, Panguipulli", tipo="parcela", comuna="Panguipulli", sector="Flor del Lago (a 2 km del centro)", proyecto_id="PR-001",
+      sup_terreno_m2=5000, precio=2500, moneda="UF", destacada=True, orden=9, cta=CTA_B,
+      resumen="Parcelas de 5.000 m² en Flor del Lago a 2 km del centro de Panguipulli: agua y electricidad soterrada operativas, acceso controlado con portón por app.",
+      descripcion=["Vivir en Panguipulli no es solo cambiar de dirección… es cambiar de vida.",
+                   "Flor del Lago es un proyecto consolidado, ubicado en un sector estratégico y de alta plusvalía, al borde de la Ruta Internacional CH-203 y a solo 2 km del centro de Panguipulli. Cuenta con conectividad inmediata, acceso directo y un entorno natural privilegiado.",
+                   "Parcelas de 5.000 m² con lomaje suave y espectaculares vistas al Lago Panguipulli, la cordillera y los volcanes. Un lugar donde la naturaleza, la seguridad y la proyección de inversión se unen en un solo proyecto.",
+                   "Pensado para quienes valoran la tranquilidad, seguridad y calidad de vida sin perder conexión con la ciudad. Ideal para primera vivienda, segunda vivienda o inversión con visión a largo plazo."],
+      caracteristicas=["Parcelas de 5.000 m².", "Vista al lago, volcanes y cordillera.", "Terrenos con lomaje suave y excelente orientación.", "Agua potable lista y operativa.", "Electricidad soterrada lista y operativa.", "Caminos interiores consolidados.",
+                       "Acceso controlado con cámaras de seguridad.", "Portón eléctrico automatizado con apertura por app móvil.", "A solo 2 km del centro de Panguipulli."],
+      ficha=[["Ubicación", "Panguipulli (a 2 km del centro)"], ["Superficie", "5.000 m²"], ["Servicios", "Agua y luz soterrada operativas"], ["Seguridad", "Portón eléctrico por app y cámaras"], ["Vista", "Lago Panguipulli y volcanes"]],
+      meta_desc="Parcelas de 5.000 m² en Flor del Lago, a 2 km del centro de Panguipulli, con vista al lago, servicios operativos y acceso controlado.",
+      imagenes=["2025-08-flor-1", "2025-08-flor-2"]),
+]
+for p in propiedades:
+    p["imagenes"] = imgs(*p["imagenes"])
+    p["tiene_fotos"] = bool(p["imagenes"])
+save("propiedades.json", propiedades)
+save("proyectos.json", [{"id": "PR-001", "slug": "flor-del-lago", "nombre": "Flor del Lago", "comuna": "Panguipulli",
+                         "descripcion": "Proyecto consolidado de parcelas de 5.000 m² a 2 km del centro de Panguipulli, al borde de la Ruta CH-203, con vistas al lago y los volcanes."}])
+
+# ───────────── Zonas (landing /parcelas-panguipulli-lanco-los-rios/) ─────────────
+zonas = [
+    {"id": "Z-001", "slug": "panguipulli", "nombre": "Panguipulli y alrededores", "comuna": "Panguipulli",
+     "descripcion": "Atendemos búsquedas de parcelas, terrenos y otras propiedades en la comuna de Panguipulli y sectores cercanos dentro de nuestra zona de trabajo."},
+    {"id": "Z-002", "slug": "lanco", "nombre": "Lanco y alrededores", "comuna": "Lanco",
+     "descripcion": "También gestionamos oportunidades inmobiliarias en la comuna de Lanco y sus alrededores, incluyendo publicaciones ubicadas en Purulón cuando existe disponibilidad."},
+    {"id": "Z-003", "slug": "malalhue", "nombre": "Malalhue", "comuna": "Lanco", "descripcion": "Sector parte de la cobertura territorial de Godben. La disponibilidad cambia: revisa las fichas publicadas o consulta por una ubicación específica."},
+    {"id": "Z-004", "slug": "melefquen", "nombre": "Melefquén", "comuna": "Panguipulli", "descripcion": "Sector parte de la cobertura territorial de Godben. La disponibilidad cambia: revisa las fichas publicadas o consulta por una ubicación específica."},
+    {"id": "Z-005", "slug": "purulon", "nombre": "Purulón", "comuna": "Lanco", "descripcion": "Sector parte de la cobertura territorial de Godben. La disponibilidad cambia: revisa las fichas publicadas o consulta por una ubicación específica."},
+    {"id": "Z-006", "slug": "huellahue", "nombre": "Huellahue", "comuna": "Panguipulli", "descripcion": "Sector parte de la cobertura territorial de Godben. La disponibilidad cambia: revisa las fichas publicadas o consulta por una ubicación específica."},
+    {"id": "Z-007", "slug": "los-tallos", "nombre": "Los Tallos", "comuna": "Panguipulli", "descripcion": "Sector parte de la cobertura territorial de Godben. La disponibilidad cambia: revisa las fichas publicadas o consulta por una ubicación específica.",
+     "nota_revision": "La comuna de cada sector menor (Melefquén, Huellahue, Los Tallos) no figura en el sitio original: se asignó por conocimiento general; confirmar."},
+]
+save("zonas.json", zonas)
+
+faq = [
+    {"id": "F-001", "orden": 1, "pregunta": "¿En qué zonas trabaja Godben?", "respuesta": "Trabajamos en Panguipulli y alrededores, Lanco y alrededores, Malalhue, Melefquén, Purulón, Huellahue y Los Tallos, en la Región de Los Ríos."},
+    {"id": "F-002", "orden": 2, "pregunta": "¿Puedo consultar si vivo en otra región de Chile?", "respuesta": "Sí. Puedes contactarnos por WhatsApp, teléfono o mediante el formulario del sitio para consultar las propiedades disponibles y coordinar una conversación con el equipo."},
+    {"id": "F-003", "orden": 3, "pregunta": "¿Dónde reviso precios y superficies?", "respuesta": "Los datos comerciales deben revisarse directamente en cada ficha publicada. Si necesitas confirmar información, contáctanos antes de tomar una decisión."},
+    {"id": "F-004", "orden": 4, "pregunta": "¿Cómo sé qué propiedades continúan disponibles?", "respuesta": "Consulta el catálogo de propiedades y escríbenos indicando la ficha que te interesa. La disponibilidad puede cambiar."},
+]
+save("faq.json", faq)
+
+# ───────────── Testimonios ─────────────
+NOTA_T = "REVISAR: la foto del sitio original es de demostración del tema; confirmar que es cliente real y autorizó publicar. El texto corto de las páginas de servicio hablaba de jardinería («Pasto Sur»)."
+testimonios = [
+    {"id": "T-001", "nombre": "Claudia Contreras", "lugar": "Panguipulli", "empresa_id": "godben", "verificado": False, "publicado": True,
+     "texto": "Llevaba meses buscando una oportunidad comercial con buena ubicación y plusvalía en la Región de Los Ríos. Con el equipo de Godben la gestión fue rápida y muy transparente; la propiedad tenía toda la documentación al día tal como lo prometieron y el proceso de firma salió sin ningún contratiempo. Gran asesoría profesional.",
+     "texto_original_pastosur": "Terminaron el trabajo a tiempo y quedó mejor de lo esperado. Estamos muy satisfechos.", "nota_revision": NOTA_T},
+    {"id": "T-002", "nombre": "Rodrigo Salazar", "lugar": "Lanco", "empresa_id": "godben", "verificado": False, "publicado": True,
+     "texto": "Comprar una propiedad ya construida a distancia daba un poco de susto, pero la transparencia de Godben hizo toda la diferencia. Nos coordinaron las visitas sin problemas, resolvieron cada duda sobre la casa y el terreno, y nos acompañaron hasta la entrega final. Quedamos felices con nuestro nuevo hogar y el entorno natural.",
+     "texto_original_pastosur": "Excelente trabajo, excelente mano de obra. El trabajo fue impecable, minucioso y profesional.", "nota_revision": NOTA_T},
+    {"id": "T-003", "nombre": "Andrés Barra", "lugar": "Malalhue", "empresa_id": "godben", "verificado": False, "publicado": True,
+     "texto": "Queríamos un refugio familiar en el sur para descansar los fines de semana. Desde el primer contacto en la web nos guiaron paso a paso, recomendándonos la opción que mejor se ajustaba a lo que buscábamos en cuanto a conectividad y seguridad. Muy agradecidos por la dedicación y el profesionalismo durante todo el flujo de compra.",
+     "texto_original_pastosur": "Increíble diseño de nuestra parcela. Pasto Sur ha sido una solución total, son muy profesionales.", "nota_revision": NOTA_T},
+    {"id": "T-004", "nombre": "Carolina y Felipe", "lugar": "Malalhue", "empresa_id": "godben", "verificado": False, "publicado": True,
+     "texto": "Buscábamos un terreno con vista al lago para construir nuestra casa definitiva y el proceso con Godben fue impecable. Nos transmitieron mucha tranquilidad desde el primer día, explicándonos claramente los deslindes, accesos y la factibilidad de agua y luz. La atención fue muy personalizada y cercana. ¡Totalmente recomendados para quienes quieren dar el paso de irse al sur!",
+     "texto_original_pastosur": "Pasto Sur me ayudó a transformar mi parcela en un espacio limpio, ordenado y agradable. Su servicio fue puntual, profesional y de excelente calidad.",
+     "nota_revision": NOTA_T + " El slug original era «marta-y-luis-alvarado» (nombre distinto)."},
+]
+save("testimonios.json", testimonios)
+
+# ───────────── Noticias ─────────────
+noticias = [
+    {"id": "N-001", "slug": "auge-de-parcelas-sostenibles-en-los-lagos", "url_original": "/auge-de-parcelas-sostenibles-en-los-lagos-impulsa-la-necesidad-de-asesoria-especializada/",
+     "titulo": "Auge de parcelas sostenibles en Los Lagos impulsa la necesidad de asesoría especializada", "fecha": "2026-07-23", "autor": "admin", "categoria": "Noticias", "publicada": True,
+     "imagen": imgs("2026-07-noticia-1-1"), "externa": True,
+     "resumen": "PUERTO VARAS, Chile — El mercado de propiedades en la Región de Los Lagos está experimentando una transformación sin precedentes…",
+     "cuerpo": ["PUERTO VARAS, Chile — El mercado de propiedades en la Región de Los Lagos está experimentando una transformación sin precedentes, marcada por una demanda masiva de parcelas de agrado con enfoque en la sostenibilidad y la conservación. Según datos recientes de las principales corredoras de la zona, las búsquedas de terrenos que incluyen bosque nativo, acceso controlado a agua y normativas internas de protección ambiental han aumentado un 45% en el último año.",
+                "Este fenómeno ha generado un cuello de botella para los compradores que no cuentan con asesoría especializada. «Muchos clientes llegan buscando un sueño ecológico, pero desconocen las complejidades legales de los derechos de agua, el cambio de uso de suelo o los planes de manejo forestal requeridos para construir sin dañar», explica Carmen Gloria Cerda, presidenta del gremio local de corredores. Las empresas de corretaje que han integrado departamentos de asesoría técnico-legal están liderando las operaciones exitosas, garantizando que la inversión sea segura y ambientalmente responsable. Se proyecta que esta tendencia de «lujo sustentable» duplique la plusvalía de ciertos sectores en la cuenca del Lago Llanquihue para fines de 2026."],
+     "nota_revision": "Región de Los Lagos (no Los Ríos). Cifras y cita sin fuente verificable. Decidir: retirar, reemplazar por contenido propio o dejar como lectura externa."},
+    {"id": "N-002", "slug": "transformacion-digital-del-corretaje-en-la-patagonia", "url_original": "/transformacion-digital-del-corretaje-en-la-patagonia-uniendo-tecnologia-y-cercania/",
+     "titulo": "Transformación digital del corretaje en la Patagonia: uniendo tecnología y cercanía", "fecha": "2026-06-09", "autor": "admin", "categoria": "Noticias", "publicada": True,
+     "imagen": imgs("2026-06-noticia-1-2"), "externa": True,
+     "resumen": "COYHAIQUE, Chile — La Región de Aysén, conocida por su belleza indómita y propiedades de gran extensión, está viviendo una…",
+     "cuerpo": ["COYHAIQUE, Chile — La Región de Aysén, conocida por su belleza indómita y propiedades de gran extensión, está viviendo una revolución silenciosa en la forma en que se compran y venden bienes raíces. El corretaje tradicional está dando paso a un modelo híbrido donde la transformación digital y la asesoría personalizada en terreno son inseparables. Empresas líderes en la zona han reportado un aumento del 60% en cierres de operaciones con clientes internacionales y de Santiago gracias al uso intensivo de tecnologías de visualización y gestión remota.",
+                "«En la Patagonia, las distancias son enormes; una propiedad puede estar a horas de la ciudad más cercana», comenta Ricardo Lagos, fundador de una corredora tecnológica en Coyhaique. «Hoy, la primera visita es virtual: usamos tours 360°, drones de alta resolución y modelos digitales del terreno. Sin embargo, el cierre de la operación sigue requiriendo que nuestro asesor verifique en persona la conectividad, los deslindes y la realidad vecinal». Este nuevo enfoque permite a los inversores tomar decisiones informadas sin múltiples viajes, mientras que los vendedores obtienen una exposición global de sus propiedades. La implementación exitosa de estas herramientas, combinada con la asesoría experta sobre la realidad patagónica, está redefiniendo el estándar de profesionalismo en el extremo sur del país."],
+     "nota_revision": "Región de Aysén. Cifra y cita sin fuente verificable. Misma decisión que N-001."},
+    {"id": "N-003", "slug": "fortalecen-el-emprendimiento-femenino-en-panguipulli-viraliza-los-rios", "url_original": "/fortalecen-el-emprendimiento-femenino-en-panguipulli-a-traves-del-programa-viraliza-los-rios/",
+     "titulo": "Fortalecen el emprendimiento femenino en Panguipulli a través del programa «Viraliza Los Ríos»", "fecha": "2026-03-20", "autor": "admin", "categoria": "Noticias", "publicada": True,
+     "imagen": imgs("2026-01-noticia-1-3"), "externa": False,
+     "resumen": "PANGUIPULLI, Chile — En un esfuerzo por impulsar la economía local y poner en valor la identidad cultural de la zona, concluyó con éxito el programa «Viraliza Los Ríos: Raíces Creativas»…",
+     "cuerpo": ["PANGUIPULLI, Chile — En un esfuerzo por impulsar la economía local y poner en valor la identidad cultural de la zona, concluyó con éxito el programa «Viraliza Los Ríos: Raíces Creativas», una iniciativa que benefició directamente a mujeres artesanas de las comunas de Panguipulli y Los Lagos.",
+                "El programa, apoyado por Corfo, se centró en entregar herramientas de formación en innovación, gestión de negocios y creación de redes. Durante el primer semestre de 2026, las participantes asistieron a diversos talleres diseñados para fortalecer sus capacidades emprendedoras, permitiéndoles mejorar la comercialización de sus productos y desarrollar modelos de negocio más sostenibles en el tiempo.",
+                "«Esta iniciativa no solo busca mejorar los ingresos de las artesanas, sino también preservar y difundir los saberes tradicionales que forman parte del patrimonio de nuestra región», destacaron desde la organización del evento. La ceremonia de cierre sirvió como vitrina para exponer los avances de los proyectos y celebrar el empuje de las mujeres de Panguipulli en el ámbito del emprendimiento creativo."],
+     "nota_revision": "Local (Panguipulli). Conservar; agregar fuente/enlace al programa."},
+]
+save("noticias.json", noticias)
+
+# ───────────── Páginas (textos largos) ─────────────
+paginas = {
+    "nuestra-empresa": {
+        "titulo": "Nuestra empresa", "subtitulo": "Quiénes somos",
+        "parrafos": [
+            "Godben | Vida en el Sur, es una empresa integrada por profesionales de la zona que en sus áreas específicas cuentan con más de 20 años de experiencia, trabajando para nuestros clientes en las regiones de Los Ríos y Araucanía en el Corretaje de Propiedades. Ofreciendo a nuestros clientes servicios integrales con asesorías de calidad y personalizadas.",
+            "Nuestra historia nace del conocimiento profundo de nuestra tierra y de la confianza de nuestros clientes. Durante años, nos hemos dedicado al mercado inmobiliario y a la asesoría en la hermosa Región de Los Ríos, abarcando comunas clave como Panguipulli, Lanco y sus alrededores. Nos dimos cuenta de que adquirir o vender una propiedad en el sur no es simplemente un trámite comercial o de legalidades: es un paso fundamental en la vida de cada persona y familia.",
+            "Por eso, en Godben integramos una asesoría integral y cercana que acompaña a nuestros clientes en cada etapa del proceso, garantizando el máximo profesionalismo, rigurosidad jurídica y un trato personalizado de principio a fin. Conocemos el sur, entendemos las particularidades de la tierra y nos apasiona conectar a las personas con el lugar donde proyectan su futuro.",
+            "Siempre les decimos a quienes confían en nosotros que adquirir un terreno o parcela en el sur no es solo comprar metros cuadrados: es invertir en una mejor calidad de vida y resguardar un sueño. Nuestro compromiso es liberarte de incertidumbres y trámites complejos para que disfrutes con tranquilidad de este proceso, sabiendo que tu inversión está en las mejores manos.",
+            "Esa es nuestra misión: ser tu aliado estratégico y humano en el corretaje y la asesoría inmobiliaria, aportando valor y dedicación en cada proyecto.",
+        ],
+        "firma": {"nombre": "Fernando Godoy Benavente", "cargo": "Fundador Godben | Vida en el Sur"},
+        "cifras": [{"valor": "20+", "etiqueta": "Años de experiencia"}, {"valor": "635+", "etiqueta": "Casos de éxito"}, {"valor": "3", "etiqueta": "Equipo de trabajo"}, {"valor": "2010+", "etiqueta": "Clientes felices"}],
+        "nota_revision": "Cifras no verificadas y mutuamente inconsistentes (2010+ clientes con equipo de 3). La sección «Equipo» original era texto de plantilla (Mead Eldridge / Landscaper / Gardenhub.com) y NO se migra.",
+    },
+    "parcelas-zonas": {
+        "titulo": "Parcelas en Panguipulli, Lanco y Región de Los Ríos",
+        "intro": ["¿Buscas parcelas o propiedades en la Región de Los Ríos desde Santiago, Concepción u otra zona de Chile? En Godben te ayudamos a conocer alternativas en Panguipulli, Lanco y los sectores donde trabajamos, con información clara y atención directa.",
+                  "Nuestra zona de trabajo comprende Panguipulli y alrededores, comuna de Panguipulli; Lanco y alrededores, comuna de Lanco; Malalhue, Melefquén, Purulón, Huellahue y Los Tallos."],
+        "secciones": [
+            {"titulo": "Parcelas y propiedades en Panguipulli, Lanco y alrededores", "texto": ["La búsqueda de una propiedad a distancia exige información fácil de revisar y un contacto confiable. Por eso reunimos nuestras publicaciones en un catálogo actualizado, donde puedes consultar la ubicación indicada, superficie, precio y características informadas para cada propiedad.", "Si una alternativa te interesa, puedes conversar directamente con Godben para resolver dudas y coordinar los siguientes pasos. No es necesario vivir en la Región de Los Ríos para iniciar una consulta."]},
+            {"titulo": "Comprar una parcela desde otra región", "texto": ["Puedes comenzar revisando las fichas disponibles y enviándonos el enlace de la propiedad que te interesa. Indícanos la zona que prefieres, el tipo de propiedad que buscas y tus principales dudas. El equipo de Godben podrá orientarte según la información de cada publicación y coordinar una conversación o visita.", "Antes de tomar una decisión, revisa cuidadosamente los antecedentes específicos informados para la propiedad, su ubicación, accesos, superficie, servicios declarados y documentación disponible. Cada inmueble es diferente y debe evaluarse por sus propios antecedentes."]},
+        ],
+        "cierre": {"titulo": "Conversemos sobre la propiedad que buscas", "texto": "Cuéntanos si buscas una parcela, casa, terreno u otra propiedad y en qué sector prefieres comprar. Te responderemos con la información disponible para ayudarte a avanzar con mayor claridad."},
+    },
+}
+save("paginas.json", paginas)
+
+# ───────────── Contenido (labels) ─────────────
+contenido = {
+    "home.hero.kicker": "Región de Los Ríos · Chile",
+    "home.hero.titulo": "Conectamos personas con la vida en el sur",
+    "home.hero.sub": "Parcelas y propiedades en Panguipulli, Lanco y Malalhue, con asesoría cercana de principio a fin.",
+    "home.hero.cta1": "Ver propiedades",
+    "home.hero.cta2": "Hablar por WhatsApp",
+    "home.hero.slide1": "Propiedades en el sur de Chile",
+    "home.hero.slide2": "Expertos en corretaje de propiedades en la Región de Los Ríos",
+    "home.hero.slide3": "Parcelas en el sur de Chile · Vive, invierte o conecta",
+    "home.servicios.titulo": "Nuestros servicios",
+    "home.servicios.sub": "En Godben nos especializamos en asesoría y corretaje en la Región de Los Ríos.",
+    "home.servicios.leer": "Ver servicio",
+    "home.nosotros.titulo": "Acerca de nuestra empresa",
+    "home.nosotros.texto": "En Godben entregamos asesoría personalizada y soluciones confiables, con un enfoque cercano y profesional en la Región de Los Ríos.",
+    "home.nosotros.cita": "La asesoría personalizada y el acompañamiento continuo son elementos ampliamente valorados en el corretaje profesional.",
+    "home.props.titulo": "Propiedades Godben",
+    "home.props.todas": "Ver todas las propiedades",
+    "home.porque.titulo": "Por qué elegirnos",
+    "home.porque.1.t": "Honestos y confiables", "home.porque.1.d": "Comprometidos con la transparencia, la integridad y la excelencia en cada gestión inmobiliaria.",
+    "home.porque.2.t": "Asesoría personalizada", "home.porque.2.d": "Cada propiedad es única. Brindamos una asesoría personalizada para encontrar la mejor solución para ti.",
+    "home.porque.3.t": "Experiencia local", "home.porque.3.d": "Nuestra experiencia local nos permite ofrecer soluciones adaptadas a tus necesidades.",
+    "home.porque.4.t": "Compromiso con el medio ambiente", "home.porque.4.d": "Construimos un futuro más sostenible. Promovemos prácticas responsables con el medio ambiente.",
+    "home.porque.5.t": "Especialistas en parcelas", "home.porque.5.d": "Tu próximo hogar comienza con Godben. Especialistas en propiedades en la Región de Los Ríos.",
+    "home.porque.6.t": "Resultados que hablan por sí solos", "home.porque.6.d": "Especialistas en compra, venta y arriendo de propiedades. Asesoría profesional y personalizada en cada etapa.",
+    "home.testimonios.titulo": "Testimonios de clientes",
+    "home.noticias.titulo": "Noticias y consejos", "home.noticias.mas": "Ver más", "home.noticias.leer": "Continuar leyendo",
+    "nav.cta": "Contáctenos",
+    "footer.descripcion": "Asesorías y corretaje de propiedades, con más de 20 años de experiencia en la Región de Los Ríos. Te acompañamos durante todo el proceso para que inviertas con seguridad y confianza.",
+    "footer.servicios": "Nuestros servicios",
+    "servicio.beneficios": "Beneficios de nuestro servicio", "servicio.consejos": "Consejos para una mejor decisión",
+    "servicio.cta.titulo": "¿Necesitas ayuda para la compra o venta de tu propiedad?",
+    "servicio.cta.texto": "En Godben.cl te ofrecemos un servicio de corretaje profesional, con asesoría personalizada y acompañamiento en cada etapa del proceso para que tomes la mejor decisión. ¡Contáctanos y deja tu propiedad en manos expertas!",
+    "servicio.cta.boton": "Contáctanos",
+    "propiedad.descripcion": "Descripción", "propiedad.caracteristicas": "Características", "propiedad.info": "Información de la propiedad", "propiedad.ubicacion": "Ubicación",
+    "propiedad.cta.titulo": "¿Te interesa esta propiedad?", "propiedad.cta.boton": "Solicitar información",
+    "contacto.titulo": "Contacto", "contacto.detalles": "Detalles de contacto", "contacto.horarios": "Horarios de atención", "contacto.enviar": "Envíanos un mensaje",
+    "contacto.intro": "Da el primer paso para tu próxima inversión en el sur. Déjanos tu mensaje y un asesor te responderá muy pronto.",
+    "contacto.f.nombre": "Nombre y apellido", "contacto.f.email": "Correo electrónico", "contacto.f.telefono": "Teléfono", "contacto.f.mensaje": "Mensaje (opcional)", "contacto.f.boton": "Enviar mensaje",
+    "contacto.f.consentimiento": "Acepto que Godben use estos datos para responder mi consulta.",
+    "faq.titulo": "Preguntas frecuentes",
+}
+save("contenido.json", contenido)
+
+# ───────────── Mapa de redirecciones (URL vieja → ruta nueva) ─────────────
+redirects = {"/": "/", "/blog/": "/noticias/", "/category/noticias/": "/noticias/", "/contactenos/": "/contacto/", "/mi-cuenta/": "/portal/",
+             "/nuestra-empresa/": "/nuestra-empresa/", "/parcelas-panguipulli-lanco-los-rios/": "/zonas/", "/project/": "/propiedades/", "/service/": "/servicios/",
+             "/servicios/": "/servicios/", "/testimonial/": "/#testimonios", "/service-cat/servicios/": "/servicios/"}
+for p in propiedades: redirects[p["url_original"]] = f"/propiedades/{p['slug']}/"
+for s in servicios: redirects[s["url_original"]] = f"/servicios/{s['slug']}/"
+for n in noticias: redirects[n["url_original"]] = f"/noticias/{n['slug']}/"
+for t in testimonios: redirects[f"/testimonial/{t['nombre'].lower().replace(' ', '-')}/"] = "/#testimonios"
+redirects["/testimonial/marta-y-luis-alvarado/"] = "/#testimonios"
+save("redirects.json", redirects)
+print("\nListo:", len(propiedades), "propiedades,", len(servicios), "servicios,", len(testimonios), "testimonios,", len(noticias), "noticias,", len(contenido), "claves de contenido")

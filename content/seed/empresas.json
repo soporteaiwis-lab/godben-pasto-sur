@@ -1,0 +1,27 @@
+[
+  {
+    "id": "godben",
+    "nombre": "Godben Soluciones Inmobiliarias",
+    "marca": "Godben | Vida en el Sur",
+    "slug": "godben",
+    "dominio": "www.godben.cl",
+    "email_contacto": "contacto@godben.cl",
+    "telefono": "+56 9 7525 9505",
+    "whatsapp": "56975259505",
+    "activo": true,
+    "estado_dato": "REAL"
+  },
+  {
+    "id": "pastosur",
+    "nombre": "Pasto Sur",
+    "marca": "Pasto Sur · Mantención integral de parcelas",
+    "slug": "pasto-sur",
+    "dominio": null,
+    "email_contacto": null,
+    "telefono": null,
+    "whatsapp": null,
+    "activo": true,
+    "estado_dato": "PENDIENTE",
+    "nota": "Faltan correo, teléfono y dominio públicos de Pasto Sur (ver docs/09_PENDIENTES.md)."
+  }
+]

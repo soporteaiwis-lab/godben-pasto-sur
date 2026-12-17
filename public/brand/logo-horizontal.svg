@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" role="img" aria-label="Godben · Vida en el Sur">
+  <g transform="translate(0 0)">
+    <path d="M50.4 16.6A24 24 0 1 0 55.9 34H42" fill="none" stroke="#EAF2F0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M14 43 26 21l14 22Z" fill="#F2A65A"/>
+    <path d="m21.6 29.2 4.4-8.2 4.4 8.2-2.2-1.6-2.2 2.4-2.2-2.4Z" fill="#EAF2F0"/>
+    <path d="M19 48.5q3-2.6 6 0t6 0 6 0 6 0" fill="none" stroke="#9FB6BD" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <text x="76" y="37" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="600" letter-spacing="3.5" fill="#EAF2F0">GODBEN</text>
+  <text x="77" y="54" font-family="Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="5.2" fill="#F2A65A">VIDA EN EL SUR</text>
+</svg>

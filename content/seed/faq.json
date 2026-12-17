@@ -1,0 +1,26 @@
+[
+  {
+    "id": "F-001",
+    "orden": 1,
+    "pregunta": "¿En qué zonas trabaja Godben?",
+    "respuesta": "Trabajamos en Panguipulli y alrededores, Lanco y alrededores, Malalhue, Melefquén, Purulón, Huellahue y Los Tallos, en la Región de Los Ríos."
+  },
+  {
+    "id": "F-002",
+    "orden": 2,
+    "pregunta": "¿Puedo consultar si vivo en otra región de Chile?",
+    "respuesta": "Sí. Puedes contactarnos por WhatsApp, teléfono o mediante el formulario del sitio para consultar las propiedades disponibles y coordinar una conversación con el equipo."
+  },
+  {
+    "id": "F-003",
+    "orden": 3,
+    "pregunta": "¿Dónde reviso precios y superficies?",
+    "respuesta": "Los datos comerciales deben revisarse directamente en cada ficha publicada. Si necesitas confirmar información, contáctanos antes de tomar una decisión."
+  },
+  {
+    "id": "F-004",
+    "orden": 4,
+    "pregunta": "¿Cómo sé qué propiedades continúan disponibles?",
+    "respuesta": "Consulta el catálogo de propiedades y escríbenos indicando la ficha que te interesa. La disponibilidad puede cambiar."
+  }
+]

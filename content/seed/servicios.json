@@ -1,0 +1,137 @@
+[
+  {
+    "id": "S-001",
+    "slug": "asesoria-de-corretaje",
+    "url_original": "/servicio/asesoria-de-corretaje/",
+    "orden": 1,
+    "icono": "compass",
+    "titulo": "Asesoría de Corretaje",
+    "resumen": "Conocemos el valor de invertir en el sur de Chile y ponemos nuestra experiencia al servicio de cada cliente. Te guiamos durante todo el proceso para que inviertas con seguridad y confianza.",
+    "cuerpo": "En Godben brindamos un servicio de corretaje inmobiliario basado en la confianza, la transparencia y el conocimiento del mercado local. Asesoramos a nuestros clientes en la compra, venta y gestión de propiedades y parcelas en la Región de Los Ríos, incluyendo Panguipulli, Lanco, Malalhue y alrededores, acompañándolos en cada etapa para que tomen decisiones seguras e informadas.",
+    "intro_beneficios": "Nuestro compromiso es entregar una atención cercana y personalizada, comprendiendo las necesidades de cada cliente para ofrecer soluciones inmobiliarias a su medida. Trabajamos con profesionalismo y dedicación para que cada operación se desarrolle de manera segura, transparente y con total confianza.",
+    "beneficios": [
+      "Asesoría personalizada",
+      "Conocimiento del mercado",
+      "Gestión transparente",
+      "Acompañamiento integral",
+      "Confianza y compromiso"
+    ],
+    "consejos": [
+      {
+        "titulo": "Consejos para la compra",
+        "texto": "Comprar una parcela es una decisión importante. Define tus necesidades, revisa la ubicación, el acceso, la documentación y el potencial del terreno. En Godben te asesoramos para que realices una inversión segura y con total confianza."
+      },
+      {
+        "titulo": "Consejos para la venta",
+        "texto": "Una buena presentación y una tasación adecuada son clave para vender con éxito. Contar con toda la documentación al día y una estrategia de comercialización profesional aumentará las posibilidades de concretar una venta rápida y al mejor precio."
+      },
+      {
+        "titulo": "Consejos para arrendar",
+        "texto": "Antes de arrendar una propiedad, verifica las condiciones del contrato, define claramente los derechos y obligaciones de ambas partes y asegúrate de contar con respaldo profesional. Una buena gestión brinda seguridad tanto al propietario como al arrendatario."
+      }
+    ],
+    "imagen": [
+      {
+        "id": "2026-07-parcela-2",
+        "w": 2752,
+        "h": 1536,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      }
+    ],
+    "alt": "Asesoría de corretaje inmobiliario en la Región de Los Ríos"
+  },
+  {
+    "id": "S-002",
+    "slug": "compra-y-venta-de-propiedades",
+    "url_original": "/servicio/compra-y-venta-de-propiedades/",
+    "orden": 2,
+    "icono": "home",
+    "titulo": "Compra y Venta de Propiedades",
+    "resumen": "Ponemos a tu disposición nuestra experiencia y conocimiento del mercado inmobiliario para ayudarte a concretar la compra o venta de tu propiedad con total tranquilidad.",
+    "cuerpo": "En Godben somos especialistas en la compra y venta de propiedades. Te acompañamos con una asesoría personalizada y profesional para que encuentres el hogar ideal o vendas tu propiedad de forma segura y al mejor precio.",
+    "intro_beneficios": "Te ayudamos a comprar o vender tu casa con confianza. En Godben te asesoramos en cada etapa para lograr una operación segura, rápida y exitosa.",
+    "beneficios": [
+      "Asesoría personalizada",
+      "Conocimiento del mercado",
+      "Gestión transparente",
+      "Acompañamiento integral",
+      "Confianza y compromiso"
+    ],
+    "consejos": [
+      {
+        "titulo": "Consejos para la compra",
+        "texto": "Comprar una parcela es una decisión importante. Define tus necesidades, revisa la ubicación, el acceso, la documentación y el potencial del terreno. En Godben te asesoramos para que realices una inversión segura y con total confianza."
+      },
+      {
+        "titulo": "Consejos para la venta",
+        "texto": "Una buena presentación y una tasación adecuada son clave para vender con éxito. Contar con toda la documentación al día y una estrategia de comercialización profesional aumentará las posibilidades de concretar una venta rápida y al mejor precio."
+      },
+      {
+        "titulo": "Consejos para arrendar",
+        "texto": "Antes de arrendar una propiedad, verifica las condiciones del contrato, define claramente los derechos y obligaciones de ambas partes y asegúrate de contar con respaldo profesional. Una buena gestión brinda seguridad tanto al propietario como al arrendatario."
+      }
+    ],
+    "imagen": [
+      {
+        "id": "2026-07-casa-1",
+        "w": 2752,
+        "h": 1536,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      }
+    ],
+    "alt": "Compra y venta de propiedades en la Región de Los Ríos"
+  },
+  {
+    "id": "S-003",
+    "slug": "compra-y-venta-de-parcelas",
+    "url_original": "/servicio/compra-y-venta-de-parcelas/",
+    "orden": 3,
+    "icono": "trees",
+    "titulo": "Compra y Venta de Parcelas",
+    "resumen": "Ofrecemos asesoría especializada en compra y venta de propiedades, entregando un servicio confiable, transparente y personalizado de principio a fin.",
+    "cuerpo": "En Godben somos especialistas en la compra y venta de parcelas. Te acompañamos en cada etapa del proceso con una asesoría cercana, transparente y personalizada, ayudándote a encontrar la mejor alternativa para vivir, invertir o desarrollar tu proyecto en la Región de Los Ríos.",
+    "intro_beneficios": "En Godben trabajamos para que la compra o venta de tu parcela sea un proceso seguro, transparente y sin complicaciones. Te acompañamos en cada etapa con asesoría personalizada, conocimiento del mercado local y un compromiso permanente con tus objetivos.",
+    "beneficios": [
+      "Asesoría personalizada",
+      "Conocimiento del mercado",
+      "Gestión transparente",
+      "Acompañamiento integral",
+      "Confianza y compromiso"
+    ],
+    "consejos": [
+      {
+        "titulo": "Consejos para la compra",
+        "texto": "Comprar una parcela es una decisión importante. Define tus necesidades, revisa la ubicación, el acceso, la documentación y el potencial del terreno. En Godben te asesoramos para que realices una inversión segura y con total confianza."
+      },
+      {
+        "titulo": "Consejos para la venta",
+        "texto": "Una buena presentación y una tasación adecuada son clave para vender con éxito. Contar con toda la documentación al día y una estrategia de comercialización profesional aumentará las posibilidades de concretar una venta rápida y al mejor precio."
+      },
+      {
+        "titulo": "Consejos para arrendar",
+        "texto": "Antes de arrendar una propiedad, verifica las condiciones del contrato, define claramente los derechos y obligaciones de ambas partes y asegúrate de contar con respaldo profesional. Una buena gestión brinda seguridad tanto al propietario como al arrendatario."
+      }
+    ],
+    "imagen": [
+      {
+        "id": "2026-07-parcela-4",
+        "w": 2752,
+        "h": 1536,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      }
+    ],
+    "alt": "Compra y venta de parcelas en el sur de Chile"
+  }
+]

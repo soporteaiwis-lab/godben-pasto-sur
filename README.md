@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Godben Hub — Godben · Pasto Sur · TARS-GB
 
-## Getting Started
+Plataforma web del holding **Godben | Vida en el Sur** (corretaje inmobiliario, Región de Los Ríos) y **Pasto Sur**
+(mantención integral de parcelas): sitio público 3D, portal privado de clientes, panel root y agente de IA multi-rol,
+con **Google Sheets + Apps Script** como base de datos y **GitHub Pages** como hosting.
 
-First, run the development server:
+> Empieza por [`docs/00_PROMPT_MAESTRO.md`](docs/00_PROMPT_MAESTRO.md). Índice completo en `docs/`.
 
+| Documento | Contenido |
+|---|---|
+| 00 Prompt maestro | Qué se construye y cómo, requisitos, criterios de aceptación |
+| 01 Algoritmo AIWIS | Qué se eliminó y qué **no** se construye |
+| 02 Arquitectura | Capas, ADR, contrato de API |
+| 03 Estructura | Árbol de carpetas |
+| 04 Modelo de datos | Tablas de Google Sheets |
+| 05 Seguridad | Amenazas, auth, modo demo, privacidad |
+| 06 Metodología | Ciclo de trabajo, bitácora, respaldos |
+| 07 Roadmap | Fases F0–F6 |
+| 08 Sugerencias · 09 Pendientes | Mejoras propuestas · datos y decisiones abiertas |
+
+## Desarrollo
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # solo local, nunca se versiona
+npm run dev                  # http://localhost:3000
+npm run build                # export estático en /out
+python tools/backup.py       # respaldo (zip + bundle)
+python tools/secret_scan.py  # antes de cada push
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

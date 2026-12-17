@@ -1,0 +1,46 @@
+[
+  {
+    "id": "T-001",
+    "nombre": "Claudia Contreras",
+    "lugar": "Panguipulli",
+    "empresa_id": "godben",
+    "verificado": false,
+    "publicado": true,
+    "texto": "Llevaba meses buscando una oportunidad comercial con buena ubicación y plusvalía en la Región de Los Ríos. Con el equipo de Godben la gestión fue rápida y muy transparente; la propiedad tenía toda la documentación al día tal como lo prometieron y el proceso de firma salió sin ningún contratiempo. Gran asesoría profesional.",
+    "texto_original_pastosur": "Terminaron el trabajo a tiempo y quedó mejor de lo esperado. Estamos muy satisfechos.",
+    "nota_revision": "REVISAR: la foto del sitio original es de demostración del tema; confirmar que es cliente real y autorizó publicar. El texto corto de las páginas de servicio hablaba de jardinería («Pasto Sur»)."
+  },
+  {
+    "id": "T-002",
+    "nombre": "Rodrigo Salazar",
+    "lugar": "Lanco",
+    "empresa_id": "godben",
+    "verificado": false,
+    "publicado": true,
+    "texto": "Comprar una propiedad ya construida a distancia daba un poco de susto, pero la transparencia de Godben hizo toda la diferencia. Nos coordinaron las visitas sin problemas, resolvieron cada duda sobre la casa y el terreno, y nos acompañaron hasta la entrega final. Quedamos felices con nuestro nuevo hogar y el entorno natural.",
+    "texto_original_pastosur": "Excelente trabajo, excelente mano de obra. El trabajo fue impecable, minucioso y profesional.",
+    "nota_revision": "REVISAR: la foto del sitio original es de demostración del tema; confirmar que es cliente real y autorizó publicar. El texto corto de las páginas de servicio hablaba de jardinería («Pasto Sur»)."
+  },
+  {
+    "id": "T-003",
+    "nombre": "Andrés Barra",
+    "lugar": "Malalhue",
+    "empresa_id": "godben",
+    "verificado": false,
+    "publicado": true,
+    "texto": "Queríamos un refugio familiar en el sur para descansar los fines de semana. Desde el primer contacto en la web nos guiaron paso a paso, recomendándonos la opción que mejor se ajustaba a lo que buscábamos en cuanto a conectividad y seguridad. Muy agradecidos por la dedicación y el profesionalismo durante todo el flujo de compra.",
+    "texto_original_pastosur": "Increíble diseño de nuestra parcela. Pasto Sur ha sido una solución total, son muy profesionales.",
+    "nota_revision": "REVISAR: la foto del sitio original es de demostración del tema; confirmar que es cliente real y autorizó publicar. El texto corto de las páginas de servicio hablaba de jardinería («Pasto Sur»)."
+  },
+  {
+    "id": "T-004",
+    "nombre": "Carolina y Felipe",
+    "lugar": "Malalhue",
+    "empresa_id": "godben",
+    "verificado": false,
+    "publicado": true,
+    "texto": "Buscábamos un terreno con vista al lago para construir nuestra casa definitiva y el proceso con Godben fue impecable. Nos transmitieron mucha tranquilidad desde el primer día, explicándonos claramente los deslindes, accesos y la factibilidad de agua y luz. La atención fue muy personalizada y cercana. ¡Totalmente recomendados para quienes quieren dar el paso de irse al sur!",
+    "texto_original_pastosur": "Pasto Sur me ayudó a transformar mi parcela en un espacio limpio, ordenado y agradable. Su servicio fue puntual, profesional y de excelente calidad.",
+    "nota_revision": "REVISAR: la foto del sitio original es de demostración del tema; confirmar que es cliente real y autorizó publicar. El texto corto de las páginas de servicio hablaba de jardinería («Pasto Sur»). El slug original era «marta-y-luis-alvarado» (nombre distinto)."
+  }
+]

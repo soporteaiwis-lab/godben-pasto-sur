@@ -1,0 +1,63 @@
+{
+  "nuestra-empresa": {
+    "titulo": "Nuestra empresa",
+    "subtitulo": "Quiénes somos",
+    "parrafos": [
+      "Godben | Vida en el Sur, es una empresa integrada por profesionales de la zona que en sus áreas específicas cuentan con más de 20 años de experiencia, trabajando para nuestros clientes en las regiones de Los Ríos y Araucanía en el Corretaje de Propiedades. Ofreciendo a nuestros clientes servicios integrales con asesorías de calidad y personalizadas.",
+      "Nuestra historia nace del conocimiento profundo de nuestra tierra y de la confianza de nuestros clientes. Durante años, nos hemos dedicado al mercado inmobiliario y a la asesoría en la hermosa Región de Los Ríos, abarcando comunas clave como Panguipulli, Lanco y sus alrededores. Nos dimos cuenta de que adquirir o vender una propiedad en el sur no es simplemente un trámite comercial o de legalidades: es un paso fundamental en la vida de cada persona y familia.",
+      "Por eso, en Godben integramos una asesoría integral y cercana que acompaña a nuestros clientes en cada etapa del proceso, garantizando el máximo profesionalismo, rigurosidad jurídica y un trato personalizado de principio a fin. Conocemos el sur, entendemos las particularidades de la tierra y nos apasiona conectar a las personas con el lugar donde proyectan su futuro.",
+      "Siempre les decimos a quienes confían en nosotros que adquirir un terreno o parcela en el sur no es solo comprar metros cuadrados: es invertir en una mejor calidad de vida y resguardar un sueño. Nuestro compromiso es liberarte de incertidumbres y trámites complejos para que disfrutes con tranquilidad de este proceso, sabiendo que tu inversión está en las mejores manos.",
+      "Esa es nuestra misión: ser tu aliado estratégico y humano en el corretaje y la asesoría inmobiliaria, aportando valor y dedicación en cada proyecto."
+    ],
+    "firma": {
+      "nombre": "Fernando Godoy Benavente",
+      "cargo": "Fundador Godben | Vida en el Sur"
+    },
+    "cifras": [
+      {
+        "valor": "20+",
+        "etiqueta": "Años de experiencia"
+      },
+      {
+        "valor": "635+",
+        "etiqueta": "Casos de éxito"
+      },
+      {
+        "valor": "3",
+        "etiqueta": "Equipo de trabajo"
+      },
+      {
+        "valor": "2010+",
+        "etiqueta": "Clientes felices"
+      }
+    ],
+    "nota_revision": "Cifras no verificadas y mutuamente inconsistentes (2010+ clientes con equipo de 3). La sección «Equipo» original era texto de plantilla (Mead Eldridge / Landscaper / Gardenhub.com) y NO se migra."
+  },
+  "parcelas-zonas": {
+    "titulo": "Parcelas en Panguipulli, Lanco y Región de Los Ríos",
+    "intro": [
+      "¿Buscas parcelas o propiedades en la Región de Los Ríos desde Santiago, Concepción u otra zona de Chile? En Godben te ayudamos a conocer alternativas en Panguipulli, Lanco y los sectores donde trabajamos, con información clara y atención directa.",
+      "Nuestra zona de trabajo comprende Panguipulli y alrededores, comuna de Panguipulli; Lanco y alrededores, comuna de Lanco; Malalhue, Melefquén, Purulón, Huellahue y Los Tallos."
+    ],
+    "secciones": [
+      {
+        "titulo": "Parcelas y propiedades en Panguipulli, Lanco y alrededores",
+        "texto": [
+          "La búsqueda de una propiedad a distancia exige información fácil de revisar y un contacto confiable. Por eso reunimos nuestras publicaciones en un catálogo actualizado, donde puedes consultar la ubicación indicada, superficie, precio y características informadas para cada propiedad.",
+          "Si una alternativa te interesa, puedes conversar directamente con Godben para resolver dudas y coordinar los siguientes pasos. No es necesario vivir en la Región de Los Ríos para iniciar una consulta."
+        ]
+      },
+      {
+        "titulo": "Comprar una parcela desde otra región",
+        "texto": [
+          "Puedes comenzar revisando las fichas disponibles y enviándonos el enlace de la propiedad que te interesa. Indícanos la zona que prefieres, el tipo de propiedad que buscas y tus principales dudas. El equipo de Godben podrá orientarte según la información de cada publicación y coordinar una conversación o visita.",
+          "Antes de tomar una decisión, revisa cuidadosamente los antecedentes específicos informados para la propiedad, su ubicación, accesos, superficie, servicios declarados y documentación disponible. Cada inmueble es diferente y debe evaluarse por sus propios antecedentes."
+        ]
+      }
+    ],
+    "cierre": {
+      "titulo": "Conversemos sobre la propiedad que buscas",
+      "texto": "Cuéntanos si buscas una parcela, casa, terreno u otra propiedad y en qué sector prefieres comprar. Te responderemos con la información disponible para ayudarte a avanzar con mayor claridad."
+    }
+  }
+}

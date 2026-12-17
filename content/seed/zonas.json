@@ -1,0 +1,52 @@
+[
+  {
+    "id": "Z-001",
+    "slug": "panguipulli",
+    "nombre": "Panguipulli y alrededores",
+    "comuna": "Panguipulli",
+    "descripcion": "Atendemos búsquedas de parcelas, terrenos y otras propiedades en la comuna de Panguipulli y sectores cercanos dentro de nuestra zona de trabajo."
+  },
+  {
+    "id": "Z-002",
+    "slug": "lanco",
+    "nombre": "Lanco y alrededores",
+    "comuna": "Lanco",
+    "descripcion": "También gestionamos oportunidades inmobiliarias en la comuna de Lanco y sus alrededores, incluyendo publicaciones ubicadas en Purulón cuando existe disponibilidad."
+  },
+  {
+    "id": "Z-003",
+    "slug": "malalhue",
+    "nombre": "Malalhue",
+    "comuna": "Lanco",
+    "descripcion": "Sector parte de la cobertura territorial de Godben. La disponibilidad cambia: revisa las fichas publicadas o consulta por una ubicación específica."
+  },
+  {
+    "id": "Z-004",
+    "slug": "melefquen",
+    "nombre": "Melefquén",
+    "comuna": "Panguipulli",
+    "descripcion": "Sector parte de la cobertura territorial de Godben. La disponibilidad cambia: revisa las fichas publicadas o consulta por una ubicación específica."
+  },
+  {
+    "id": "Z-005",
+    "slug": "purulon",
+    "nombre": "Purulón",
+    "comuna": "Lanco",
+    "descripcion": "Sector parte de la cobertura territorial de Godben. La disponibilidad cambia: revisa las fichas publicadas o consulta por una ubicación específica."
+  },
+  {
+    "id": "Z-006",
+    "slug": "huellahue",
+    "nombre": "Huellahue",
+    "comuna": "Panguipulli",
+    "descripcion": "Sector parte de la cobertura territorial de Godben. La disponibilidad cambia: revisa las fichas publicadas o consulta por una ubicación específica."
+  },
+  {
+    "id": "Z-007",
+    "slug": "los-tallos",
+    "nombre": "Los Tallos",
+    "comuna": "Panguipulli",
+    "descripcion": "Sector parte de la cobertura territorial de Godben. La disponibilidad cambia: revisa las fichas publicadas o consulta por una ubicación específica.",
+    "nota_revision": "La comuna de cada sector menor (Melefquén, Huellahue, Los Tallos) no figura en el sitio original: se asignó por conocimiento general; confirmar."
+  }
+]

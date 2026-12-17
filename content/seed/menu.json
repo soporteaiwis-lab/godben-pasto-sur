@@ -1,0 +1,58 @@
+[
+  {
+    "orden": 1,
+    "etiqueta": "Propiedades",
+    "ruta": "/propiedades/",
+    "grupo": "primario",
+    "icono": "map-pinned"
+  },
+  {
+    "orden": 2,
+    "etiqueta": "Servicios",
+    "ruta": "/servicios/",
+    "grupo": "primario",
+    "icono": "handshake"
+  },
+  {
+    "orden": 3,
+    "etiqueta": "Pasto Sur",
+    "ruta": "/pasto-sur/",
+    "grupo": "primario",
+    "icono": "trees"
+  },
+  {
+    "orden": 4,
+    "etiqueta": "Nosotros",
+    "ruta": "/nuestra-empresa/",
+    "grupo": "primario",
+    "icono": "users"
+  },
+  {
+    "orden": 5,
+    "etiqueta": "Contacto",
+    "ruta": "/contacto/",
+    "grupo": "primario",
+    "icono": "message-circle"
+  },
+  {
+    "orden": 6,
+    "etiqueta": "Noticias",
+    "ruta": "/noticias/",
+    "grupo": "secundario",
+    "icono": "newspaper"
+  },
+  {
+    "orden": 7,
+    "etiqueta": "Zonas",
+    "ruta": "/zonas/",
+    "grupo": "secundario",
+    "icono": "mountain"
+  },
+  {
+    "orden": 8,
+    "etiqueta": "Ingresar",
+    "ruta": "/portal/",
+    "grupo": "acceso",
+    "icono": "log-in"
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "marca": {
+    "nombre": "Godben Soluciones Inmobiliarias",
+    "corto": "Godben",
+    "lema": "Conectamos personas con la vida en el sur",
+    "subtitulo": "Vida en el Sur",
+    "fundador": "Fernando Godoy Benavente",
+    "anios_experiencia": "20+"
+  },
+  "contacto": {
+    "telefono": "+56 9 7525 9505",
+    "telefono_corto": "+56 975259505",
+    "whatsapp": "56975259505",
+    "whatsapp_url": "https://wa.me/56975259505",
+    "email": "contacto@godben.cl",
+    "zona": "Región de Los Ríos – Panguipulli, Lanco, Malalhue y alrededores",
+    "direccion": null,
+    "direccion_estado": "PENDIENTE"
+  },
+  "horarios": [
+    {
+      "dias": "Lunes a Viernes",
+      "horas": "9:00 – 18:00"
+    },
+    {
+      "dias": "Sábado",
+      "horas": "9:00 – 13:00"
+    },
+    {
+      "dias": "Domingo",
+      "horas": "Cerrado"
+    }
+  ],
+  "redes": [
+    {
+      "plataforma": "Facebook",
+      "handle": "godbenasesorias",
+      "url": "https://www.facebook.com/godbenasesorias/",
+      "estado_dato": "REAL"
+    },
+    {
+      "plataforma": "Instagram",
+      "handle": "@godbenasesorias",
+      "url": "https://www.instagram.com/godbenasesorias/",
+      "estado_dato": "REAL"
+    },
+    {
+      "plataforma": "TikTok",
+      "handle": null,
+      "url": null,
+      "estado_dato": "PENDIENTE"
+    },
+    {
+      "plataforma": "LinkedIn",
+      "handle": null,
+      "url": null,
+      "estado_dato": "PENDIENTE"
+    },
+    {
+      "plataforma": "Trello",
+      "handle": null,
+      "url": null,
+      "estado_dato": "PENDIENTE"
+    }
+  ],
+  "zonas_cobertura": [
+    "Panguipulli",
+    "Lanco",
+    "Malalhue",
+    "Melefquén",
+    "Purulón",
+    "Huellahue",
+    "Los Tallos"
+  ],
+  "seo": {
+    "titulo": "Parcelas y propiedades en Panguipulli y Lanco | Godben",
+    "descripcion": "Compra, venta y asesoría de parcelas y propiedades en Panguipulli, Lanco, Malalhue, Melefquén, Purulón, Huellahue y Los Tallos.",
+    "idioma": "es-CL"
+  },
+  "creditos": "Sitio original © 2026 Godben · Ingeniería & Creatividad EpaWeb (https://www.epaweb.cl/)",
+  "nota_cobertura": "El sitio actual dice «Los Ríos y Araucanía» en Nuestra Empresa y solo «Los Ríos» en el resto: definir cobertura real."
+}
