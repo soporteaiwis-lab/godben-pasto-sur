@@ -1,0 +1,59 @@
+[
+  {
+    "id": "H-1",
+    "orden": 1,
+    "activo": true,
+    "imagen": {
+      "id": "2026-10-1001048024",
+      "w": 1536,
+      "h": 1152,
+      "widths": [
+        480,
+        960,
+        1536
+      ]
+    },
+    "alt": "Vista aérea de Panguipulli y su lago, tomada con dron",
+    "lugar": "Panguipulli",
+    "foco": "50% 62%",
+    "estado_dato": "REAL"
+  },
+  {
+    "id": "H-2",
+    "orden": 2,
+    "activo": true,
+    "imagen": {
+      "id": "2026-09-parcela-borde-ruta-ch203-malalhue",
+      "w": 1200,
+      "h": 900,
+      "widths": [
+        480,
+        960,
+        1200
+      ]
+    },
+    "alt": "Parcela junto a la Ruta CH-203 con la cordillera al fondo",
+    "lugar": "Malalhue · Ruta CH-203",
+    "foco": "50% 58%",
+    "estado_dato": "REAL"
+  },
+  {
+    "id": "H-3",
+    "orden": 3,
+    "activo": true,
+    "imagen": {
+      "id": "2026-09-09-1000363370",
+      "w": 1200,
+      "h": 900,
+      "widths": [
+        480,
+        960,
+        1200
+      ]
+    },
+    "alt": "Ruta rodeada de campos y arboledas camino a Malalhue, vista aérea",
+    "lugar": "Camino a Malalhue",
+    "foco": "50% 50%",
+    "estado_dato": "REAL"
+  }
+]

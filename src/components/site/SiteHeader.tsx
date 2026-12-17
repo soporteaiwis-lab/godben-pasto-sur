@@ -16,16 +16,17 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   const primary = menuItems.filter((m) => m.grupo === "primario" && m.ruta !== "/contacto/");
+  const over = !solid && (path === "/" || path === "");   // sobre la foto de portada
   const active = (r: string) => path === r || path.startsWith(r);
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${solid ? "glass shadow-lg shadow-black/10" : "bg-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${solid ? "glass shadow-lg shadow-black/10" : over ? "bg-gradient-to-b from-black/60 via-black/25 to-transparent" : "bg-transparent"}`}>
       <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Saltar al contenido</a>
       <div className="container-x flex h-[4.25rem] items-center justify-between gap-4 pt-[env(safe-area-inset-top)] lg:h-20">
-        <Link href="/" aria-label="Godben, inicio"><Logo /></Link>
+        <Link href="/" aria-label="Godben, inicio"><Logo light={over} /></Link>
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
           {primary.map((m) => (
             <Link key={m.ruta} href={m.ruta} aria-current={active(m.ruta) ? "page" : undefined}
-              className={`relative rounded-full px-4 py-2.5 text-[0.95rem] font-semibold transition-colors hover:text-primary ${active(m.ruta) ? "text-primary" : "text-foreground/85"}`}>
+              className={`relative rounded-full px-4 py-2.5 text-[0.95rem] font-semibold transition-colors ${over ? (active(m.ruta) ? "text-alba" : "text-white/95 hover:text-alba") : active(m.ruta) ? "text-primary" : "text-foreground/85"}`}>
               {m.etiqueta}
               {active(m.ruta) && <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-primary" />}
             </Link>

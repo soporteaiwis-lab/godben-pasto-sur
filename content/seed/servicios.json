@@ -32,17 +32,17 @@
     ],
     "imagen": [
       {
-        "id": "2026-07-parcela-2",
-        "w": 2752,
-        "h": 1536,
+        "id": "2026-10-1001048021",
+        "w": 1536,
+        "h": 1152,
         "widths": [
           480,
           960,
-          1600
+          1536
         ]
       }
     ],
-    "alt": "Asesoría de corretaje inmobiliario en la Región de Los Ríos"
+    "alt": "Vista aérea de la ruta y las casas de un sector de Panguipulli"
   },
   {
     "id": "S-002",
@@ -77,17 +77,16 @@
     ],
     "imagen": [
       {
-        "id": "2026-07-casa-1",
-        "w": 2752,
-        "h": 1536,
+        "id": "2026-10-1001048019",
+        "w": 1536,
+        "h": 1152,
         "widths": [
           480,
-          960,
-          1600
+          960
         ]
       }
     ],
-    "alt": "Compra y venta de propiedades en la Región de Los Ríos"
+    "alt": "Casa con jardín y cierre de madera en Panguipulli"
   },
   {
     "id": "S-003",
@@ -122,16 +121,16 @@
     ],
     "imagen": [
       {
-        "id": "2026-07-parcela-4",
-        "w": 2752,
-        "h": 1536,
+        "id": "2026-09-parcela-borde-ruta-ch203-malalhue",
+        "w": 1200,
+        "h": 900,
         "widths": [
           480,
           960,
-          1600
+          1200
         ]
       }
     ],
-    "alt": "Compra y venta de parcelas en el sur de Chile"
+    "alt": "Parcela junto a la Ruta CH-203 con la cordillera al fondo, Malalhue"
   }
 ]

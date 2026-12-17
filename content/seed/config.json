@@ -77,6 +77,84 @@
     "descripcion": "Compra, venta y asesoría de parcelas y propiedades en Panguipulli, Lanco, Malalhue, Melefquén, Purulón, Huellahue y Los Tallos.",
     "idioma": "es-CL"
   },
+  "ia": {
+    "modelo_imagen": "gemini-2.5-flash-image",
+    "max_diarias_por_usuario": 10,
+    "max_px": 1280,
+    "requiere_sesion": true,
+    "nota": "El modelo es editable aquí; la clave de API vive solo en el servidor (panel root). Sin clave: la pizarra funciona sin IA."
+  },
   "creditos": "Sitio original © 2026 Godben · Ingeniería & Creatividad EpaWeb (https://www.epaweb.cl/)",
-  "nota_cobertura": "El sitio actual dice «Los Ríos y Araucanía» en Nuestra Empresa y solo «Los Ríos» en el resto: definir cobertura real."
+  "nota_cobertura": "El sitio actual dice «Los Ríos y Araucanía» en Nuestra Empresa y solo «Los Ríos» en el resto: definir cobertura real.",
+  "pizarra": {
+    "escala_defecto_ancho_m": 60,
+    "objetos": [
+      {
+        "k": "casa",
+        "label": "Casa 8×10 m",
+        "w": 8,
+        "h": 10,
+        "color": "#c2410c"
+      },
+      {
+        "k": "casa_grande",
+        "label": "Casa grande 10×14 m",
+        "w": 10,
+        "h": 14,
+        "color": "#9a3412"
+      },
+      {
+        "k": "piscina",
+        "label": "Piscina 4×8 m",
+        "w": 4,
+        "h": 8,
+        "color": "#0284c7"
+      },
+      {
+        "k": "quincho",
+        "label": "Quincho 4×5 m",
+        "w": 4,
+        "h": 5,
+        "color": "#a16207"
+      },
+      {
+        "k": "estacionamiento",
+        "label": "Estacionamiento 3×5 m",
+        "w": 3,
+        "h": 5,
+        "color": "#475569"
+      },
+      {
+        "k": "casa_arbol",
+        "label": "Casa del árbol 3×3 m",
+        "w": 3,
+        "h": 3,
+        "color": "#15803d"
+      },
+      {
+        "k": "huerta",
+        "label": "Huerta 3×6 m",
+        "w": 3,
+        "h": 6,
+        "color": "#4d7c0f"
+      },
+      {
+        "k": "bodega",
+        "label": "Bodega 3×4 m",
+        "w": 3,
+        "h": 4,
+        "color": "#7c3aed"
+      }
+    ],
+    "ideas": [
+      "Ver cómo se vería al atardecer",
+      "Ver en invierno, con lluvia y neblina",
+      "Ver dentro de 10 años, con los árboles crecidos",
+      "Ver desde dentro de la casa, mirando por la ventana hacia el terreno",
+      "Agregar un jardín con plantas nativas y un camino de piedra",
+      "Casa de madera de dos pisos, techo de zinc y corredor techado",
+      "Agregar piscina y quincho",
+      "Agregar cerco de madera y portón de entrada"
+    ]
+  }
 }

@@ -2,6 +2,8 @@ import { BASE } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { temaCss } from "@/lib/tema";
+import { LiveTheme } from "@/components/site/LiveTheme";
 import { ThemeProvider } from "@/lib/theme-provider";
 import { cfg } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
@@ -29,9 +31,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es-CL" suppressHydrationWarning className={`${fraunces.variable} ${manrope.variable} ${jetbrains.variable}`}>
+      <head><style id="tema-hoja" dangerouslySetInnerHTML={{ __html: temaCss() }} /></head>
       <body>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           {children}
+          <LiveTheme />
         </ThemeProvider>
       </body>
     </html>

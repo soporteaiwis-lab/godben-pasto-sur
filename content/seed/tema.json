@@ -1,0 +1,258 @@
+[
+  {
+    "token": "background",
+    "claro": "#F6F1E7",
+    "oscuro": "#151F19",
+    "grupo": "base",
+    "descripcion": "Fondo general de las páginas",
+    "id": "background"
+  },
+  {
+    "token": "foreground",
+    "claro": "#1F2D24",
+    "oscuro": "#F1EBDD",
+    "grupo": "base",
+    "descripcion": "Color del texto principal",
+    "id": "foreground"
+  },
+  {
+    "token": "card",
+    "claro": "#FFFDF8",
+    "oscuro": "#1E2B23",
+    "grupo": "base",
+    "descripcion": "Fondo de tarjetas y paneles",
+    "id": "card"
+  },
+  {
+    "token": "card-foreground",
+    "claro": "#1F2D24",
+    "oscuro": "#F1EBDD",
+    "grupo": "base",
+    "descripcion": "Texto dentro de tarjetas",
+    "id": "card-foreground"
+  },
+  {
+    "token": "popover",
+    "claro": "#FFFDF8",
+    "oscuro": "#1E2B23",
+    "grupo": "base",
+    "descripcion": "Fondo de menús flotantes",
+    "id": "popover"
+  },
+  {
+    "token": "popover-foreground",
+    "claro": "#1F2D24",
+    "oscuro": "#F1EBDD",
+    "grupo": "base",
+    "descripcion": "Texto de menús flotantes",
+    "id": "popover-foreground"
+  },
+  {
+    "token": "primary",
+    "claro": "#A94A27",
+    "oscuro": "#E3AE57",
+    "grupo": "acento",
+    "descripcion": "Color de botones y enlaces destacados (terracota / miel)",
+    "id": "primary"
+  },
+  {
+    "token": "primary-foreground",
+    "claro": "#FFFFFF",
+    "oscuro": "#1F2D24",
+    "grupo": "acento",
+    "descripcion": "Texto sobre botones destacados",
+    "id": "primary-foreground"
+  },
+  {
+    "token": "secondary",
+    "claro": "#E9E1CF",
+    "oscuro": "#26372D",
+    "grupo": "base",
+    "descripcion": "Fondos secundarios",
+    "id": "secondary"
+  },
+  {
+    "token": "secondary-foreground",
+    "claro": "#1F2D24",
+    "oscuro": "#F1EBDD",
+    "grupo": "base",
+    "descripcion": "Texto sobre fondos secundarios",
+    "id": "secondary-foreground"
+  },
+  {
+    "token": "muted",
+    "claro": "#EFE8D8",
+    "oscuro": "#1C2820",
+    "grupo": "base",
+    "descripcion": "Fondos suaves",
+    "id": "muted"
+  },
+  {
+    "token": "muted-foreground",
+    "claro": "#5B5E4C",
+    "oscuro": "#B9B49F",
+    "grupo": "base",
+    "descripcion": "Texto secundario",
+    "id": "muted-foreground"
+  },
+  {
+    "token": "accent",
+    "claro": "#E4DBC3",
+    "oscuro": "#2C4034",
+    "grupo": "base",
+    "descripcion": "Fondo al pasar el cursor",
+    "id": "accent"
+  },
+  {
+    "token": "accent-foreground",
+    "claro": "#1F2D24",
+    "oscuro": "#F1EBDD",
+    "grupo": "base",
+    "descripcion": "Texto al pasar el cursor",
+    "id": "accent-foreground"
+  },
+  {
+    "token": "destructive",
+    "claro": "#B42318",
+    "oscuro": "#FF9B8A",
+    "grupo": "estado",
+    "descripcion": "Errores y avisos graves",
+    "id": "destructive"
+  },
+  {
+    "token": "border",
+    "claro": "rgb(31 45 36 / 16%)",
+    "oscuro": "rgb(241 235 221 / 14%)",
+    "grupo": "base",
+    "descripcion": "Bordes",
+    "id": "border"
+  },
+  {
+    "token": "input",
+    "claro": "rgb(31 45 36 / 28%)",
+    "oscuro": "rgb(241 235 221 / 20%)",
+    "grupo": "base",
+    "descripcion": "Borde de campos de formulario",
+    "id": "input"
+  },
+  {
+    "token": "ring",
+    "claro": "#A94A27",
+    "oscuro": "#E3AE57",
+    "grupo": "acento",
+    "descripcion": "Anillo de foco (accesibilidad)",
+    "id": "ring"
+  },
+  {
+    "token": "godben",
+    "claro": "#2F5D3A",
+    "oscuro": "#E3AE57",
+    "grupo": "marca",
+    "descripcion": "Color de marca Godben",
+    "id": "godben"
+  },
+  {
+    "token": "godben-foreground",
+    "claro": "#F6F1E7",
+    "oscuro": "#1F2D24",
+    "grupo": "marca",
+    "descripcion": "Texto sobre el color Godben",
+    "id": "godben-foreground"
+  },
+  {
+    "token": "pastosur",
+    "claro": "#5B7F2E",
+    "oscuro": "#9CC46A",
+    "grupo": "marca",
+    "descripcion": "Color de marca Pasto Sur",
+    "id": "pastosur"
+  },
+  {
+    "token": "pastosur-foreground",
+    "claro": "#FFFFFF",
+    "oscuro": "#1B2410",
+    "grupo": "marca",
+    "descripcion": "Texto sobre el color Pasto Sur",
+    "id": "pastosur-foreground"
+  },
+  {
+    "token": "glass",
+    "claro": "rgb(255 253 248 / 82%)",
+    "oscuro": "rgb(30 43 35 / 78%)",
+    "grupo": "base",
+    "descripcion": "Fondo de paneles translúcidos",
+    "id": "glass"
+  },
+  {
+    "token": "glass-border",
+    "claro": "rgb(31 45 36 / 14%)",
+    "oscuro": "rgb(241 235 221 / 14%)",
+    "grupo": "base",
+    "descripcion": "Borde de paneles translúcidos",
+    "id": "glass-border"
+  },
+  {
+    "token": "hero-night",
+    "claro": "#14231A",
+    "oscuro": "#0F1812",
+    "grupo": "base",
+    "descripcion": "Color bajo la portada mientras carga la foto",
+    "id": "hero-night"
+  },
+  {
+    "token": "c-lago",
+    "claro": "#1F3A2D",
+    "oscuro": "#1F3A2D",
+    "grupo": "paleta",
+    "descripcion": "Verde profundo (secciones oscuras)",
+    "id": "c-lago"
+  },
+  {
+    "token": "c-bosque",
+    "claro": "#2F5D3A",
+    "oscuro": "#2F5D3A",
+    "grupo": "paleta",
+    "descripcion": "Verde bosque",
+    "id": "c-bosque"
+  },
+  {
+    "token": "c-nieve",
+    "claro": "#F6F1E7",
+    "oscuro": "#F6F1E7",
+    "grupo": "paleta",
+    "descripcion": "Crema (texto sobre secciones oscuras)",
+    "id": "c-nieve"
+  },
+  {
+    "token": "c-alba",
+    "claro": "#E3AE57",
+    "oscuro": "#E3AE57",
+    "grupo": "paleta",
+    "descripcion": "Miel (acento sobre secciones oscuras)",
+    "id": "c-alba"
+  },
+  {
+    "token": "c-lenga",
+    "claro": "#A94A27",
+    "oscuro": "#A94A27",
+    "grupo": "paleta",
+    "descripcion": "Terracota de lenga",
+    "id": "c-lenga"
+  },
+  {
+    "token": "c-niebla",
+    "claro": "#CDC7B1",
+    "oscuro": "#CDC7B1",
+    "grupo": "paleta",
+    "descripcion": "Beige niebla (texto suave sobre oscuro)",
+    "id": "c-niebla"
+  },
+  {
+    "token": "radius",
+    "claro": "0.75rem",
+    "oscuro": "0.75rem",
+    "grupo": "forma",
+    "descripcion": "Redondeo base de tarjetas y botones",
+    "id": "radius"
+  }
+]

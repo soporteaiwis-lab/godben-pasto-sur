@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AlertTriangle, Database, KeyRound, Loader2, LockKeyhole, LogOut, ShieldCheck, X } from "lucide-react";
 import { api, backendConfigured } from "@/lib/api";
 import { t } from "@/lib/content";
+import { session } from "@/lib/session";
 
 type Sess = { token: string; usuario: string; rol: string; demo: boolean };
 type Tabla = { nombre: string; filas: number; privada: boolean };
@@ -20,7 +21,7 @@ export function PortalApp() {
   const login = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setErr("");
     const r = await api<Sess>("auth.login", { user: f.user, pass: f.pass }); setBusy(false);
-    if (r.ok && r.d) { setS(r.d); setF({ user: "", pass: "" }); } else setErr(r.e?.m ?? "No se pudo ingresar.");
+    if (r.ok && r.d) { setS(r.d); session.set(r.d.token, r.d.usuario, r.d.demo); setF({ user: "", pass: "" }); } else setErr(r.e?.m ?? "No se pudo ingresar.");
   };
   if (!s) return (
     <form onSubmit={login} className="mx-auto max-w-md space-y-5 rounded-3xl border border-border bg-card p-6 md:p-8">
@@ -30,7 +31,7 @@ export function PortalApp() {
       <button type="submit" disabled={busy} className="btn-cta w-full disabled:opacity-60">{busy ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <LockKeyhole className="size-5" aria-hidden />}{t("portal.f.entrar")}</button>
     </form>);
 
-  const out = async () => { await api("auth.logout", {}, s.token); setS(null); };
+  const out = async () => { await api("auth.logout", {}, s.token); session.clear(); setS(null); };
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3"><p className="flex items-center gap-2 font-semibold"><ShieldCheck className="size-5 text-primary" aria-hidden />{t("portal.hola")} <b>{s.usuario}</b> · {s.rol}</p>

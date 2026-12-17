@@ -27,6 +27,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
           <div className="min-w-0 space-y-10">
             <Gallery imgs={p.imagenes} alt={p.titulo} />
+            {p.imagen_referencial && <p role="note" className="mt-3 rounded-2xl border border-primary/40 bg-primary/10 p-3 text-sm font-semibold">{t("prop.referencial.nota")}</p>}
             <section aria-labelledby="desc"><h2 id="desc" className="mb-4 text-2xl font-semibold">{t("propiedad.descripcion")}</h2><div className="space-y-4 text-lg leading-relaxed text-foreground/90">{p.descripcion.map((d, i) => <p key={i}>{d}</p>)}</div></section>
             <section aria-labelledby="car"><h2 id="car" className="mb-4 text-2xl font-semibold">{t("propiedad.caracteristicas")}</h2>
               <ul className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">{p.caracteristicas.map((c) => <li key={c} className="flex gap-3"><Check className="mt-1 size-5 shrink-0 text-primary" aria-hidden /><span>{c}</span></li>)}</ul></section>

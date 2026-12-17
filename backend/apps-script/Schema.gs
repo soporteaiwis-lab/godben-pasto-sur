@@ -1,11 +1,11 @@
 /** Esquema: datasets públicos (espejo de content/seed) y tablas privadas. kind 'dict' = hoja clave/valor. */
 var DATASETS = {
   Config: 'dict', Contenido: 'dict', Paginas: 'dict', Redirecciones: 'dict',
-  Empresas: 'list', Menu: 'list', Propiedades: 'list', Servicios: 'list', Zonas: 'list', FAQ: 'list', Testimonios: 'list', Noticias: 'list', Proyectos: 'list', Checklist_Compra: 'list', Tars_Intenciones: 'list'
+  Empresas: 'list', Menu: 'list', Propiedades: 'list', Servicios: 'list', Zonas: 'list', FAQ: 'list', Testimonios: 'list', Noticias: 'list', Proyectos: 'list', Checklist_Compra: 'list', Tars_Intenciones: 'list', Hero: 'list', Tema: 'list', Redes_Destacados: 'list'
 };
 /** Nombre de hoja → nombre de archivo en content/seed (sin .json). */
 var FILES = { Config: 'config', Contenido: 'contenido', Paginas: 'paginas', Redirecciones: 'redirects', Empresas: 'empresas', Menu: 'menu', Propiedades: 'propiedades', Servicios: 'servicios',
-  Zonas: 'zonas', FAQ: 'faq', Testimonios: 'testimonios', Noticias: 'noticias', Proyectos: 'proyectos', Checklist_Compra: 'checklist', Tars_Intenciones: 'tars' };
+  Zonas: 'zonas', FAQ: 'faq', Testimonios: 'testimonios', Noticias: 'noticias', Proyectos: 'proyectos', Checklist_Compra: 'checklist', Tars_Intenciones: 'tars', Hero: 'hero', Tema: 'tema', Redes_Destacados: 'redes_destacadas' };
 var PRIVATE = {
   Usuarios: ['usuario', 'hash', 'sal', 'rol', 'activo', 'clave_por_defecto', 'creado'],
   Leads: ['id', 'ts', 'nombre', 'email', 'telefono', 'mensaje', 'propiedad', 'origen', 'estado', 'consentimiento'],

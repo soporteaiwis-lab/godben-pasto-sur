@@ -1,0 +1,52 @@
+[
+  {
+    "id": "RD-1",
+    "orden": 1,
+    "red": "Facebook",
+    "modo": "pagina",
+    "url": "https://www.facebook.com/godbenasesorias/",
+    "titulo": "Godben en Facebook",
+    "activo": true,
+    "estado_dato": "REAL"
+  },
+  {
+    "id": "RD-2",
+    "orden": 2,
+    "red": "Instagram",
+    "modo": "enlace",
+    "url": "https://www.instagram.com/godbenasesorias/",
+    "titulo": "@godbenasesorias en Instagram",
+    "activo": true,
+    "estado_dato": "REAL"
+  },
+  {
+    "id": "RD-3",
+    "orden": 3,
+    "red": "Instagram",
+    "modo": "publicacion",
+    "url": "",
+    "titulo": "PENDIENTE: pega aquí el enlace de una publicación destacada (https://www.instagram.com/p/XXXX/)",
+    "activo": false,
+    "estado_dato": "PENDIENTE"
+  },
+  {
+    "id": "RD-4",
+    "orden": 4,
+    "red": "Instagram",
+    "modo": "publicacion",
+    "url": "",
+    "titulo": "PENDIENTE: segunda publicación destacada",
+    "activo": false,
+    "estado_dato": "PENDIENTE"
+  },
+  {
+    "id": "RD-5",
+    "orden": 5,
+    "red": "TikTok",
+    "modo": "enlace",
+    "url": "",
+    "titulo": "PENDIENTE: cuenta de TikTok",
+    "activo": false,
+    "estado_dato": "PENDIENTE"
+  }
+]

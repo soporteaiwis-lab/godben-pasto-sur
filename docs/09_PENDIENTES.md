@@ -53,3 +53,10 @@ Actualizar en cada sesión. `[S]` = supuesto que adopté para avanzar (cámbialo
 2. URL del web app: `https://script.google.com/macros/s/AKfycbyGVyv_uQG6ncUMzZvgzKXqrYYeBQvQFMcUyXOCjXs3FGQNCu3sibfwyPVWenoOTd4/exec` (si Google exige reimplementar tras autorizar, volver a correr `clasp create-deployment`).
 3. (Ya no bloquea la publicación: se despliega con `python tools/deploy_pages.py`.) Opcional, para CI automático: **token de GitHub con scope `workflow`**: `gh auth refresh -h github.com -s workflow`; luego mover `tools/ci/deploy.yml` a `.github/workflows/`, crear la variable de Actions `APPS_SCRIPT_URL` y activar Pages (fuente: GitHub Actions).
 4. Cambiar la clave root `godben/godben` en cuanto exista el backend (hasta entonces todo es modo demo).
+
+## Para activar la IA de la Pizarra (v0.4.0)
+1. En el editor de Apps Script, añadir al manifiesto el permiso `https://www.googleapis.com/auth/script.external_request`, subir, y **ejecutar una función a mano para volver a autorizar** (si no, el backend entero deja de responder hasta autorizar).
+2. Cambiar la clave root (`godben/godben` bloquea la IA) y guardar la clave de Gemini desde el panel root (caja de claves, solo escritura).
+3. Probar con una foto real y revisar la cuota (`config.ia.max_diarias_por_usuario`) y el costo antes de abrirla a clientes.
+- Pendiente de producto: fotos reales de P-006…P-009; confirmar qué `slider_g_*` son reales; vistas desde dentro de la casa (Taller 3D); informe del terreno (requiere lat/lng); módulo Clientes.
+- Deuda técnica: `npm run lint` marca ~40 errores de reglas react-hooks estrictas (setState en efectos, refs al renderizar) en TarsOrb, HeroPhoto, PizarraApp y escenas 3D. El build y las pruebas pasan; refactorizar en un hito aparte.

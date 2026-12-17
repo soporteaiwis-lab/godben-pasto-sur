@@ -17,6 +17,9 @@ import contenido from "../../content/seed/contenido.json";
 import empresas from "../../content/seed/empresas.json";
 import checklist from "../../content/seed/checklist.json";
 import tars from "../../content/seed/tars.json";
+import hero from "../../content/seed/hero.json";
+import tema from "../../content/seed/tema.json";
+import redesDestacadas from "../../content/seed/redes_destacadas.json";
 import type { Img } from "./site";
 
 export type Propiedad = Omit<(typeof propiedades)[number], "imagenes"> & {
@@ -45,3 +48,10 @@ export const t = (clave: keyof typeof contenido | string): string => (contenido 
 export const propBySlug = (slug: string) => PROPIEDADES.find((p) => p.slug === slug);
 export const servBySlug = (slug: string) => SERVICIOS.find((s) => s.slug === slug);
 export const newsBySlug = (slug: string) => NOTICIAS.find((n) => n.slug === slug);
+
+export interface HeroSlide { id: string; orden: number; activo: boolean; imagen: Img; alt: string; lugar: string; foco: string }
+export const HERO = (hero as HeroSlide[]).filter((h) => h.activo).sort((a, b) => a.orden - b.orden);
+export interface TemaRow { token: string; claro: string; oscuro: string; grupo: string; descripcion: string }
+export const TEMA = tema as TemaRow[];
+export interface RedDestacada { id: string; orden: number; red: string; modo: "pagina" | "enlace" | "publicacion"; url: string; titulo: string; activo: boolean }
+export const REDES_DESTACADAS = (redesDestacadas as RedDestacada[]).filter((r) => r.activo && r.url).sort((a, b) => a.orden - b.orden);

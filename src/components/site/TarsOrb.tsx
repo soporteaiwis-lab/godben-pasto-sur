@@ -14,10 +14,10 @@ const getSR = (): (new () => SR) | null => { if (typeof window === "undefined") 
 function Orb({ active, size = 56 }: { active: boolean; size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden className={active ? "orb-active" : ""}>
-      <defs><radialGradient id="og" cx="38%" cy="32%" r="75%"><stop offset="0" stopColor="#FFE2B8" /><stop offset=".35" stopColor="#F2A65A" /><stop offset="1" stopColor="#0B2A3A" /></radialGradient></defs>
+      <defs><radialGradient id="og" cx="38%" cy="32%" r="75%"><stop offset="0" style={{ stopColor: "var(--c-nieve, #F6F1E7)" }} /><stop offset=".35" style={{ stopColor: "var(--c-alba, #E3AE57)" }} /><stop offset="1" style={{ stopColor: "var(--c-lago, #1F3A2D)" }} /></radialGradient></defs>
       <circle cx="32" cy="32" r="22" fill="url(#og)" />
-      <g className="orb-ring" style={{ transformOrigin: "32px 32px" }}><circle cx="32" cy="32" r="28" fill="none" stroke="#EAF2F0" strokeOpacity=".55" strokeWidth="1.4" strokeDasharray="3 7" /></g>
-      <g className="orb-ring-r" style={{ transformOrigin: "32px 32px" }}><ellipse cx="32" cy="32" rx="30" ry="11" fill="none" stroke="#9FB6BD" strokeOpacity=".6" strokeWidth="1" transform="rotate(-24 32 32)" /></g>
+      <g className="orb-ring" style={{ transformOrigin: "32px 32px" }}><circle cx="32" cy="32" r="28" fill="none" style={{ stroke: "var(--c-nieve, #F6F1E7)" }} strokeOpacity=".55" strokeWidth="1.4" strokeDasharray="3 7" /></g>
+      <g className="orb-ring-r" style={{ transformOrigin: "32px 32px" }}><ellipse cx="32" cy="32" rx="30" ry="11" fill="none" style={{ stroke: "var(--c-niebla, #CDC7B1)" }} strokeOpacity=".6" strokeWidth="1" transform="rotate(-24 32 32)" /></g>
       <circle cx="25" cy="24" r="4" fill="#fff" fillOpacity=".55" />
     </svg>
   );

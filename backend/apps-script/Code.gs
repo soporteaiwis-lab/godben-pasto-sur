@@ -11,6 +11,7 @@ function route_(req) {
   var a = String(req.a || ''), p = req.p || {}, t = req.t || null;
   if (a === 'public.ping') return ok_({ version: VERSION, ts: now_() });
   if (a === 'public.content') return publicContent_();
+  if (a === 'public.tema') return publicTema_();
   if (a === 'public.lead') return publicLead_(p);
   if (a === 'auth.login') return login_(p);
   if (a === 'auth.logout') return logout_(t);
@@ -18,6 +19,7 @@ function route_(req) {
   if (!s) return err_('AUTH', 'Sesión no válida o vencida.');
   if (a === 'auth.me') return ok_({ usuario: s.u, rol: s.r, demo: s.d });
   if (a === 'auth.cambiarClave') return changePass_(s, t, p);
+  if (a === 'ia.imagen') return iaImagen_(s, p);
   if (s.r !== 'root') return err_('FORBIDDEN', 'No tienes permiso para esta acción.');
   if (a === 'admin.tablas') return listTables_();
   if (a === 'admin.tabla') return readTable_(s, str_(p.nombre, 60));

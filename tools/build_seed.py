@@ -58,11 +58,93 @@ config = {
         "descripcion": "Compra, venta y asesoría de parcelas y propiedades en Panguipulli, Lanco, Malalhue, Melefquén, Purulón, Huellahue y Los Tallos.",
         "idioma": "es-CL",
     },
+    "ia": {"modelo_imagen": "gemini-2.5-flash-image", "max_diarias_por_usuario": 10, "max_px": 1280, "requiere_sesion": True,
+           "nota": "El modelo es editable aquí; la clave de API vive solo en el servidor (panel root). Sin clave: la pizarra funciona sin IA."},
     "creditos": "Sitio original © 2026 Godben · Ingeniería & Creatividad EpaWeb (https://www.epaweb.cl/)",
     "nota_cobertura": "El sitio actual dice «Los Ríos y Araucanía» en Nuestra Empresa y solo «Los Ríos» en el resto: definir cobertura real.",
 }
+config["pizarra"] = {
+    "escala_defecto_ancho_m": 60,
+    "objetos": [
+        {"k": "casa", "label": "Casa 8×10 m", "w": 8, "h": 10, "color": "#c2410c"},
+        {"k": "casa_grande", "label": "Casa grande 10×14 m", "w": 10, "h": 14, "color": "#9a3412"},
+        {"k": "piscina", "label": "Piscina 4×8 m", "w": 4, "h": 8, "color": "#0284c7"},
+        {"k": "quincho", "label": "Quincho 4×5 m", "w": 4, "h": 5, "color": "#a16207"},
+        {"k": "estacionamiento", "label": "Estacionamiento 3×5 m", "w": 3, "h": 5, "color": "#475569"},
+        {"k": "casa_arbol", "label": "Casa del árbol 3×3 m", "w": 3, "h": 3, "color": "#15803d"},
+        {"k": "huerta", "label": "Huerta 3×6 m", "w": 3, "h": 6, "color": "#4d7c0f"},
+        {"k": "bodega", "label": "Bodega 3×4 m", "w": 3, "h": 4, "color": "#7c3aed"},
+    ],
+    "ideas": [
+        "Ver cómo se vería al atardecer",
+        "Ver en invierno, con lluvia y neblina",
+        "Ver dentro de 10 años, con los árboles crecidos",
+        "Ver desde dentro de la casa, mirando por la ventana hacia el terreno",
+        "Agregar un jardín con plantas nativas y un camino de piedra",
+        "Casa de madera de dos pisos, techo de zinc y corredor techado",
+        "Agregar piscina y quincho",
+        "Agregar cerco de madera y portón de entrada",
+    ],
+}
 save("empresas.json", empresas)
 save("config.json", config)
+
+# ───────────── Portadas (fotos reales) · editable en Sheets: hoja Hero ─────────────
+hero = [
+    {"id": "H-1", "orden": 1, "activo": True, "imagen": imgs("2026-10-1001048024")[0], "alt": "Vista aérea de Panguipulli y su lago, tomada con dron", "lugar": "Panguipulli", "foco": "50% 62%", "estado_dato": "REAL"},
+    {"id": "H-2", "orden": 2, "activo": True, "imagen": imgs("2026-09-parcela-borde-ruta-ch203-malalhue")[0], "alt": "Parcela junto a la Ruta CH-203 con la cordillera al fondo", "lugar": "Malalhue · Ruta CH-203", "foco": "50% 58%", "estado_dato": "REAL"},
+    {"id": "H-3", "orden": 3, "activo": True, "imagen": imgs("2026-09-09-1000363370")[0], "alt": "Ruta rodeada de campos y arboledas camino a Malalhue, vista aérea", "lugar": "Camino a Malalhue", "foco": "50% 50%", "estado_dato": "REAL"},
+]
+save("hero.json", hero)
+
+# ───────────── Tema (paleta cálida «Sur») · cada color editable en Sheets: hoja Tema ─────────────
+def T(token, claro, oscuro, grupo, desc): return {"token": token, "claro": claro, "oscuro": oscuro, "grupo": grupo, "descripcion": desc}
+tema = [
+    T("background", "#F6F1E7", "#151F19", "base", "Fondo general de las páginas"),
+    T("foreground", "#1F2D24", "#F1EBDD", "base", "Color del texto principal"),
+    T("card", "#FFFDF8", "#1E2B23", "base", "Fondo de tarjetas y paneles"),
+    T("card-foreground", "#1F2D24", "#F1EBDD", "base", "Texto dentro de tarjetas"),
+    T("popover", "#FFFDF8", "#1E2B23", "base", "Fondo de menús flotantes"),
+    T("popover-foreground", "#1F2D24", "#F1EBDD", "base", "Texto de menús flotantes"),
+    T("primary", "#A94A27", "#E3AE57", "acento", "Color de botones y enlaces destacados (terracota / miel)"),
+    T("primary-foreground", "#FFFFFF", "#1F2D24", "acento", "Texto sobre botones destacados"),
+    T("secondary", "#E9E1CF", "#26372D", "base", "Fondos secundarios"),
+    T("secondary-foreground", "#1F2D24", "#F1EBDD", "base", "Texto sobre fondos secundarios"),
+    T("muted", "#EFE8D8", "#1C2820", "base", "Fondos suaves"),
+    T("muted-foreground", "#5B5E4C", "#B9B49F", "base", "Texto secundario"),
+    T("accent", "#E4DBC3", "#2C4034", "base", "Fondo al pasar el cursor"),
+    T("accent-foreground", "#1F2D24", "#F1EBDD", "base", "Texto al pasar el cursor"),
+    T("destructive", "#B42318", "#FF9B8A", "estado", "Errores y avisos graves"),
+    T("border", "rgb(31 45 36 / 16%)", "rgb(241 235 221 / 14%)", "base", "Bordes"),
+    T("input", "rgb(31 45 36 / 28%)", "rgb(241 235 221 / 20%)", "base", "Borde de campos de formulario"),
+    T("ring", "#A94A27", "#E3AE57", "acento", "Anillo de foco (accesibilidad)"),
+    T("godben", "#2F5D3A", "#E3AE57", "marca", "Color de marca Godben"),
+    T("godben-foreground", "#F6F1E7", "#1F2D24", "marca", "Texto sobre el color Godben"),
+    T("pastosur", "#5B7F2E", "#9CC46A", "marca", "Color de marca Pasto Sur"),
+    T("pastosur-foreground", "#FFFFFF", "#1B2410", "marca", "Texto sobre el color Pasto Sur"),
+    T("glass", "rgb(255 253 248 / 82%)", "rgb(30 43 35 / 78%)", "base", "Fondo de paneles translúcidos"),
+    T("glass-border", "rgb(31 45 36 / 14%)", "rgb(241 235 221 / 14%)", "base", "Borde de paneles translúcidos"),
+    T("hero-night", "#14231A", "#0F1812", "base", "Color bajo la portada mientras carga la foto"),
+    T("c-lago", "#1F3A2D", "#1F3A2D", "paleta", "Verde profundo (secciones oscuras)"),
+    T("c-bosque", "#2F5D3A", "#2F5D3A", "paleta", "Verde bosque"),
+    T("c-nieve", "#F6F1E7", "#F6F1E7", "paleta", "Crema (texto sobre secciones oscuras)"),
+    T("c-alba", "#E3AE57", "#E3AE57", "paleta", "Miel (acento sobre secciones oscuras)"),
+    T("c-lenga", "#A94A27", "#A94A27", "paleta", "Terracota de lenga"),
+    T("c-niebla", "#CDC7B1", "#CDC7B1", "paleta", "Beige niebla (texto suave sobre oscuro)"),
+    T("radius", "0.75rem", "0.75rem", "forma", "Redondeo base de tarjetas y botones"),
+]
+for _t in tema: _t["id"] = _t["token"]
+save("tema.json", tema)
+
+# ───────────── Redes destacadas (embebidas con consentimiento) · hoja Redes_Destacados ─────────────
+redes_destacadas = [
+    {"id": "RD-1", "orden": 1, "red": "Facebook", "modo": "pagina", "url": "https://www.facebook.com/godbenasesorias/", "titulo": "Godben en Facebook", "activo": True, "estado_dato": "REAL"},
+    {"id": "RD-2", "orden": 2, "red": "Instagram", "modo": "enlace", "url": "https://www.instagram.com/godbenasesorias/", "titulo": "@godbenasesorias en Instagram", "activo": True, "estado_dato": "REAL"},
+    {"id": "RD-3", "orden": 3, "red": "Instagram", "modo": "publicacion", "url": "", "titulo": "PENDIENTE: pega aquí el enlace de una publicación destacada (https://www.instagram.com/p/XXXX/)", "activo": False, "estado_dato": "PENDIENTE"},
+    {"id": "RD-4", "orden": 4, "red": "Instagram", "modo": "publicacion", "url": "", "titulo": "PENDIENTE: segunda publicación destacada", "activo": False, "estado_dato": "PENDIENTE"},
+    {"id": "RD-5", "orden": 5, "red": "TikTok", "modo": "enlace", "url": "", "titulo": "PENDIENTE: cuenta de TikTok", "activo": False, "estado_dato": "PENDIENTE"},
+]
+save("redes_destacadas.json", redes_destacadas)
 
 # ───────────── Menú ─────────────
 menu = [
@@ -92,19 +174,19 @@ servicios = [
      "resumen": "Conocemos el valor de invertir en el sur de Chile y ponemos nuestra experiencia al servicio de cada cliente. Te guiamos durante todo el proceso para que inviertas con seguridad y confianza.",
      "cuerpo": "En Godben brindamos un servicio de corretaje inmobiliario basado en la confianza, la transparencia y el conocimiento del mercado local. Asesoramos a nuestros clientes en la compra, venta y gestión de propiedades y parcelas en la Región de Los Ríos, incluyendo Panguipulli, Lanco, Malalhue y alrededores, acompañándolos en cada etapa para que tomen decisiones seguras e informadas.",
      "intro_beneficios": "Nuestro compromiso es entregar una atención cercana y personalizada, comprendiendo las necesidades de cada cliente para ofrecer soluciones inmobiliarias a su medida. Trabajamos con profesionalismo y dedicación para que cada operación se desarrolle de manera segura, transparente y con total confianza.",
-     "beneficios": beneficios, "consejos": consejos, "imagen": imgs("2026-07-parcela-2"), "alt": "Asesoría de corretaje inmobiliario en la Región de Los Ríos"},
+     "beneficios": beneficios, "consejos": consejos, "imagen": imgs("2026-10-1001048021"), "alt": "Vista aérea de la ruta y las casas de un sector de Panguipulli"},
     {"id": "S-002", "slug": "compra-y-venta-de-propiedades", "url_original": "/servicio/compra-y-venta-de-propiedades/", "orden": 2, "icono": "home",
      "titulo": "Compra y Venta de Propiedades",
      "resumen": "Ponemos a tu disposición nuestra experiencia y conocimiento del mercado inmobiliario para ayudarte a concretar la compra o venta de tu propiedad con total tranquilidad.",
      "cuerpo": "En Godben somos especialistas en la compra y venta de propiedades. Te acompañamos con una asesoría personalizada y profesional para que encuentres el hogar ideal o vendas tu propiedad de forma segura y al mejor precio.",
      "intro_beneficios": "Te ayudamos a comprar o vender tu casa con confianza. En Godben te asesoramos en cada etapa para lograr una operación segura, rápida y exitosa.",
-     "beneficios": beneficios, "consejos": consejos, "imagen": imgs("2026-07-casa-1"), "alt": "Compra y venta de propiedades en la Región de Los Ríos"},
+     "beneficios": beneficios, "consejos": consejos, "imagen": imgs("2026-10-1001048019"), "alt": "Casa con jardín y cierre de madera en Panguipulli"},
     {"id": "S-003", "slug": "compra-y-venta-de-parcelas", "url_original": "/servicio/compra-y-venta-de-parcelas/", "orden": 3, "icono": "trees",
      "titulo": "Compra y Venta de Parcelas",
      "resumen": "Ofrecemos asesoría especializada en compra y venta de propiedades, entregando un servicio confiable, transparente y personalizado de principio a fin.",
      "cuerpo": "En Godben somos especialistas en la compra y venta de parcelas. Te acompañamos en cada etapa del proceso con una asesoría cercana, transparente y personalizada, ayudándote a encontrar la mejor alternativa para vivir, invertir o desarrollar tu proyecto en la Región de Los Ríos.",
      "intro_beneficios": "En Godben trabajamos para que la compra o venta de tu parcela sea un proceso seguro, transparente y sin complicaciones. Te acompañamos en cada etapa con asesoría personalizada, conocimiento del mercado local y un compromiso permanente con tus objetivos.",
-     "beneficios": beneficios, "consejos": consejos, "imagen": imgs("2026-07-parcela-4"), "alt": "Compra y venta de parcelas en el sur de Chile"},
+     "beneficios": beneficios, "consejos": consejos, "imagen": imgs("2026-09-parcela-borde-ruta-ch203-malalhue"), "alt": "Parcela junto a la Ruta CH-203 con la cordillera al fondo, Malalhue"},
 ]
 save("servicios.json", servicios)
 
@@ -237,6 +319,8 @@ propiedades = [
 for p in propiedades:
     p["imagenes"] = imgs(*p["imagenes"])
     p["tiene_fotos"] = bool(p["imagenes"])
+    # Ilustraciones generadas (firma 2752×1536 / 1376×768): NO son fotos del terreno → se rotulan «Imagen referencial».
+    p["imagen_referencial"] = bool(p["imagenes"]) and all((i["w"], i["h"]) in ((2752, 1536), (1376, 768)) for i in p["imagenes"])
 save("propiedades.json", propiedades)
 save("proyectos.json", [{"id": "PR-001", "slug": "flor-del-lago", "nombre": "Flor del Lago", "comuna": "Panguipulli",
                          "descripcion": "Proyecto consolidado de parcelas de 5.000 m² a 2 km del centro de Panguipulli, al borde de la Ruta CH-203, con vistas al lago y los volcanes."}])
@@ -308,6 +392,7 @@ noticias = [
                 "«Esta iniciativa no solo busca mejorar los ingresos de las artesanas, sino también preservar y difundir los saberes tradicionales que forman parte del patrimonio de nuestra región», destacaron desde la organización del evento. La ceremonia de cierre sirvió como vitrina para exponer los avances de los proyectos y celebrar el empuje de las mujeres de Panguipulli en el ámbito del emprendimiento creativo."],
      "nota_revision": "Local (Panguipulli). Conservar; agregar fuente/enlace al programa."},
 ]
+for _n in noticias: _n["imagen_tipo"] = "ilustracion"   # confirmar con el cliente; reemplazar por fotos reales
 save("noticias.json", noticias)
 
 # ───────────── Páginas (textos largos) ─────────────
@@ -409,9 +494,73 @@ save("tars.json", tars)
 
 # ───────────── Contenido (labels) ─────────────
 contenido = {
-    "home.hero.kicker": "Región de Los Ríos · Chile",
-    "home.hero.titulo": "Conectamos personas con la vida en el sur",
-    "home.hero.sub": "Parcelas y propiedades en Panguipulli, Lanco y Malalhue, con asesoría cercana de principio a fin.",
+    "home.hero.kicker": "Panguipulli · Lanco · Malalhue",
+    "home.hero.titulo": "Tu lugar en el sur, con gente de aquí",
+    "home.hero.sub": "Parcelas y casas en la Región de Los Ríos. Te acompañamos desde la primera visita hasta la escritura.",
+    "pz.tab3d": "Maqueta 3D",
+    "pz.tabfoto": "Mi foto (pizarra)",
+    "pz.titulo": "Pizarra: diseña sobre una foto real",
+    "pz.sub": "Toma una foto de tu terreno o elige una de nuestras propiedades, mide, coloca casa, piscina o quincho a escala y, si quieres, pídele a la IA que lo muestre como se vería.",
+    "pz.paso1": "1 · Elige la foto base",
+    "pz.camara": "Tomar foto con la cámara",
+    "pz.subir": "Subir una foto",
+    "pz.subir.ayuda": "En el celular puedes elegir desde tu galería, Google Drive, OneDrive, iCloud o Dropbox.",
+    "pz.propiedad": "Propiedad que quieres trabajar",
+    "pz.sinprop": "(ninguna: mi propio terreno)",
+    "pz.fotosprop": "Fotos reales de esta propiedad",
+    "pz.priv": "Tu foto se procesa en tu dispositivo. No se guarda ni se envía, salvo que uses la IA y lo autorices.",
+    "pz.cam.capturar": "Capturar",
+    "pz.cam.cerrar": "Cerrar cámara",
+    "pz.cam.error": "No pude abrir la cámara. Revisa los permisos del navegador o sube una foto.",
+    "pz.paso2": "2 · Mide y diseña",
+    "pz.mover": "Mover",
+    "pz.calibrar": "Calibrar escala",
+    "pz.medir": "Medir",
+    "pz.dibujar": "Dibujar",
+    "pz.calibrar.ayuda": "Toca dos puntos de algo que conozcas (un portón, un cerco, una casa) e indica cuántos metros hay entre ellos.",
+    "pz.metros": "Metros entre los dos puntos",
+    "pz.aplicar": "Aplicar",
+    "pz.sinescala": "Escala sin calibrar: las medidas son aproximadas. Usa «Calibrar escala».",
+    "pz.aviso.escala": "Las medidas son referenciales: valen sobre el suelo, en fotos aéreas o con la cámara apuntando hacia abajo. En fotos de frente la perspectiva las distorsiona.",
+    "pz.agregar": "Agregar a la foto",
+    "pz.girar": "Girar",
+    "pz.borrar": "Borrar",
+    "pz.deshacer": "Deshacer",
+    "pz.limpiar": "Limpiar todo",
+    "pz.descargar": "Descargar imagen",
+    "pz.ancho": "Ancho (m)",
+    "pz.largo": "Largo (m)",
+    "pz.paso3": "3 · Pide a la IA que lo muestre realista",
+    "pz.ia.prompt": "Cuéntale qué quieres ver",
+    "pz.ia.placeholder": "Ej.: casa de madera de dos pisos con techo de zinc, quincho al costado y árboles nativos",
+    "pz.ia.guia": "Usar mis formas como guía de posición y tamaño",
+    "pz.ia.refs": "Imágenes de referencia (opcional, hasta 2)",
+    "pz.ia.consent": "Autorizo enviar esta foto y mi texto a Google (Gemini) para generar la imagen. No se guardan en este sitio.",
+    "pz.ia.generar": "Generar imagen con IA",
+    "pz.ia.generando": "Generando… puede tardar hasta un minuto",
+    "pz.ia.login": "Para usar la IA ingresa con tu usuario.",
+    "pz.ia.user": "Usuario",
+    "pz.ia.pass": "Clave",
+    "pz.ia.entrar": "Ingresar",
+    "pz.ia.solicitar": "¿No tienes acceso? Solicítalo",
+    "pz.ia.sesion": "Sesión de",
+    "pz.ia.salir": "Salir",
+    "pz.ia.aviso": "La imagen de IA es una ilustración referencial: no es un plano ni garantiza permisos de construcción ni cómo quedará la obra.",
+    "pz.ia.nueva_base": "Usar como nueva foto base",
+    "pz.ia.antes": "Antes",
+    "pz.ia.despues": "Con IA",
+    "pz.ia.nodisp": "La IA aún no está disponible en este sitio.",
+    "pz.ubic": "Usar mi ubicación",
+    "pz.ubic.ayuda": "Lee tu posición una sola vez, solo para mostrártela. No se guarda.",
+    "pz.altitud": "Consultar altitud",
+    "pz.altitud.ayuda": "Consulta open-meteo.com con estas coordenadas.",
+    "pz.mapa": "Ver en el mapa",
+    "pz.ubic.error": "No pude obtener tu ubicación.",
+    "hero.credito": "Foto real", "hero.pausar": "Pausar las fotos", "hero.seguir": "Reanudar las fotos", "hero.ir": "Ver la foto",
+    "social.kicker": "Desde nuestras redes", "social.titulo": "Así se vive el sur, día a día",
+    "social.sub": "Lo último que compartimos. Al mostrarlo, Facebook o Instagram pueden recibir datos de tu visita; por eso solo se carga si tú lo pides.",
+    "social.cargar": "Mostrar publicaciones", "social.ver": "Abrir en", "social.pendiente": "Pronto verás aquí nuestras publicaciones destacadas.",
+    "prop.referencial": "Imagen referencial", "prop.referencial.nota": "Las imágenes de esta propiedad son ilustraciones referenciales, no fotos del terreno. Pide fotos reales a tu asesor.", "noticia.ilustracion": "Ilustración",
     "home.hero.cta1": "Ver propiedades",
     "home.hero.cta2": "Hablar por WhatsApp",
     "home.hero.slide1": "Propiedades en el sur de Chile",
@@ -477,7 +626,7 @@ contenido = {
     "taller.vista.aerea": "Aérea", "taller.vista.pie": "A pie",
     "taller.png": "Descargar imagen", "taller.consultar": "Consultar este diseño",
     "taller.aviso": "Imagen ilustrativa, no representa una construcción real ni sus medidas. La información del terreno (clima, agua, distancias) se agrega cuando Godben cuente con la ubicación exacta de cada parcela.",
-    "taller.proximamente": "Próximamente: imagen realista con IA, realidad aumentada, informe del terreno y recorridos 360.",
+    "taller.proximamente": "Con una cuenta activa, la pizarra puede pedirle a la IA que muestre tu diseño sobre la foto. Próximamente: realidad aumentada, informe del terreno y recorridos 360.",
     "ck.kicker": "Compra sin sorpresas", "ck.titulo": "Lo que casi nadie piensa al comprar una parcela",
     "ck.sub": "Marca lo que ya tienes claro. Es una guía de preguntas para hacerle a Godben, al vendedor y a un profesional; no reemplaza asesoría legal ni técnica.",
     "ck.privado": "Tus marcas no se guardan: viven en esta pestaña.", "ck.progreso": "preguntas resueltas", "ck.cta": "Llevar mis dudas a un asesor",

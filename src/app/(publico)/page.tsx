@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, HeartHandshake, Leaf, MapPin, MessageCircle, ShieldCheck, Trees, ChevronDown } from "lucide-react";
-import { Hero3D } from "@/components/three/Hero3D";
+import { HeroPhoto } from "@/components/site/HeroPhoto";
+import { SocialFeed } from "@/components/site/SocialFeed";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHead } from "@/components/site/Section";
 import { PropertyCard } from "@/components/site/PropertyCard";
@@ -21,18 +22,17 @@ export default function Home() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": ["RealEstateAgent", "Organization"], name: "Godben Soluciones Inmobiliarias", url: SITE_URL, telephone: cfg.contacto.telefono, email: cfg.contacto.email,
         areaServed: cfg.zonas_cobertura.map((z) => ({ "@type": "Place", name: z })), sameAs: cfg.redes.filter((r) => r.url).map((r) => r.url) }} />
 
-      <Hero3D>
+      <HeroPhoto>
         <div className="container-x relative flex h-full flex-col justify-end pb-[max(7.5rem,18dvh)] pt-28 text-nieve lg:pb-24">
-          <p className="glass mb-4 w-fit rounded-full px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.3em] !text-alba">{t("home.hero.kicker")}</p>
-          <h1 className="max-w-4xl text-[clamp(2.4rem,7.4vw,5.6rem)] font-semibold leading-[1.02] drop-shadow-[0_4px_30px_rgba(0,0,0,.45)]">{t("home.hero.titulo")}</h1>
+          <p className="mb-4 w-fit max-w-full rounded-full bg-black/35 px-3.5 py-1.5 font-mono text-[0.68rem] font-bold uppercase tracking-[0.16em] text-alba backdrop-blur-sm sm:text-xs sm:tracking-[0.26em]">{t("home.hero.kicker")}</p>
+          <h1 className="max-w-4xl text-[clamp(2.4rem,7.4vw,5.6rem)] font-semibold leading-[1.02] drop-shadow-[0_3px_24px_rgba(0,0,0,.5)]">{t("home.hero.titulo")}</h1>
           <p className="mt-5 max-w-xl text-lg text-nieve/90 drop-shadow md:text-xl">{t("home.hero.sub")}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/propiedades/" className="btn-cta">{t("home.hero.cta1")}<ArrowRight className="size-5" aria-hidden /></Link>
-            <a href={cfg.contacto.whatsapp_url} target="_blank" rel="noopener" className="btn-ghost text-nieve"><MessageCircle className="size-5" aria-hidden />{t("home.hero.cta2")}</a>
+            <a href={cfg.contacto.whatsapp_url} target="_blank" rel="noopener" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-white/80 bg-black/25 px-6 font-bold text-white backdrop-blur-sm transition-colors hover:bg-black/40"><MessageCircle className="size-5" aria-hidden />{t("home.hero.cta2")}</a>
           </div>
-          <p className="mt-6 hidden items-center gap-2 text-sm text-niebla md:flex"><ChevronDown className="size-4 animate-bounce" aria-hidden />Desliza: en el sur, amanece</p>
         </div>
-      </Hero3D>
+      </HeroPhoto>
 
       <section className="container-x -mt-10 grid gap-3 md:grid-cols-3" aria-label="Datos clave">
         {[["20+", "años de experiencia local"], [`UF ${minUF.toLocaleString("es-CL")}`, "parcelas desde (Flor del Lago)"], [String(cfg.zonas_cobertura.length), "sectores de cobertura"]].map(([v, l], i) => (
@@ -89,6 +89,11 @@ export default function Home() {
             <div className="aspect-[16/9] overflow-hidden bg-muted">{n.imagen[0] && <div className="h-full transition-transform duration-700 group-hover:scale-105"><Picture img={n.imagen[0]} alt="" sizes="(min-width:768px) 33vw, 100vw" /></div>}</div>
             <div className="space-y-2 p-5"><time dateTime={n.fecha} className="font-mono text-xs text-muted-foreground">{fmtFecha(n.fecha)}</time><h3 className="font-display text-xl font-semibold leading-snug">{n.titulo}</h3><span className="text-sm font-bold text-primary">{t("home.noticias.leer")} →</span></div>
           </Link></Reveal>))}</div>
+      </section>
+
+      <section className="container-x pt-28" aria-labelledby="h-social">
+        <SectionHead kicker={t("social.kicker")} title={t("social.titulo")} />
+        <SocialFeed />
       </section>
 
       <section className="container-x pt-28">

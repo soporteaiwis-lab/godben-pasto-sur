@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ───────────────────────────────────────────────────────────────
-   Godben Hub · Concepto «Hora Azul del Sur»  (ver design-system/godben-hub/MASTER.md)
+   Godben Hub · Concepto «Sur cálido» (paleta editable en la hoja Tema)  (ver design-system/godben-hub/MASTER.md)
    Paleta: Lago #0B2A3A · Bosque #0F3D33 · Nieve #EAF2F0 · Ámbar-alba #F2A65A · Lenga #B5532E · Niebla #9FB6BD
    Contrastes verificados (WCAG AA): texto 15.8:1 / 13.8:1, secundario ≥ 6.3:1, CTA navy sobre ámbar 7.4:1.
    ─────────────────────────────────────────────────────────────── */
@@ -55,12 +55,12 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 
   /* Marca */
-  --color-lago: #0b2a3a;
-  --color-bosque: #0f3d33;
-  --color-nieve: #eaf2f0;
-  --color-alba: #f2a65a;
-  --color-lenga: #b5532e;
-  --color-niebla: #9fb6bd;
+  --color-lago: var(--c-lago);
+  --color-bosque: var(--c-bosque);
+  --color-nieve: var(--c-nieve);
+  --color-alba: var(--c-alba);
+  --color-lenga: var(--c-lenga);
+  --color-niebla: var(--c-niebla);
   --color-godben: var(--godben);
   --color-godben-foreground: var(--godben-foreground);
   --color-pastosur: var(--pastosur);
@@ -69,30 +69,30 @@
 
 :root {
   /* Claro («día») */
-  --background: #f3f7f5;
-  --foreground: #0b2a3a;
-  --card: #ffffff;
-  --card-foreground: #0b2a3a;
-  --popover: #ffffff;
-  --popover-foreground: #0b2a3a;
-  --primary: #f2a65a;
-  --primary-foreground: #0b2a3a;
-  --secondary: #e3ede9;
-  --secondary-foreground: #0b2a3a;
-  --muted: #e8f0ed;
-  --muted-foreground: #3f5a66;
-  --accent: #dbe8e3;
-  --accent-foreground: #0b2a3a;
+  --background: #f6f1e7;
+  --foreground: #1f2d24;
+  --card: #fffdf8;
+  --card-foreground: #1f2d24;
+  --popover: #fffdf8;
+  --popover-foreground: #1f2d24;
+  --primary: #a94a27;
+  --primary-foreground: #ffffff;
+  --secondary: #e9e1cf;
+  --secondary-foreground: #1f2d24;
+  --muted: #efe8d8;
+  --muted-foreground: #5b5e4c;
+  --accent: #e4dbc3;
+  --accent-foreground: #1f2d24;
   --destructive: #b42318;
-  --border: rgb(11 42 58 / 14%);
-  --input: rgb(11 42 58 / 22%);
-  --ring: #b5532e;
+  --border: rgb(31 45 36 / 16%);
+  --input: rgb(31 45 36 / 28%);
+  --ring: #a94a27;
   --chart-1: #0b6e8a;
   --chart-2: #1f7a5c;
   --chart-3: #d9822b;
   --chart-4: #b5532e;
   --chart-5: #6b7f8a;
-  --radius: 0.875rem;
+  --radius: 0.75rem;
   --sidebar: #eaf2f0;
   --sidebar-foreground: #0b2a3a;
   --sidebar-primary: #0f3d33;
@@ -101,36 +101,42 @@
   --sidebar-accent-foreground: #0b2a3a;
   --sidebar-border: rgb(11 42 58 / 14%);
   --sidebar-ring: #b5532e;
-  --godben: #0b2a3a;
-  --godben-foreground: #eaf2f0;
-  --pastosur: #1f7a5c;
+  --godben: #2f5d3a;
+  --godben-foreground: #f6f1e7;
+  --pastosur: #5b7f2e;
   --pastosur-foreground: #ffffff;
 
-  --hero-night: #061922;
-  --glass: rgb(255 255 255 / 70%);
-  --glass-border: rgb(11 42 58 / 12%);
+  --c-lago: #1f3a2d;
+  --c-bosque: #2f5d3a;
+  --c-nieve: #f6f1e7;
+  --c-alba: #e3ae57;
+  --c-lenga: #a94a27;
+  --c-niebla: #cdc7b1;
+  --hero-night: #14231a;
+  --glass: rgb(255 253 248 / 82%);
+  --glass-border: rgb(31 45 36 / 14%);
 }
 
 .dark {
   /* Oscuro («hora azul») — por defecto */
-  --background: #061922;
-  --foreground: #eaf2f0;
-  --card: #0b2a3a;
-  --card-foreground: #eaf2f0;
-  --popover: #0b2a3a;
-  --popover-foreground: #eaf2f0;
-  --primary: #f2a65a;
-  --primary-foreground: #0b2a3a;
-  --secondary: #0f3d33;
-  --secondary-foreground: #eaf2f0;
-  --muted: #0d2733;
-  --muted-foreground: #9fb6bd;
-  --accent: #123646;
-  --accent-foreground: #eaf2f0;
-  --destructive: #ff8a7a;
-  --border: rgb(234 242 240 / 12%);
-  --input: rgb(234 242 240 / 18%);
-  --ring: #f2a65a;
+  --background: #151f19;
+  --foreground: #f1ebdd;
+  --card: #1e2b23;
+  --card-foreground: #f1ebdd;
+  --popover: #1e2b23;
+  --popover-foreground: #f1ebdd;
+  --primary: #e3ae57;
+  --primary-foreground: #1f2d24;
+  --secondary: #26372d;
+  --secondary-foreground: #f1ebdd;
+  --muted: #1c2820;
+  --muted-foreground: #b9b49f;
+  --accent: #2c4034;
+  --accent-foreground: #f1ebdd;
+  --destructive: #ff9b8a;
+  --border: rgb(241 235 221 / 14%);
+  --input: rgb(241 235 221 / 20%);
+  --ring: #e3ae57;
   --chart-1: #5cc4dd;
   --chart-2: #5fd0a2;
   --chart-3: #f2a65a;
@@ -144,14 +150,14 @@
   --sidebar-accent-foreground: #eaf2f0;
   --sidebar-border: rgb(234 242 240 / 12%);
   --sidebar-ring: #f2a65a;
-  --godben: #f2a65a;
-  --godben-foreground: #0b2a3a;
-  --pastosur: #5fd0a2;
-  --pastosur-foreground: #062018;
+  --godben: #e3ae57;
+  --godben-foreground: #1f2d24;
+  --pastosur: #9cc46a;
+  --pastosur-foreground: #1b2410;
 
-  --hero-night: #061922;
-  --glass: rgb(11 42 58 / 62%);
-  --glass-border: rgb(234 242 240 / 14%);
+  --hero-night: #0f1812;
+  --glass: rgb(30 43 35 / 78%);
+  --glass-border: rgb(241 235 221 / 14%);
 }
 
 @layer base {
@@ -165,7 +171,7 @@
   h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.015em; text-wrap: balance; }
   p { text-wrap: pretty; }
   :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 6px; }
-  ::selection { background: #f2a65a; color: #0b2a3a; }
+  ::selection { background: var(--c-alba); color: var(--c-lago); }
   a, button, [role="button"], summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 }
 
@@ -186,10 +192,10 @@
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   min-height: 3rem; padding: .75rem 1.5rem; border-radius: 999px; font-weight: 700;
   background: var(--primary); color: var(--primary-foreground);
-  box-shadow: 0 8px 28px -10px rgb(242 166 90 / 70%);
+  box-shadow: 0 8px 24px -12px color-mix(in srgb, var(--primary) 70%, transparent);
   transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s, filter .18s;
 }
-.btn-cta:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 14px 34px -10px rgb(242 166 90 / 80%); }
+.btn-cta:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--primary) 80%, transparent); }
 .btn-cta:active { transform: translateY(0) scale(.98); }
 .btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
@@ -238,3 +244,8 @@
 .orb-ring-r { animation: orb-spin 22s linear infinite reverse; }
 .orb-active { animation: orb-breathe 1.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .orb-ring, .orb-ring-r, .orb-active { animation: none; } }
+
+/* Portada fotográfica: zoom muy lento (Ken Burns), desactivado con reduced-motion */
+@keyframes hero-kb { from { transform: scale(1); } to { transform: scale(1.07); } }
+.hero-kb { animation: hero-kb 16s ease-out forwards; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .hero-kb { animation: none; } }

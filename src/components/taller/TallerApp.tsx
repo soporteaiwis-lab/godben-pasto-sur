@@ -52,7 +52,7 @@ export default function TallerApp() {
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-28 bg-gradient-to-b from-[#061922]/85 to-transparent" />
       <TallerScene items={items} selectedId={sel} moment={moment} rain={rain} years={years} view={view} dragId={drag} onSelect={setSel} onItemDown={onItemDown} onMove={(id, x, z) => patch(id, { x, z })} onDrop={() => setDrag(null)} reg={reg} />
 
-      <div className="pointer-events-none absolute left-3 top-[4.75rem] flex max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-2">
+      <div className="pointer-events-none absolute left-3 top-[8rem] flex lg:top-[4.75rem] max-w-[calc(100%-1.5rem)] flex-wrap items-center gap-2">
         <p className="glass pointer-events-auto flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-bold" title={t("taller.privado.detalle")}><Lock className="size-4 text-primary" aria-hidden />{t("taller.privado")}</p>
         <button type="button" onClick={clear} className="glass pointer-events-auto flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-xs font-bold hover:text-destructive"><Trash2 className="size-4" aria-hidden />{t("taller.borrar")}</button>
       </div>

@@ -3,7 +3,7 @@ import { Maximize2, MapPin, BedDouble } from "lucide-react";
 import { Picture } from "./Picture";
 import { Price } from "./Price";
 import { fmtM2 } from "@/lib/site";
-import type { Propiedad } from "@/lib/content";
+import { t, type Propiedad } from "@/lib/content";
 
 const TIPO: Record<string, string> = { parcela: "Parcela", parcela_casa: "Parcela con casa", urbana: "Propiedad urbana", inversion: "Inversión", comercial: "Comercial" };
 
@@ -14,6 +14,7 @@ export function PropertyCard({ p, priority = false }: { p: Propiedad; priority?:
         {p.imagenes[0] ? <div className="h-full w-full transition-transform duration-700 group-hover:scale-105"><Picture img={p.imagenes[0]} alt={p.titulo} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" priority={priority} /></div> : <div className="grid h-full place-items-center text-muted-foreground">Sin foto</div>}
         <div className="absolute left-3 top-3 flex gap-2">
           <span className="glass rounded-full px-3 py-1 text-xs font-bold">{TIPO[p.tipo] ?? p.tipo}</span>
+          {p.imagen_referencial && <span className="rounded-full bg-black/55 px-3 py-1 text-xs font-bold text-white">{t("prop.referencial")}</span>}
           {p.permuta && <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">Acepta permuta</span>}
         </div>
       </div>

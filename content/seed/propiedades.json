@@ -71,7 +71,8 @@
         "h": 1152,
         "widths": [
           480,
-          960
+          960,
+          1536
         ]
       },
       {
@@ -89,7 +90,8 @@
         "h": 1152,
         "widths": [
           480,
-          960
+          960,
+          1536
         ]
       },
       {
@@ -155,7 +157,8 @@
     "coordenadas_estado": "PENDIENTE",
     "estado_dato": "REAL",
     "permuta": false,
-    "tiene_fotos": true
+    "tiene_fotos": true,
+    "imagen_referencial": false
   },
   {
     "id": "P-002",
@@ -220,7 +223,8 @@
         "h": 900,
         "widths": [
           480,
-          960
+          960,
+          1200
         ]
       },
       {
@@ -301,7 +305,8 @@
         "h": 900,
         "widths": [
           480,
-          960
+          960,
+          1200
         ]
       },
       {
@@ -323,7 +328,8 @@
     "estado_dato": "REAL",
     "cta": "Escríbenos para coordinar una visita o recibir más información. En Godben te asesoramos durante todo el proceso de compra para que inviertas con seguridad y confianza.",
     "permuta": false,
-    "tiene_fotos": true
+    "tiene_fotos": true,
+    "imagen_referencial": false
   },
   {
     "id": "P-003",
@@ -475,7 +481,8 @@
     "estado_dato": "REAL",
     "cta": "Escríbenos para coordinar una visita o recibir más información. En Godben te asesoramos durante todo el proceso de compra para que inviertas con seguridad y confianza.",
     "permuta": false,
-    "tiene_fotos": true
+    "tiene_fotos": true,
+    "imagen_referencial": false
   },
   {
     "id": "P-004",
@@ -591,7 +598,8 @@
     "estado_dato": "REAL",
     "cta": "Escríbenos para coordinar una visita o recibir más información. En Godben te asesoramos durante todo el proceso de compra para que inviertas con seguridad y confianza.",
     "permuta": false,
-    "tiene_fotos": true
+    "tiene_fotos": true,
+    "imagen_referencial": false
   },
   {
     "id": "P-005",
@@ -662,7 +670,8 @@
     "coordenadas_estado": "PENDIENTE",
     "estado_dato": "REAL",
     "cta": "Escríbenos para coordinar una visita o recibir más información. En Godben te asesoramos durante todo el proceso de compra para que inviertas con seguridad y confianza.",
-    "tiene_fotos": true
+    "tiene_fotos": true,
+    "imagen_referencial": false
   },
   {
     "id": "P-006",
@@ -747,7 +756,8 @@
     "coordenadas_estado": "PENDIENTE",
     "estado_dato": "REAL",
     "permuta": false,
-    "tiene_fotos": true
+    "tiene_fotos": true,
+    "imagen_referencial": true
   },
   {
     "id": "P-007",
@@ -834,7 +844,8 @@
     "coordenadas_estado": "PENDIENTE",
     "estado_dato": "REAL",
     "permuta": false,
-    "tiene_fotos": true
+    "tiene_fotos": true,
+    "imagen_referencial": true
   },
   {
     "id": "P-008",
@@ -921,7 +932,8 @@
     "estado_dato": "REAL",
     "cta": "Escríbenos para coordinar una visita o recibir más información. En Godben te asesoramos durante todo el proceso de compra para que inviertas con seguridad y confianza.",
     "permuta": false,
-    "tiene_fotos": true
+    "tiene_fotos": true,
+    "imagen_referencial": true
   },
   {
     "id": "P-009",
@@ -1009,6 +1021,7 @@
     "coordenadas_estado": "PENDIENTE",
     "estado_dato": "REAL",
     "permuta": false,
-    "tiene_fotos": true
+    "tiene_fotos": true,
+    "imagen_referencial": true
   }
 ]

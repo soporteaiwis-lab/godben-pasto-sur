@@ -3,6 +3,13 @@ function publicContent_() {
   var d = {}; Object.keys(DATASETS).forEach(function (n) { d[FILES[n]] = readDataset_(n); });
   return ok_({ version: VERSION, generado: now_(), datasets: d });
 }
+/** Solo la paleta (liviano). Caché 60 s: editar un color en la hoja se ve en ~1 minuto sin redeploy. */
+function publicTema_() {
+  var cache = CacheService.getScriptCache(), hit = cache.get('tema:v1');
+  if (hit) return ok_({ tema: JSON.parse(hit), cache: true });
+  var rows = readDataset_('Tema'); cache.put('tema:v1', JSON.stringify(rows), 60);
+  return ok_({ tema: rows, cache: false });
+}
 function publicLead_(p) {
   if (str_(p.hp, 50)) return ok_({ recibido: true }); // honeypot: respuesta neutra
   var nombre = str_(p.nombre, 120), email = str_(p.email, 160).toLowerCase(), tel = str_(p.telefono, 40), msg = str_(p.mensaje, 2000), prop = str_(p.propiedad, 120);
