@@ -68,12 +68,14 @@ save("config.json", config)
 menu = [
     {"orden": 1, "etiqueta": "Propiedades", "ruta": "/propiedades/", "grupo": "primario", "icono": "map-pinned"},
     {"orden": 2, "etiqueta": "Servicios", "ruta": "/servicios/", "grupo": "primario", "icono": "handshake"},
-    {"orden": 3, "etiqueta": "Pasto Sur", "ruta": "/pasto-sur/", "grupo": "primario", "icono": "trees"},
-    {"orden": 4, "etiqueta": "Nosotros", "ruta": "/nuestra-empresa/", "grupo": "primario", "icono": "users"},
+    {"orden": 3, "etiqueta": "Taller del Sueño", "ruta": "/taller/", "grupo": "primario", "icono": "hammer"},
+    {"orden": 4, "etiqueta": "Pasto Sur", "ruta": "/pasto-sur/", "grupo": "primario", "icono": "trees"},
     {"orden": 5, "etiqueta": "Contacto", "ruta": "/contacto/", "grupo": "primario", "icono": "message-circle"},
-    {"orden": 6, "etiqueta": "Noticias", "ruta": "/noticias/", "grupo": "secundario", "icono": "newspaper"},
-    {"orden": 7, "etiqueta": "Zonas", "ruta": "/zonas/", "grupo": "secundario", "icono": "mountain"},
-    {"orden": 8, "etiqueta": "Ingresar", "ruta": "/portal/", "grupo": "acceso", "icono": "log-in"},
+    {"orden": 6, "etiqueta": "Compra sin sorpresas", "ruta": "/compra-sin-sorpresas/", "grupo": "secundario", "icono": "shield-check"},
+    {"orden": 7, "etiqueta": "Nosotros", "ruta": "/nuestra-empresa/", "grupo": "secundario", "icono": "users"},
+    {"orden": 8, "etiqueta": "Noticias", "ruta": "/noticias/", "grupo": "secundario", "icono": "newspaper"},
+    {"orden": 9, "etiqueta": "Zonas", "ruta": "/zonas/", "grupo": "secundario", "icono": "mountain"},
+    {"orden": 10, "etiqueta": "Ingresar", "ruta": "/portal/", "grupo": "acceso", "icono": "log-in"},
 ]
 save("menu.json", menu)
 
@@ -336,6 +338,56 @@ paginas = {
 }
 save("paginas.json", paginas)
 
+
+# ───────────── Checklist «Compra sin sorpresas» (preguntas; no afirman datos) ─────────────
+CK = [
+ ("legal", "Legal y trámites", [
+   "¿El vendedor es el dueño inscrito y el título está al día en el Conservador?",
+   "¿Existen hipotecas, prohibiciones, embargos o servidumbres sobre el predio?",
+   "¿Los deslindes están claros y el cierre coincide con el plano?",
+   "¿El predio se subdividió conforme a la norma de predios rústicos y tiene plano de subdivisión aprobado?",
+   "¿Cuál es el uso de suelo permitido y qué se puede construir?",
+   "¿Hay contribuciones o deudas pendientes?"]),
+ ("agua", "Agua, luz y saneamiento", [
+   "¿De dónde saldrá el agua: pozo, vertiente, agua potable rural u otra? ¿Hay derechos de agua inscritos?",
+   "¿Existe empalme eléctrico o cuánto falta para llegar a la red y cuánto demora?",
+   "¿Cómo se resolverán aguas servidas (fosa séptica, alcantarillado) y qué exige la autoridad?",
+   "¿Qué calefacción se usará en invierno y cómo se abastece de leña o combustible?"]),
+ ("acceso", "Camino y acceso", [
+   "¿El camino es público o privado y quién lo mantiene?",
+   "¿Cómo está el camino en invierno (barro, nieve, crecidas) y qué vehículo conviene?",
+   "¿Cuánto tarda llegar al supermercado, colegio, centro de salud y bomberos en un día normal y en invierno?"]),
+ ("riesgos", "Riesgos del entorno", [
+   "¿El terreno o sus alrededores se anegan o inundan en temporadas de lluvia? ¿Qué dicen los mapas oficiales y los vecinos?",
+   "¿Hay riesgo de incendio forestal, deslizamientos o actividad volcánica o sísmica en la zona?",
+   "¿Cómo son las heladas, el viento y la humedad, y cómo afectan la casa y el jardín?"]),
+ ("vida", "Vida diaria y vecindario", [
+   "¿Hay cobertura de internet y celular suficientes para trabajar o estudiar?",
+   "¿Cómo es el vecindario: ruido, animales, actividades productivas, vistas que podrían cambiar?",
+   "¿Qué seguridad existe en el sector (cierre, portería, patrullaje) y qué medidas conviene tomar?",
+   "¿Hay transporte público o dependerás siempre de un vehículo?"]),
+ ("costos", "Costos que suelen olvidarse", [
+   "¿Cuánto costará el pozo, el estanque, el empalme, el cierre y el camino interior?",
+   "¿Qué costos habrá de escritura, notaría, Conservador, contribuciones y seguros?",
+   "¿Cuánto costará mantener la parcela cada año (corte de pasto, poda, cortafuegos)?",
+   "¿Hay gastos comunes o cuotas del loteo?"]),
+ ("obra", "Construcción y plazos", [
+   "¿Cuántos meses toman permisos, obra y habilitación de servicios hasta poder vivir ahí?",
+   "¿La pendiente y el suelo exigen fundaciones o movimiento de tierra especiales?",
+   "¿Dónde conviene ubicar casa, acceso, estacionamiento, quincho, huerta y piscina según sol, viento y pendiente?"]),
+ ("futuro", "A futuro", [
+   "¿Podrás ampliar la casa o construir una segunda vivienda?",
+   "¿Se puede arrendar o vender fácilmente si cambian tus planes?",
+   "¿Cómo se espera que cambie el entorno en los próximos años?"]),
+]
+checklist = [{"id": f"CK-{i+1:02d}", "categoria_id": cid, "categoria": cat, "pregunta": q, "estado_dato": "REAL"}
+             for cid, cat, qs in CK for i, q in enumerate([x for c in CK for x in c[2]]) if False]
+n = 0; checklist = []
+for cid, cat, qs in CK:
+    for q in qs:
+        n += 1; checklist.append({"id": f"CK-{n:02d}", "categoria_id": cid, "categoria": cat, "pregunta": q})
+save("checklist.json", checklist)
+
 # ───────────── Contenido (labels) ─────────────
 contenido = {
     "home.hero.kicker": "Región de Los Ríos · Chile",
@@ -377,6 +429,25 @@ contenido = {
     "contacto.f.nombre": "Nombre y apellido", "contacto.f.email": "Correo electrónico", "contacto.f.telefono": "Teléfono", "contacto.f.mensaje": "Mensaje (opcional)", "contacto.f.boton": "Enviar mensaje",
     "contacto.f.consentimiento": "Acepto que Godben use estos datos para responder mi consulta.",
     "faq.titulo": "Preguntas frecuentes",
+    "taller.kicker": "Taller del Sueño",
+    "taller.titulo": "Construye tu sueño en el terreno, antes de comprarlo",
+    "taller.sub": "Coloca una casa, una piscina, un quincho o una casa del árbol; cámbiales el color; míralos de día, de tarde, de noche y con lluvia. Es una maqueta ilustrativa, no a escala.",
+    "taller.privado": "Modo privado: nada se guarda ni se envía",
+    "taller.privado.detalle": "Tu diseño vive solo en esta pestaña. No usamos cookies, historial ni análisis. Al cerrar o pulsar «Borrar todo», desaparece.",
+    "taller.borrar": "Borrar todo",
+    "taller.agregar": "Agregar",
+    "taller.obj.casa": "Casa", "taller.obj.piscina": "Piscina", "taller.obj.estacionamiento": "Estacionamiento", "taller.obj.quincho": "Quincho",
+    "taller.obj.casaarbol": "Casa del árbol", "taller.obj.cerca": "Cerca", "taller.obj.arbol": "Árbol", "taller.obj.huerta": "Huerta",
+    "taller.sel.titulo": "Elemento seleccionado", "taller.tab.editar": "Editar", "taller.tab.ambiente": "Ambiente",
+    "taller.sel.girar": "Girar", "taller.sel.pisos": "Pisos", "taller.sel.color": "Color", "taller.sel.eliminar": "Eliminar", "taller.sel.vacio": "Toca un elemento para moverlo, girarlo o pintarlo.",
+    "taller.momento.dia": "Día", "taller.momento.tarde": "Tarde", "taller.momento.noche": "Noche", "taller.lluvia": "Lluvia", "taller.anos": "Dentro de",
+    "taller.vista.aerea": "Aérea", "taller.vista.pie": "A pie",
+    "taller.png": "Descargar imagen", "taller.consultar": "Consultar este diseño",
+    "taller.aviso": "Imagen ilustrativa, no representa una construcción real ni sus medidas. La información del terreno (clima, agua, distancias) se agrega cuando Godben cuente con la ubicación exacta de cada parcela.",
+    "taller.proximamente": "Próximamente: imagen realista con IA, realidad aumentada, informe del terreno y recorridos 360.",
+    "ck.kicker": "Compra sin sorpresas", "ck.titulo": "Lo que casi nadie piensa al comprar una parcela",
+    "ck.sub": "Marca lo que ya tienes claro. Es una guía de preguntas para hacerle a Godben, al vendedor y a un profesional; no reemplaza asesoría legal ni técnica.",
+    "ck.privado": "Tus marcas no se guardan: viven en esta pestaña.", "ck.progreso": "preguntas resueltas", "ck.cta": "Llevar mis dudas a un asesor",
 }
 save("contenido.json", contenido)
 

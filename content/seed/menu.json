@@ -15,17 +15,17 @@
   },
   {
     "orden": 3,
+    "etiqueta": "Taller del Sueño",
+    "ruta": "/taller/",
+    "grupo": "primario",
+    "icono": "hammer"
+  },
+  {
+    "orden": 4,
     "etiqueta": "Pasto Sur",
     "ruta": "/pasto-sur/",
     "grupo": "primario",
     "icono": "trees"
-  },
-  {
-    "orden": 4,
-    "etiqueta": "Nosotros",
-    "ruta": "/nuestra-empresa/",
-    "grupo": "primario",
-    "icono": "users"
   },
   {
     "orden": 5,
@@ -36,20 +36,34 @@
   },
   {
     "orden": 6,
+    "etiqueta": "Compra sin sorpresas",
+    "ruta": "/compra-sin-sorpresas/",
+    "grupo": "secundario",
+    "icono": "shield-check"
+  },
+  {
+    "orden": 7,
+    "etiqueta": "Nosotros",
+    "ruta": "/nuestra-empresa/",
+    "grupo": "secundario",
+    "icono": "users"
+  },
+  {
+    "orden": 8,
     "etiqueta": "Noticias",
     "ruta": "/noticias/",
     "grupo": "secundario",
     "icono": "newspaper"
   },
   {
-    "orden": 7,
+    "orden": 9,
     "etiqueta": "Zonas",
     "ruta": "/zonas/",
     "grupo": "secundario",
     "icono": "mountain"
   },
   {
-    "orden": 8,
+    "orden": 10,
     "etiqueta": "Ingresar",
     "ruta": "/portal/",
     "grupo": "acceso",

@@ -45,3 +45,6 @@ next-env.d.ts
 /.clasp.json
 .clasprc.json
 *.bundle
+
+# clasp (vínculo local al script)
+backend/apps-script/.clasp.json

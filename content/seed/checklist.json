@@ -1,0 +1,182 @@
+[
+  {
+    "id": "CK-01",
+    "categoria_id": "legal",
+    "categoria": "Legal y trámites",
+    "pregunta": "¿El vendedor es el dueño inscrito y el título está al día en el Conservador?"
+  },
+  {
+    "id": "CK-02",
+    "categoria_id": "legal",
+    "categoria": "Legal y trámites",
+    "pregunta": "¿Existen hipotecas, prohibiciones, embargos o servidumbres sobre el predio?"
+  },
+  {
+    "id": "CK-03",
+    "categoria_id": "legal",
+    "categoria": "Legal y trámites",
+    "pregunta": "¿Los deslindes están claros y el cierre coincide con el plano?"
+  },
+  {
+    "id": "CK-04",
+    "categoria_id": "legal",
+    "categoria": "Legal y trámites",
+    "pregunta": "¿El predio se subdividió conforme a la norma de predios rústicos y tiene plano de subdivisión aprobado?"
+  },
+  {
+    "id": "CK-05",
+    "categoria_id": "legal",
+    "categoria": "Legal y trámites",
+    "pregunta": "¿Cuál es el uso de suelo permitido y qué se puede construir?"
+  },
+  {
+    "id": "CK-06",
+    "categoria_id": "legal",
+    "categoria": "Legal y trámites",
+    "pregunta": "¿Hay contribuciones o deudas pendientes?"
+  },
+  {
+    "id": "CK-07",
+    "categoria_id": "agua",
+    "categoria": "Agua, luz y saneamiento",
+    "pregunta": "¿De dónde saldrá el agua: pozo, vertiente, agua potable rural u otra? ¿Hay derechos de agua inscritos?"
+  },
+  {
+    "id": "CK-08",
+    "categoria_id": "agua",
+    "categoria": "Agua, luz y saneamiento",
+    "pregunta": "¿Existe empalme eléctrico o cuánto falta para llegar a la red y cuánto demora?"
+  },
+  {
+    "id": "CK-09",
+    "categoria_id": "agua",
+    "categoria": "Agua, luz y saneamiento",
+    "pregunta": "¿Cómo se resolverán aguas servidas (fosa séptica, alcantarillado) y qué exige la autoridad?"
+  },
+  {
+    "id": "CK-10",
+    "categoria_id": "agua",
+    "categoria": "Agua, luz y saneamiento",
+    "pregunta": "¿Qué calefacción se usará en invierno y cómo se abastece de leña o combustible?"
+  },
+  {
+    "id": "CK-11",
+    "categoria_id": "acceso",
+    "categoria": "Camino y acceso",
+    "pregunta": "¿El camino es público o privado y quién lo mantiene?"
+  },
+  {
+    "id": "CK-12",
+    "categoria_id": "acceso",
+    "categoria": "Camino y acceso",
+    "pregunta": "¿Cómo está el camino en invierno (barro, nieve, crecidas) y qué vehículo conviene?"
+  },
+  {
+    "id": "CK-13",
+    "categoria_id": "acceso",
+    "categoria": "Camino y acceso",
+    "pregunta": "¿Cuánto tarda llegar al supermercado, colegio, centro de salud y bomberos en un día normal y en invierno?"
+  },
+  {
+    "id": "CK-14",
+    "categoria_id": "riesgos",
+    "categoria": "Riesgos del entorno",
+    "pregunta": "¿El terreno o sus alrededores se anegan o inundan en temporadas de lluvia? ¿Qué dicen los mapas oficiales y los vecinos?"
+  },
+  {
+    "id": "CK-15",
+    "categoria_id": "riesgos",
+    "categoria": "Riesgos del entorno",
+    "pregunta": "¿Hay riesgo de incendio forestal, deslizamientos o actividad volcánica o sísmica en la zona?"
+  },
+  {
+    "id": "CK-16",
+    "categoria_id": "riesgos",
+    "categoria": "Riesgos del entorno",
+    "pregunta": "¿Cómo son las heladas, el viento y la humedad, y cómo afectan la casa y el jardín?"
+  },
+  {
+    "id": "CK-17",
+    "categoria_id": "vida",
+    "categoria": "Vida diaria y vecindario",
+    "pregunta": "¿Hay cobertura de internet y celular suficientes para trabajar o estudiar?"
+  },
+  {
+    "id": "CK-18",
+    "categoria_id": "vida",
+    "categoria": "Vida diaria y vecindario",
+    "pregunta": "¿Cómo es el vecindario: ruido, animales, actividades productivas, vistas que podrían cambiar?"
+  },
+  {
+    "id": "CK-19",
+    "categoria_id": "vida",
+    "categoria": "Vida diaria y vecindario",
+    "pregunta": "¿Qué seguridad existe en el sector (cierre, portería, patrullaje) y qué medidas conviene tomar?"
+  },
+  {
+    "id": "CK-20",
+    "categoria_id": "vida",
+    "categoria": "Vida diaria y vecindario",
+    "pregunta": "¿Hay transporte público o dependerás siempre de un vehículo?"
+  },
+  {
+    "id": "CK-21",
+    "categoria_id": "costos",
+    "categoria": "Costos que suelen olvidarse",
+    "pregunta": "¿Cuánto costará el pozo, el estanque, el empalme, el cierre y el camino interior?"
+  },
+  {
+    "id": "CK-22",
+    "categoria_id": "costos",
+    "categoria": "Costos que suelen olvidarse",
+    "pregunta": "¿Qué costos habrá de escritura, notaría, Conservador, contribuciones y seguros?"
+  },
+  {
+    "id": "CK-23",
+    "categoria_id": "costos",
+    "categoria": "Costos que suelen olvidarse",
+    "pregunta": "¿Cuánto costará mantener la parcela cada año (corte de pasto, poda, cortafuegos)?"
+  },
+  {
+    "id": "CK-24",
+    "categoria_id": "costos",
+    "categoria": "Costos que suelen olvidarse",
+    "pregunta": "¿Hay gastos comunes o cuotas del loteo?"
+  },
+  {
+    "id": "CK-25",
+    "categoria_id": "obra",
+    "categoria": "Construcción y plazos",
+    "pregunta": "¿Cuántos meses toman permisos, obra y habilitación de servicios hasta poder vivir ahí?"
+  },
+  {
+    "id": "CK-26",
+    "categoria_id": "obra",
+    "categoria": "Construcción y plazos",
+    "pregunta": "¿La pendiente y el suelo exigen fundaciones o movimiento de tierra especiales?"
+  },
+  {
+    "id": "CK-27",
+    "categoria_id": "obra",
+    "categoria": "Construcción y plazos",
+    "pregunta": "¿Dónde conviene ubicar casa, acceso, estacionamiento, quincho, huerta y piscina según sol, viento y pendiente?"
+  },
+  {
+    "id": "CK-28",
+    "categoria_id": "futuro",
+    "categoria": "A futuro",
+    "pregunta": "¿Podrás ampliar la casa o construir una segunda vivienda?"
+  },
+  {
+    "id": "CK-29",
+    "categoria_id": "futuro",
+    "categoria": "A futuro",
+    "pregunta": "¿Se puede arrendar o vender fácilmente si cambian tus planes?"
+  },
+  {
+    "id": "CK-30",
+    "categoria_id": "futuro",
+    "categoria": "A futuro",
+    "pregunta": "¿Cómo se espera que cambie el entorno en los próximos años?"
+  }
+]

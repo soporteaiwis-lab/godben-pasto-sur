@@ -41,8 +41,8 @@
 | H0 | Documentación maestra, datos semilla, respaldos | ✔ 2026-12-17 |
 | H1 | Sitio público estático con hero 3D | ✔ (afinando gráficos) |
 | H1.5 | Gráficos de gama alta (bosque, nubes, bloom, sol) + estructura de proyecto | en curso |
-| H1.6 | MVP **Taller del Sueño** (constructor 3D) en `/taller` — ver `14_TALLER_DEL_SUENO.md` | siguiente |
-| H2 | Backend Apps Script + Sheets + leads + contenido hidratado + Pages en vivo | siguiente |
+| H1.6 | MVP **Taller del Sueño** (constructor 3D) en `/taller` + guía `/compra-sin-sorpresas` | ✔ 2026-12-17 |
+| H2 | Backend Apps Script + Sheets + leads + contenido hidratado + Pages en vivo | código listo y desplegado; **falta autorización de la propietaria** y scope `workflow` |
 | H3 | Portal, admin root, dashboard, triggers | — |
 | H4 | TARS-GB, voz, estudio IA, Pasto Sur módulo, mercado | — |
 | H5 | Conectores sociales, masterplan 3D, tour/dron | — |

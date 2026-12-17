@@ -24,6 +24,11 @@
 - Windows: detener el servidor 4173 por PID antes de `npm run build` (EBUSY).
 - Token `gh` sin scope `workflow` → no puede subir `.github/workflows/*` hasta `gh auth refresh -s workflow`.
 
+## Backend (2026-12-17)
+- Hoja «Godben Hub · Base de datos» en Drive de soporte.aiwis (IDs de hoja y script: solo en la memoria privada de Claude y en `backend/apps-script/.clasp.json`, ignorado por git).
+- `clasp create` sobrescribe `appsscript.json`: restaurar scopes y zona `America/Santiago` antes de `clasp push`.
+- Taller y checklist ya están en el sitio; Taller verificado con 0 escrituras en almacenamiento.
+
 ## Material pendiente del cliente
 Plano/masterplan de Flor del Lago, coordenadas, dron/360, RRSS faltantes (TikTok, LinkedIn, Trello), dirección y RUT, equipo real, datos de Pasto Sur.
 

@@ -15,6 +15,7 @@ import noticias from "../../content/seed/noticias.json";
 import paginas from "../../content/seed/paginas.json";
 import contenido from "../../content/seed/contenido.json";
 import empresas from "../../content/seed/empresas.json";
+import checklist from "../../content/seed/checklist.json";
 import type { Img } from "./site";
 
 export type Propiedad = Omit<(typeof propiedades)[number], "imagenes"> & {
@@ -34,6 +35,7 @@ export const TESTIMONIOS = testimonios.filter((t) => t.publicado);
 export const NOTICIAS = (noticias as unknown as Noticia[]).filter((n) => n.publicada).sort((a, b) => b.fecha.localeCompare(a.fecha));
 export const PAGINAS = paginas;
 export const EMPRESAS = empresas;
+export const CHECKLIST = checklist;
 
 /** t("home.hero.titulo") → texto editable desde la hoja `Contenido`. Si falta la clave devuelve la clave (se nota en QA). */
 export const t = (clave: keyof typeof contenido | string): string => (contenido as Record<string, string>)[clave] ?? clave;
