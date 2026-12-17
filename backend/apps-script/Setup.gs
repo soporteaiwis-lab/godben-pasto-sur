@@ -10,8 +10,10 @@ function setup(reseed) {
       audit_('sistema', 'setup', 'Usuario root creado con clave de fábrica (modo demo)');
     }
     var def = ss_().getSheetByName('Hoja 1') || ss_().getSheetByName('Sheet1'); if (def && ss_().getSheets().length > 1) ss_().deleteSheet(def);
-    props_().setProperty('SETUP_V1', now_());
+    props_().setProperty('SETUP_VER', String(SETUP_VERSION));
     return 'OK ' + now_();
   } finally { lock.releaseLock(); }
 }
-function ensureSetup_() { if (!props_().getProperty('SETUP_V1')) setup(false); }
+/** Subir SETUP_VERSION al añadir datasets: el próximo request siembra solo las hojas vacías (no pisa datos editados). */
+var SETUP_VERSION = 2;
+function ensureSetup_() { if (props_().getProperty('SETUP_VER') !== String(SETUP_VERSION)) setup(false); }
