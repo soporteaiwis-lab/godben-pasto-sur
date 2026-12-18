@@ -34,3 +34,21 @@ Plano/masterplan de Flor del Lago, coordenadas, dron/360, RRSS faltantes (TikTok
 
 ## Referencias externas analizadas
 `puertorioblanco.cl`, `urbania3d.app/chile`, Teamhost top-10 portales → `docs/10_BENCHMARK.md`.
+
+## Estado v0.4.0 (cierre 2026-12-17)
+- **Publicado**: https://soporteaiwis-lab.github.io/godben-pasto-sur/ (rama gh-pages vía `python tools/deploy_pages.py`). Etiqueta git `v0.4.0`. Backend Apps Script @4 (misma URL).
+- **Diseño**: paleta «Sur cálido» (terracota/bosque/miel/niebla); fotos reales en portada; ilustraciones de IA marcadas «Imagen referencial» (P-006…P-009). Todo texto y color vive en la hoja (`Contenido`, `Tema`, `Hero`, `Redes_Destacados`, `Config`).
+- **Taller**: pestañas «Mi foto (pizarra)» (por defecto) y «Maqueta 3D». Cambiar de pestaña reinicia la pizarra (pendiente: conservar estado).
+- **IA de imagen**: código listo (`Ia.gs`, ruta `ia.imagen`) pero **inactiva**. Activarla = scope `script.external_request` + re-autorizar (antes rompe todo el backend) + cambiar clave root + guardar clave Gemini. Ver `09_PENDIENTES.md`.
+- **Pruebas**: scroll suave y barra inferior móvil capturan clics en Playwright → usar scroll instantáneo y centrar el elemento.
+- **Migración de hojas**: `setup` fusiona (no pisa ediciones); `SETUP_VERSION` 3. Para añadir claves nuevas basta subir semilla + `clasp push` + redeploy y esperar ~1 min el primer llamado.
+- **Deuda técnica**: ~40 errores de `npm run lint` (reglas react-hooks estrictas); build OK.
+- **Local**: `NEXT_PUBLIC_BASE_PATH= npm run build` y `PYTHONIOENCODING=utf-8 python tools/serve_local.py 3210` (puerto 3210; 3000/3100/3102 son de otras apps).
+
+## Próxima sesión (orden sugerido)
+1. Activar IA (pasos en 09_PENDIENTES) y probar con foto real + costo/cuota.
+2. Módulo **Clientes** (portal: historial, consultas privadas, ventas).
+3. Fotos reales de P-006…P-009; confirmar `slider_g_*`; retrato de la propietaria solo con permiso.
+4. Coordenadas reales → informe del terreno y mapa; vistas desde dentro de la casa (Taller 3D).
+5. Ideas de `16_IDEAS_SUR.md` (ficha «Datos clave», WhatsApp prellenado, estados Disponible/Reservada/Vendida); validar marcos legales con abogado.
+6. Cuenta/acciones del usuario: cambiar clave root, borrar 2 filas de prueba en `Leads`, revisar correo de aviso y primera fila de auditoría en `Logs` (06:00).
