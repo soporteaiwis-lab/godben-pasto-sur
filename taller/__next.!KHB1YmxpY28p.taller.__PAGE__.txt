@@ -1,0 +1,30 @@
+3:"$Sreact.fragment"
+4:"/godben-pasto-sur/_next/static/chunks/17uzd7sk34z2w.js"
+5:"/godben-pasto-sur/_next/static/chunks/0xog0noxxvsbo.js"
+6:I[39756,["$4","$5"],"default"]
+7:I[37457,["$4","$5"],"default"]
+c:"/godben-pasto-sur/_next/static/chunks/1-2coswyu1ss-.js"
+d:"/godben-pasto-sur/_next/static/chunks/2_u8v3jvm4_0-.js"
+e:I[80353,["$4","$5","$c","$d"],"default"]
+f:I[22016,["$4","$5","$c","$d"],""]
+10:I[97367,["$4","$5"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$4","$5"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$4","$5"],"$16"]
+18:I[27201,["$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","$Le",null,{}],["$","section",null,{"className":"container-x grid gap-6 py-14 lg:grid-cols-[1.3fr_1fr]","children":[["$","div",null,{"className":"space-y-3","children":[["$","p",null,{"className":"font-mono text-xs font-bold uppercase tracking-[0.28em] text-primary","children":"Taller del Sueño"}],["$","h1",null,{"className":"text-3xl font-semibold md:text-4xl","children":"Construye tu sueño en el terreno, antes de comprarlo"}],["$","p",null,{"className":"text-lg text-muted-foreground","children":"Coloca una casa, una piscina, un quincho o una casa del árbol; cámbiales el color; míralos de día, de tarde, de noche y con lluvia. Es una maqueta ilustrativa, no a escala."}],["$","p",null,{"className":"rounded-2xl border border-border bg-card p-4 text-sm text-muted-foreground","children":"Imagen ilustrativa, no representa una construcción real ni sus medidas. La información del terreno (clima, agua, distancias) se agrega cuando Godben cuente con la ubicación exacta de cada parcela."}]]}],["$","div",null,{"className":"space-y-4","children":[["$","div",null,{"className":"rounded-3xl border border-primary/40 bg-primary/10 p-5","children":[["$","p",null,{"className":"flex items-center gap-2 font-bold","children":[["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","width":24,"height":24,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-shield-check size-5 text-primary","aria-hidden":true,"children":[["$","path","oel41y",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"}],["$","path","dzmm74",{"d":"m9 12 2 2 4-4"}],"$undefined"]}],"Modo privado: nada se guarda ni se envía"]}],["$","p",null,{"className":"mt-1 text-sm text-muted-foreground","children":"Tu diseño vive solo en esta pestaña. No usamos cookies, historial ni análisis. Al cerrar o pulsar «Borrar todo», desaparece."}]]}],["$","p",null,{"className":"text-sm text-muted-foreground","children":"Con una cuenta activa, la pizarra puede pedirle a la IA que muestre tu diseño sobre la foto. Próximamente: realidad aumentada, informe del terreno y recorridos 360."}],["$","$Lf",null,{"href":"/compra-sin-sorpresas/","className":"btn-ghost","children":"Revisa la guía «Compra sin sorpresas»"}]]}]]}]],[["$","script","script-0",{"src":"/godben-pasto-sur/_next/static/chunks/2_u8v3jvm4_0-.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$a"}}]]
+2:[["children",{"s":"taller","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+1:[["children",{"s":"(publico)","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#061922","media":"(prefers-color-scheme: dark)"}],["$","meta","3",{"name":"theme-color","content":"#f3f7f5","media":"(prefers-color-scheme: light)"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Taller del Sueño · diseña tu casa en el terreno · Godben"}],["$","meta","1",{"name":"description","content":"Coloca una casa, piscina, quincho o casa del árbol en una parcela, cámbiales el color y míralos de día, tarde, noche y con lluvia. En modo privado: nada se guarda."}],["$","meta","2",{"name":"application-name","content":"Godben"}],["$","link","3",{"rel":"manifest","href":"/godben-pasto-sur/manifest.webmanifest"}],["$","meta","4",{"name":"robots","content":"index, follow"}],["$","meta","5",{"property":"og:title","content":"Parcelas y propiedades en Panguipulli y Lanco | Godben"}],["$","meta","6",{"property":"og:description","content":"Compra, venta y asesoría de parcelas y propiedades en Panguipulli, Lanco, Malalhue, Melefquén, Purulón, Huellahue y Los Tallos."}],["$","meta","7",{"property":"og:site_name","content":"Godben | Vida en el Sur"}],["$","meta","8",{"property":"og:locale","content":"es_CL"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary"}],["$","meta","11",{"name":"twitter:title","content":"Parcelas y propiedades en Panguipulli y Lanco | Godben"}],["$","meta","12",{"name":"twitter:description","content":"Compra, venta y asesoría de parcelas y propiedades en Panguipulli, Lanco, Malalhue, Melefquén, Purulón, Huellahue y Los Tallos."}],["$","link","13",{"rel":"icon","href":"/godben-pasto-sur/brand/icon.svg"}],["$","$L18","14",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$a"}},"u":"$@1a","b":"V7EWKF5FNqbDyk5g2iRc7"}
+12:null
+1a:true
+a:300
+a:C
+8:"$undefined"
+19:"$undefined"
+13:"$undefined"

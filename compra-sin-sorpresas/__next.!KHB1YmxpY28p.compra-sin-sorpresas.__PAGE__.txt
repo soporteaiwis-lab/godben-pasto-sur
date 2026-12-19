@@ -1,0 +1,29 @@
+3:"$Sreact.fragment"
+4:"/godben-pasto-sur/_next/static/chunks/17uzd7sk34z2w.js"
+5:"/godben-pasto-sur/_next/static/chunks/0xog0noxxvsbo.js"
+6:I[39756,["$4","$5"],"default"]
+7:I[37457,["$4","$5"],"default"]
+c:"/godben-pasto-sur/_next/static/chunks/1-2coswyu1ss-.js"
+d:"/godben-pasto-sur/_next/static/chunks/1d48-lhdtxceb.js"
+e:I[23721,["$4","$5","$c","$d"],"Checklist"]
+f:I[97367,["$4","$5"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$4","$5"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$4","$5"],"$15"]
+17:I[27201,["$4","$5"],"IconMark"]
+9:X
+9:C
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","section",null,{"className":"relative overflow-hidden bg-[color:var(--color-lago)] pb-14 pt-32 text-nieve md:pb-20 md:pt-44","children":[["$","div",null,{"aria-hidden":true,"className":"absolute inset-0 opacity-60","style":{"background":"radial-gradient(60% 80% at 80% 0%, rgb(242 166 90 / 22%), transparent 60%), radial-gradient(50% 60% at 10% 100%, rgb(15 61 51 / 70%), transparent 70%)"}}],["$","div",null,{"className":"container-x relative","children":[["$","p",null,{"className":"mb-3 font-mono text-xs font-bold uppercase tracking-[0.28em] text-alba","children":"Compra sin sorpresas"}],["$","h1",null,{"className":"max-w-4xl text-4xl font-semibold leading-[1.05] md:text-6xl","children":"Lo que casi nadie piensa al comprar una parcela"}],["$","p",null,{"className":"mt-5 max-w-2xl text-lg text-niebla","children":"Marca lo que ya tienes claro. Es una guía de preguntas para hacerle a Godben, al vendedor y a un profesional; no reemplaza asesoría legal ni técnica."}]]}]]}],["$","section",null,{"className":"container-x max-w-3xl py-14","children":["$","$Le",null,{}]}]],[["$","script","script-0",{"src":"/godben-pasto-sur/_next/static/chunks/1d48-lhdtxceb.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$a"}}]]
+2:[["children",{"s":"compra-sin-sorpresas","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+1:[["children",{"s":"(publico)","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#061922","media":"(prefers-color-scheme: dark)"}],["$","meta","3",{"name":"theme-color","content":"#f3f7f5","media":"(prefers-color-scheme: light)"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Compra sin sorpresas · guía para comprar una parcela · Godben"}],["$","meta","1",{"name":"description","content":"Preguntas que casi nadie hace al comprar una parcela: agua, camino en invierno, riesgos, costos ocultos, trámites y plazos."}],["$","meta","2",{"name":"application-name","content":"Godben"}],["$","link","3",{"rel":"manifest","href":"/godben-pasto-sur/manifest.webmanifest"}],["$","meta","4",{"name":"robots","content":"index, follow"}],["$","meta","5",{"property":"og:title","content":"Parcelas y propiedades en Panguipulli y Lanco | Godben"}],["$","meta","6",{"property":"og:description","content":"Compra, venta y asesoría de parcelas y propiedades en Panguipulli, Lanco, Malalhue, Melefquén, Purulón, Huellahue y Los Tallos."}],["$","meta","7",{"property":"og:site_name","content":"Godben | Vida en el Sur"}],["$","meta","8",{"property":"og:locale","content":"es_CL"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary"}],["$","meta","11",{"name":"twitter:title","content":"Parcelas y propiedades en Panguipulli y Lanco | Godben"}],["$","meta","12",{"name":"twitter:description","content":"Compra, venta y asesoría de parcelas y propiedades en Panguipulli, Lanco, Malalhue, Melefquén, Purulón, Huellahue y Los Tallos."}],["$","link","13",{"rel":"icon","href":"/godben-pasto-sur/brand/icon.svg"}],["$","$L17","14",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":null,"s":"$a"}},"u":"$@19","b":"V7EWKF5FNqbDyk5g2iRc7"}
+11:null
+19:true
+a:300
+a:C
+8:"$undefined"
+18:"$undefined"
+12:"$undefined"

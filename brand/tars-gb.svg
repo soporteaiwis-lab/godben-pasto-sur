@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TARS-GB">
+  <defs><radialGradient id="g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFD9A0"/><stop offset=".55" stop-color="#F2A65A"/><stop offset="1" stop-color="#B5532E"/></radialGradient></defs>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#9FB6BD" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <circle cx="32" cy="32" r="21" fill="#0B2A3A"/>
+  <circle cx="32" cy="32" r="14" fill="url(#g)"/>
+  <ellipse cx="32" cy="32" rx="26" ry="9" fill="none" stroke="#EAF2F0" stroke-width="1.6" transform="rotate(-24 32 32)" opacity=".85"/>
+</svg>

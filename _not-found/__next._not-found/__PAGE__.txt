@@ -1,0 +1,48 @@
+1:"$Sreact.fragment"
+3:"/godben-pasto-sur/_next/static/chunks/17uzd7sk34z2w.js"
+4:"/godben-pasto-sur/_next/static/chunks/0xog0noxxvsbo.js"
+5:I[25445,["$3","$4"],"ThemeProvider"]
+6:I[39756,["$3","$4"],"default"]
+7:I[37457,["$3","$4"],"default"]
+8:"/godben-pasto-sur/_next/static/chunks/2-ue40fbvxqhl.js"
+9:I[22016,["$3","$4","$8"],""]
+a:I[31778,["$3","$4"],"LiveTheme"]
+14:"ViewportBoundary"
+15:I[97367,["$3","$4"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$3","$4"],"$16"]
+18:"$Sreact.suspense"
+:HL["/godben-pasto-sur/_next/static/chunks/32bac9dej44o4.css","style"]
+:HL["/godben-pasto-sur/_next/static/chunks/2tet88131gbdq.css","style"]
+2:T5b2,html:root{--background:#F6F1E7;--foreground:#1F2D24;--card:#FFFDF8;--card-foreground:#1F2D24;--popover:#FFFDF8;--popover-foreground:#1F2D24;--primary:#A94A27;--primary-foreground:#FFFFFF;--secondary:#E9E1CF;--secondary-foreground:#1F2D24;--muted:#EFE8D8;--muted-foreground:#5B5E4C;--accent:#E4DBC3;--accent-foreground:#1F2D24;--destructive:#B42318;--border:rgb(31 45 36 / 16%);--input:rgb(31 45 36 / 28%);--ring:#A94A27;--godben:#2F5D3A;--godben-foreground:#F6F1E7;--pastosur:#5B7F2E;--pastosur-foreground:#FFFFFF;--glass:rgb(255 253 248 / 82%);--glass-border:rgb(31 45 36 / 14%);--hero-night:#14231A;--c-lago:#1F3A2D;--c-bosque:#2F5D3A;--c-nieve:#F6F1E7;--c-alba:#E3AE57;--c-lenga:#A94A27;--c-niebla:#CDC7B1;--radius:0.75rem}html.dark{--background:#151F19;--foreground:#F1EBDD;--card:#1E2B23;--card-foreground:#F1EBDD;--popover:#1E2B23;--popover-foreground:#F1EBDD;--primary:#E3AE57;--primary-foreground:#1F2D24;--secondary:#26372D;--secondary-foreground:#F1EBDD;--muted:#1C2820;--muted-foreground:#B9B49F;--accent:#2C4034;--accent-foreground:#F1EBDD;--destructive:#FF9B8A;--border:rgb(241 235 221 / 14%);--input:rgb(241 235 221 / 20%);--ring:#E3AE57;--godben:#E3AE57;--godben-foreground:#1F2D24;--pastosur:#9CC46A;--pastosur-foreground:#1B2410;--glass:rgb(30 43 35 / 78%);--glass-border:rgb(241 235 221 / 14%);--hero-night:#0F1812;--c-lago:#1F3A2D;--c-bosque:#2F5D3A;--c-nieve:#F6F1E7;--c-alba:#E3AE57;--c-lenga:#A94A27;--c-niebla:#CDC7B1;--radius:0.75rem}c:X
+f:X
+f:C
+10:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"grid min-h-[100dvh] place-items-center bg-[color:var(--color-lago)] p-6 text-center text-nieve","children":["$","div",null,{"className":"space-y-5","children":[["$","p",null,{"className":"font-mono text-sm tracking-[0.3em] text-alba","children":"ERROR 404"}],["$","h1",null,{"className":"text-4xl font-semibold md:text-6xl","children":"Este camino no lleva a ninguna parcela"}],["$","p",null,{"className":"text-niebla","children":"La página que buscas no existe o cambió de lugar."}],["$","$L9",null,{"href":"/","className":"btn-cta","children":"Volver al inicio"}]]}]}],["$L11"],"$L12"]}],"p":"$@13","v":null,"s":"$c"}}]]
+d:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/godben-pasto-sur/_next/static/chunks/32bac9dej44o4.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/godben-pasto-sur/_next/static/chunks/2tet88131gbdq.css","precedence":"next"}],["$","script","script-0",{"src":"/godben-pasto-sur/_next/static/chunks/17uzd7sk34z2w.js","async":true}],["$","script","script-1",{"src":"/godben-pasto-sur/_next/static/chunks/0xog0noxxvsbo.js","async":true}]],["$","html",null,{"lang":"es-CL","suppressHydrationWarning":true,"className":"MD6Wsq_variable hJlnFq_variable _2Nw1lG_variable","children":[["$","head",null,{"children":["$","style",null,{"id":"tema-hoja","dangerouslySetInnerHTML":{"__html":"$2"}}]}],["$","body",null,{"children":["$","$L5",null,{"attribute":"class","defaultTheme":"light","enableSystem":false,"disableTransitionOnChange":true,"children":[["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}],"notFound":[["$","main",null,{"className":"grid min-h-[100dvh] place-items-center bg-[color:var(--color-lago)] p-6 text-center text-nieve","children":["$","div",null,{"className":"space-y-5","children":[["$","p",null,{"className":"font-mono text-sm tracking-[0.3em] text-alba","children":"ERROR 404"}],["$","h1",null,{"className":"text-4xl font-semibold md:text-6xl","children":"Este camino no lleva a ninguna parcela"}],["$","p",null,{"className":"text-niebla","children":"La página que buscas no existe o cambió de lugar."}],["$","$L9",null,{"href":"/","className":"btn-cta","children":"Volver al inicio"}]]}]}],[]]}],["$","$La",null,{}]]}]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#061922","media":"(prefers-color-scheme: dark)"}],["$","meta","3",{"name":"theme-color","content":"#f3f7f5","media":"(prefers-color-scheme: light)"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Parcelas y propiedades en Panguipulli y Lanco | Godben"}],["$","meta","1",{"name":"description","content":"Compra, venta y asesoría de parcelas y propiedades en Panguipulli, Lanco, Malalhue, Melefquén, Purulón, Huellahue y Los Tallos."}],"$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25"]}]}],null]}],"$L26"]}],"p":"$@27","v":null,"s":"$c"}},"u":"$@28","b":"V7EWKF5FNqbDyk5g2iRc7"}
+29:I[97367,["$3","$4"],"OutletBoundary"]
+2b:I[27201,["$3","$4"],"IconMark"]
+11:["$","script","script-0",{"src":"/godben-pasto-sur/_next/static/chunks/2-ue40fbvxqhl.js","async":true}]
+12:["$","$L29",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@2a"}]}]
+19:["$","meta","2",{"name":"application-name","content":"Godben"}]
+1a:["$","link","3",{"rel":"manifest","href":"/godben-pasto-sur/manifest.webmanifest"}]
+1b:["$","meta","4",{"name":"robots","content":"index, follow"}]
+1c:["$","meta","5",{"property":"og:title","content":"Parcelas y propiedades en Panguipulli y Lanco | Godben"}]
+1d:["$","meta","6",{"property":"og:description","content":"Compra, venta y asesoría de parcelas y propiedades en Panguipulli, Lanco, Malalhue, Melefquén, Purulón, Huellahue y Los Tallos."}]
+1e:["$","meta","7",{"property":"og:site_name","content":"Godben | Vida en el Sur"}]
+1f:["$","meta","8",{"property":"og:locale","content":"es_CL"}]
+20:["$","meta","9",{"property":"og:type","content":"website"}]
+21:["$","meta","10",{"name":"twitter:card","content":"summary"}]
+22:["$","meta","11",{"name":"twitter:title","content":"Parcelas y propiedades en Panguipulli y Lanco | Godben"}]
+23:["$","meta","12",{"name":"twitter:description","content":"Compra, venta y asesoría de parcelas y propiedades en Panguipulli, Lanco, Malalhue, Melefquén, Purulón, Huellahue y Los Tallos."}]
+24:["$","link","13",{"rel":"icon","href":"/godben-pasto-sur/brand/icon.svg"}]
+25:["$","$L2b","14",{}]
+26:["$","meta",null,{"name":"next-size-adjust","content":""}]
+c:300
+2a:null
+28:true
+c:C
+e:"$undefined"
+b:"$undefined"
+27:"$undefined"
+13:"$undefined"
