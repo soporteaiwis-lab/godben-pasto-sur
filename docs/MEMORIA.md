@@ -45,9 +45,14 @@ Plano/masterplan de Flor del Lago, coordenadas, dron/360, RRSS faltantes (TikTok
 - **Deuda técnica**: ~40 errores de `npm run lint` (reglas react-hooks estrictas); build OK.
 - **Local**: `NEXT_PUBLIC_BASE_PATH= npm run build` y `PYTHONIOENCODING=utf-8 python tools/serve_local.py 3210` (puerto 3210; 3000/3100/3102 son de otras apps).
 
+## Estado v0.5.0 (2026-12-19) — Clientes
+- Backend @5 (`Clientes.gs`), rol `cliente`, hojas `Clientes/Consultas/Ventas`, `SETUP_VERSION` 4. Decisión y alcance en `adr/ADR-013-modulo-clientes.md`.
+- Pruebas del backend sin tocar la hoja real: `node tools/test/gas_sim.js` (simulador de Apps Script, 46 verificaciones). Modo servidor: `node tools/test/gas_sim.js --serve 8787` y enrutar `script.google.com` hacia él desde Playwright.
+- El root real sigue en **modo demo** hasta que cambie la clave → no puede crear clientes en producción.
+
 ## Próxima sesión (orden sugerido)
 1. Activar IA (pasos en 09_PENDIENTES) y probar con foto real + costo/cuota.
-2. Módulo **Clientes** (portal: historial, consultas privadas, ventas).
+2. ~~Módulo Clientes~~ → hecho en v0.5.0; falta uso real (cambiar clave root, crear primer cliente) y validación legal.
 3. Fotos reales de P-006…P-009; confirmar `slider_g_*`; retrato de la propietaria solo con permiso.
 4. Coordenadas reales → informe del terreno y mapa; vistas desde dentro de la casa (Taller 3D).
 5. Ideas de `16_IDEAS_SUR.md` (ficha «Datos clave», WhatsApp prellenado, estados Disponible/Reservada/Vendida); validar marcos legales con abogado.

@@ -20,7 +20,7 @@ function setup(reseed) {
   } finally { lock.releaseLock(); }
 }
 /** Subir SETUP_VERSION al añadir datasets: el próximo request siembra solo las hojas vacías (no pisa datos editados). */
-var SETUP_VERSION = 3;
+var SETUP_VERSION = 4;
 /** v3: las fotos de estas hojas pasaron de ilustraciones a fotos reales → se resiembran una vez (nadie las había editado). */
 var MIGRA_V3 = ['Servicios', 'Propiedades', 'Noticias'];
 function ensureSetup_() { if (props_().getProperty('SETUP_VER') !== String(SETUP_VERSION)) setup(false); }

@@ -75,3 +75,12 @@ Marca de calidad por fila: `estado_dato` = `REAL` | `DEMO` | `PENDIENTE` (para c
 `Empresas` (Godben, Pasto Sur). **Pendientes** (marcados `PENDIENTE`): TikTok, LinkedIn, Trello (tablero),
 correo y teléfono de Pasto Sur, dirección física, RUT/razón social, coordenadas exactas, fotos finales,
 equipo real, correo remitente definitivo. Lista viva en `docs/09_PENDIENTES.md`.
+
+
+## Addendum v0.5.0 — tablas implementadas del módulo Clientes (privadas)
+| Tabla | Columnas |
+|---|---|
+| `Clientes` | id, usuario, nombre, email, telefono, estado, notas (internas), lead, creado |
+| `Consultas` | id, cliente, ts, asunto, mensaje, propiedad, estado (abierta/respondida), respuesta, ts_resp |
+| `Ventas` | id, cliente, propiedad, etapa, monto_clp, notas (visibles al cliente), historial (JSON), ts, actualizado |
+`Usuarios.rol` admite `root` y `cliente`. Etapas/estados/tope diario: `Config.clientes`. Esto sustituye, por ahora, la versión extendida de `Clientes` de la tabla de arriba (RUT, Drive, etc. quedan fuera hasta validar la parte legal).

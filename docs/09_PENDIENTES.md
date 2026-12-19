@@ -60,3 +60,11 @@ Actualizar en cada sesión. `[S]` = supuesto que adopté para avanzar (cámbialo
 3. Probar con una foto real y revisar la cuota (`config.ia.max_diarias_por_usuario`) y el costo antes de abrirla a clientes.
 - Pendiente de producto: fotos reales de P-006…P-009; confirmar qué `slider_g_*` son reales; vistas desde dentro de la casa (Taller 3D); informe del terreno (requiere lat/lng); módulo Clientes.
 - Deuda técnica: `npm run lint` marca ~40 errores de reglas react-hooks estrictas (setState en efectos, refs al renderizar) en TarsOrb, HeroPhoto, PizarraApp y escenas 3D. El build y las pruebas pasan; refactorizar en un hito aparte.
+
+
+## Módulo Clientes (v0.5.0) — pendientes
+- [ ] **Tú:** cambiar la clave root (sin eso no se pueden crear clientes: modo demo). Luego Portal → Clientes → «Nuevo cliente».
+- [ ] **Tú (opcional):** en la hoja `Contenido` editar a mano `portal.sub` y `portal.cliente.texto` (el `setup` no pisa celdas editadas; los textos nuevos están en la semilla).
+- [ ] Definir con la operación las **6 etapas** reales de la compra (hoja `Config` → `clientes`); las actuales son [S].
+- [ ] Validar con abogado: retención de datos, derechos ARCO y qué se puede mostrar al cliente sobre pasos legales.
+- [ ] Si se quiere subir documentos: decidir custodia (Drive con permisos) antes de construir.

@@ -17,14 +17,25 @@ function route_(req) {
   if (a === 'auth.logout') return logout_(t);
   var s = session_(t);
   if (!s) return err_('AUTH', 'Sesión no válida o vencida.');
-  if (a === 'auth.me') return ok_({ usuario: s.u, rol: s.r, demo: s.d });
+  if (s.fc && ['auth.me', 'auth.cambiarClave', 'auth.logout'].indexOf(a) < 0) return err_('FORCE_PASS', 'Debes cambiar tu clave temporal antes de continuar.');
+  if (a === 'auth.me') return ok_({ usuario: s.u, rol: s.r, demo: s.d, fc: !!s.fc });
   if (a === 'auth.cambiarClave') return changePass_(s, t, p);
   if (a === 'ia.imagen') return iaImagen_(s, p);
+  if (a === 'cliente.resumen') return clienteResumen_(s);
+  if (a === 'cliente.consulta') return clienteConsulta_(s, p);
   if (s.r !== 'root') return err_('FORBIDDEN', 'No tienes permiso para esta acción.');
   if (a === 'admin.tablas') return listTables_();
   if (a === 'admin.tabla') return readTable_(s, str_(p.nombre, 60));
   if (a === 'admin.setApiKey') return setApiKey_(s, p);
   if (a === 'admin.apiKeys') return apiKeyStatus_();
   if (a === 'admin.estado') return estado_();
+  if (a === 'admin.clientes') return adminClientes_(s);
+  if (a === 'admin.cliente.crear') return adminClienteCrear_(s, p);
+  if (a === 'admin.cliente.resetClave') return adminClienteResetClave_(s, p);
+  if (a === 'admin.cliente.estado') return adminClienteEstado_(s, p);
+  if (a === 'admin.consultas') return adminConsultas_(s);
+  if (a === 'admin.consulta.responder') return adminConsultaResponder_(s, p);
+  if (a === 'admin.ventas') return adminVentas_(s, p);
+  if (a === 'admin.venta.guardar') return adminVentaGuardar_(s, p);
   return err_('NOT_FOUND', 'Acción desconocida.');
 }

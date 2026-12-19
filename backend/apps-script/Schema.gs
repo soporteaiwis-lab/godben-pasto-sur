@@ -10,7 +10,10 @@ var PRIVATE = {
   Usuarios: ['usuario', 'hash', 'sal', 'rol', 'activo', 'clave_por_defecto', 'creado'],
   Leads: ['id', 'ts', 'nombre', 'email', 'telefono', 'mensaje', 'propiedad', 'origen', 'estado', 'consentimiento'],
   Auditoria: ['ts', 'actor', 'accion', 'detalle'],
-  Logs: ['ts', 'nivel', 'mensaje']
+  Logs: ['ts', 'nivel', 'mensaje'],
+  Clientes: ['id', 'usuario', 'nombre', 'email', 'telefono', 'estado', 'notas', 'lead', 'creado'],
+  Consultas: ['id', 'cliente', 'ts', 'asunto', 'mensaje', 'propiedad', 'estado', 'respuesta', 'ts_resp'],
+  Ventas: ['id', 'cliente', 'propiedad', 'etapa', 'monto_clp', 'notas', 'historial', 'ts', 'actualizado']
 };
 function unionCols_(rows) { var c = []; rows.forEach(function (r) { Object.keys(r).forEach(function (k) { if (c.indexOf(k) < 0) c.push(k); }); }); return c; }
 function readDataset_(name) {

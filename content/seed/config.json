@@ -156,5 +156,46 @@
       "Agregar piscina y quincho",
       "Agregar cerco de madera y portón de entrada"
     ]
+  },
+  "clientes": {
+    "max_consultas_dia": 10,
+    "estados": [
+      "activo",
+      "en_pausa",
+      "inactivo"
+    ],
+    "etapas": [
+      {
+        "id": "contacto",
+        "nombre": "Primer contacto",
+        "texto": "Conversamos sobre lo que buscas: zona, presupuesto y plazos."
+      },
+      {
+        "id": "visita",
+        "nombre": "Visita al terreno",
+        "texto": "Conocemos la propiedad juntos, con calma y sin presiones."
+      },
+      {
+        "id": "antecedentes",
+        "nombre": "Revisión de antecedentes",
+        "texto": "Revisamos papeles, deslindes, agua y acceso antes de decidir."
+      },
+      {
+        "id": "oferta",
+        "nombre": "Oferta y promesa",
+        "texto": "Acordamos condiciones por escrito, con todo claro."
+      },
+      {
+        "id": "escritura",
+        "nombre": "Escritura y pago",
+        "texto": "Firma ante notario e inscripción, con acompañamiento."
+      },
+      {
+        "id": "entrega",
+        "nombre": "Entrega y acompañamiento",
+        "texto": "Recibes tu parcela y seguimos contigo en lo que necesites."
+      }
+    ],
+    "nota": "Etapas y estados editables desde la hoja Config. Guía de proceso: no reemplaza la asesoría legal."
   }
 }

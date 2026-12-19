@@ -1,5 +1,5 @@
 /** Acciones de administración (rol root). En MODO DEMO (clave de fábrica) los datos sensibles salen enmascarados y no se permiten claves de API. */
-var SENSIBLES = { Usuarios: 1, Leads: 1 };
+var SENSIBLES = { Usuarios: 1, Leads: 1, Clientes: 1, Consultas: 1, Ventas: 1 };
 function listTables_() {
   return ok_(Object.keys(DATASETS).concat(Object.keys(PRIVATE)).map(function (n) { var sh = sheet_(n); return { nombre: n, filas: sh ? Math.max(0, sh.getLastRow() - 1) : 0, privada: !!PRIVATE[n] }; }));
 }
@@ -8,6 +8,7 @@ function readTable_(s, name) {
   var rows = readRows_(name).slice(-500);
   if (name === 'Usuarios') rows = rows.map(function (r) { return { usuario: r.usuario, rol: r.rol, activo: r.activo, clave_por_defecto: r.clave_por_defecto, creado: r.creado }; });
   if (name === 'Leads' && s.d) rows = rows.map(function (r) { return { id: r.id, ts: r.ts, nombre: str_(r.nombre, 1) + '***', email: maskEmail_(r.email), telefono: maskTel_(r.telefono), mensaje: '(oculto en modo demo)', propiedad: r.propiedad, estado: r.estado }; });
+  if (s.d && (name === 'Clientes' || name === 'Consultas' || name === 'Ventas')) rows = rows.map(function (r) { return { id: r.id, estado: r.estado || r.etapa || '', ts: r.ts || r.creado || '', detalle: '(oculto en modo demo)' }; });
   audit_(s.u, 'admin.leer', name + (s.d ? ' (demo)' : ''));
   return ok_({ tabla: name, demo: s.d, filas: rows });
 }

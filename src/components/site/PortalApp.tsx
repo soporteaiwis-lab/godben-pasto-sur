@@ -5,8 +5,10 @@ import { AlertTriangle, Database, KeyRound, Loader2, LockKeyhole, LogOut, Shield
 import { api, backendConfigured } from "@/lib/api";
 import { t } from "@/lib/content";
 import { session } from "@/lib/session";
+import { AdminClientes } from "@/components/portal/AdminClientes";
+import { ClienteArea } from "@/components/portal/ClienteArea";
+import { CambiarClave, type Sess } from "@/components/portal/shared";
 
-type Sess = { token: string; usuario: string; rol: string; demo: boolean };
 type Tabla = { nombre: string; filas: number; privada: boolean };
 const field = "min-h-12 w-full rounded-2xl border border-input bg-card px-4 text-base";
 
@@ -36,8 +38,20 @@ export function PortalApp() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3"><p className="flex items-center gap-2 font-semibold"><ShieldCheck className="size-5 text-primary" aria-hidden />{t("portal.hola")} <b>{s.usuario}</b> · {s.rol}</p>
         <button type="button" onClick={out} className="btn-ghost min-h-11 !px-4 text-sm"><LogOut className="size-4" aria-hidden />{t("portal.salir")}</button></div>
-      {s.rol === "root" ? <Admin s={s} onSess={setS} /> : <p className="rounded-3xl border border-border bg-card p-8 text-center text-muted-foreground">{t("portal.cliente.texto")}</p>}
+      {s.fc ? <CambiarClave s={s} obligatorio onDone={(x) => { setS(x); session.set(x.token, x.usuario, x.demo); }} />
+        : s.rol === "root" ? <RootTabs s={s} onSess={setS} />
+        : s.rol === "cliente" ? <ClienteArea s={s} onSess={setS} />
+        : <p className="rounded-3xl border border-border bg-card p-8 text-center text-muted-foreground">{t("portal.cliente.texto")}</p>}
     </div>);
+}
+
+function RootTabs({ s, onSess }: { s: Sess; onSess: (x: Sess) => void }) {
+  const [tab, setTab] = useState<"clientes" | "datos">("clientes");
+  const tabs = [["clientes", t("portal.tab.clientes")], ["datos", t("portal.tab.datos")]] as const;
+  return (<div className="space-y-6">
+    <div role="tablist" aria-label="Administración" className="flex flex-wrap gap-2">{tabs.map(([k, l]) => <button key={k} role="tab" type="button" aria-selected={tab === k} onClick={() => setTab(k)} className={`min-h-11 rounded-full border px-5 text-sm font-bold ${tab === k ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card hover:border-primary"}`}>{l}</button>)}</div>
+    {tab === "clientes" ? <AdminClientes s={s} /> : <Admin s={s} onSess={onSess} />}
+  </div>);
 }
 
 function Admin({ s, onSess }: { s: Sess; onSess: (x: Sess) => void }) {

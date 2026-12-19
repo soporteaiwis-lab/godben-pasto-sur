@@ -12,10 +12,10 @@ function login_(p) {
   var u = readRows_('Usuarios').filter(function (x) { return String(x.usuario).toLowerCase() === user && x.activo !== false && String(x.activo).toUpperCase() !== 'FALSE'; })[0];
   if (!u || hash_(pass, String(u.sal)) !== String(u.hash)) { cache.put(lk, String(tries + 1), 900); audit_(user, 'login.fallido', ''); return err_('AUTH', 'Usuario o clave incorrectos.'); }
   cache.remove(lk);
-  var token = Utilities.getUuid() + Utilities.getUuid().slice(0, 8), demo = truthy_(u.clave_por_defecto);
-  cache.put('s:' + token, JSON.stringify({ u: u.usuario, r: u.rol, d: demo }), 21600);
-  audit_(u.usuario, 'login.ok', demo ? 'modo demo' : '');
-  return ok_({ token: token, usuario: u.usuario, rol: u.rol, demo: demo });
+  var token = Utilities.getUuid() + Utilities.getUuid().slice(0, 8), porDefecto = truthy_(u.clave_por_defecto), esCliente = u.rol === 'cliente', demo = porDefecto && !esCliente, fc = porDefecto && esCliente;
+  cache.put('s:' + token, JSON.stringify({ u: u.usuario, r: u.rol, d: demo, fc: fc }), 21600);
+  audit_(u.usuario, 'login.ok', demo ? 'modo demo' : (fc ? 'clave temporal' : ''));
+  return ok_({ token: token, usuario: u.usuario, rol: u.rol, demo: demo, fc: fc });
 }
 function session_(token) { if (!token) return null; var v = CacheService.getScriptCache().get('s:' + token); return v ? JSON.parse(v) : null; }
 function logout_(token) { if (token) CacheService.getScriptCache().remove('s:' + token); return ok_(true); }
@@ -26,5 +26,5 @@ function changePass_(s, token, p) {
   if (!u || hash_(actual, String(u.sal)) !== String(u.hash)) return err_('AUTH', 'La clave actual no coincide.');
   var sal = newSalt_(); updateRow_('Usuarios', 'usuario', s.u, { hash: hash_(nueva, sal), sal: sal, clave_por_defecto: false });
   CacheService.getScriptCache().put('s:' + token, JSON.stringify({ u: s.u, r: s.r, d: false }), 21600);
-  audit_(s.u, 'clave.cambiada', 'Se salió del modo demo'); return ok_({ demo: false });
+  audit_(s.u, 'clave.cambiada', s.fc ? 'Clave temporal reemplazada' : 'Se salió del modo demo'); return ok_({ demo: false, fc: false });
 }

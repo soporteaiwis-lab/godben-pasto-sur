@@ -2,6 +2,16 @@
 
 Formato: [versión] — fecha — qué cambió. Versionado semántico (0.x = pre-lanzamiento).
 
+## [0.5.0] — 2026-12-19
+**Módulo Clientes (portal privado).**
+- Rol `cliente`: cada cliente entra con su usuario y ve **solo lo suyo** (el servidor filtra por usuario): «Mi proceso» (línea de pasos de la compra), «Mis consultas» (privadas, con respuesta del asesor) y «Mis datos y clave».
+- Clave temporal: el cliente **debe cambiarla** al primer ingreso (`FORCE_PASS` bloquea todo lo demás hasta entonces). El root la ve una sola vez; nunca se audita ni se guarda en claro.
+- Root: pestaña «Clientes» (crear cliente desde cero o convirtiendo un lead, estado, notas internas, nueva clave temporal, registrar avance de compra, bandeja de consultas con respuesta). **En modo demo no se puede crear ni modificar nada y todo sale enmascarado.**
+- Hojas privadas nuevas: `Clientes`, `Consultas`, `Ventas`. Etapas, estados y tope diario de consultas editables en `Config.clientes`; 56 etiquetas nuevas en `Contenido` (`cl.*`, `adm.cl.*`).
+- Aviso por correo al asesor por cada consulta **sin incluir el contenido** (queda solo en el portal).
+- Backend v0.5.0 (@5), `SETUP_VERSION` 4. Pruebas: simulador local `tools/test/gas_sim.js` (46 verificaciones: aislamiento entre clientes, clave temporal, demo, límites) + recorrido de interfaz en móvil.
+- Corregido: el portal prometía «documentos»; se retiró esa promesa hasta que exista.
+
 ## [0.4.0] — 2026-12-17
 **Realismo, paleta cálida editable y Pizarra.**
 - Portada con **fotos reales** (3 diapositivas, crédito «Foto real · lugar»); se retira el 3D de la portada (el Taller 3D se mantiene).

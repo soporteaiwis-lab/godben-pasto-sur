@@ -1,5 +1,5 @@
 /** Godben Hub API · utilidades. Un solo endpoint: POST text/plain {a,t,p,v} → {ok,d,e,ts}. */
-var VERSION = '0.4.0';
+var VERSION = '0.5.0';
 function ss_() { return SpreadsheetApp.getActive(); }
 function now_() { return new Date().toISOString(); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
